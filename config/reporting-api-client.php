@@ -1,0 +1,20 @@
+<?php
+declare(strict_types=1);
+
+return [
+    // Keys : report names supported by the reporting-api-client
+    //      Report names are in snake_case, following reporting service naming convention
+    //          i.e. [who_for]_[what_for_pluralized]_[optional_variant]
+    // Values : true = deliver named api report, false = deliver legacy report
+    'reports' => [
+        'finance_sales_reconciliation' => env('REPORTING_API_FINANCE_SALES_RECONCILIATION_ENABLED', false),
+        'partner_sales_history_detail' => env('REPORTING_API_PARTNER_SALES_HISTORY_DETAIL_ENABLED', false),
+        'partner_sales_history_summary' => env('REPORTING_API_PARTNER_SALES_HISTORY_SUMMARY_ENABLED', false),
+        'agency_sales_history' => env('REPORTING_API_AGENCY_SALES_HISTORY_ENABLED', false),
+        'brand_company_sales_history' => env('REPORTING_API_BRAND_COMPANY_SALES_HISTORY_ENABLED', false),
+        'brand_sales_history' => env('REPORTING_API_BRAND_SALES_HISTORY_ENABLED', false),
+        'brand_transfer_history' => env('REPORTING_API_BRAND_TRANSFER_HISTORY_ENABLED', false),
+    ],
+    'url' => env('REPORTING_API_URL', 'http://reporting.dev.tillo.dev:8080'),
+    'timeout' => env('REPORTING_API_TIMEOUT', 5)
+];

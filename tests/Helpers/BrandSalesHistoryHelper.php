@@ -1,0 +1,75 @@
+<?php
+declare(strict_types=1);
+
+namespace Tests\Helpers;
+
+use Faker\Provider\Uuid;
+use Tillo\ReportingApiClient\Data\Filters\BrandSalesHistoryFilterData;
+use Tillo\ReportingApiClient\Data\Formatting\FormattingData;
+use Tillo\ReportingApiClient\Data\ReportingJobRequestData;
+use Tillo\ReportingApiClient\Enums\DeliveryMethod;
+use Tillo\ReportingApiClient\Enums\DiscountType;
+use Tillo\ReportingApiClient\Enums\FinancialRelationship;
+use Tillo\ReportingApiClient\Enums\TransactionType;
+use Tillo\ReportingApiClient\Interfaces\FilterData;
+
+class BrandSalesHistoryHelper extends ReportingJobHelper
+{
+    public function requestMinimal(): ReportingJobRequestData
+    {
+        return ReportingJobRequestData::from([
+            'report_name' => $this->reportName,
+            'filters' => $this->filtersMinimal(),
+            'formatting' => FormattingData::from([
+                'localisation' => $this->localisation(),
+                'column_flags' => $this->columnFlagsOff()
+            ]),
+            'file_type' => 'csv',
+            'report_request_id' => Uuid::uuid(),
+            'requester_id' => '1'
+        ]);
+    }
+
+    public function requestMaximal(): ReportingJobRequestData
+    {
+        return ReportingJobRequestData::from([
+            'report_name' => $this->reportName,
+            'filters' => $this->filtersMaximal(),
+            'formatting' => FormattingData::from([
+                'localisation' => $this->localisation(),
+                'column_flags' => $this->columnFlagsOn()
+            ]),
+            'file_type' => 'csv',
+            'report_request_id' => Uuid::uuid(),
+            'requester_id' => '1'
+        ]);
+    }
+
+    public function filtersMinimal(): FilterData
+    {
+        return BrandSalesHistoryFilterData::from(array_merge([
+                'brand_company_id' => 1,
+                'currency' => 'GBP',
+            ],
+            $this->filtersDateTimeRange()
+        ));
+    }
+
+    public function filtersMaximal(): FilterData
+    {
+        $minimal = $this->filtersMinimal()->toArray();
+        $maximal = array_merge($minimal, [
+            'brand' => 'brand',
+            'delivery_method' => DeliveryMethod::url(),
+            'discount_type' => DiscountType::standard(),
+            'financial_relationship' => FinancialRelationship::reward_cloud_monies_on_account(),
+            'sector' => 'sector',
+            'tag' => 'tag',
+            'transaction_types' => [TransactionType::digital_issuance()],
+            'order_by' => 'brand',
+            'order_direction' => 'ASC'
+        ]);
+        return BrandSalesHistoryFilterData::from($maximal);
+    }
+
+}
