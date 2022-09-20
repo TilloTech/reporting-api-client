@@ -71,7 +71,7 @@ class ReportingApiClientTest extends TestCase
         ]);
         // code: gen-1 = unknown error
         $jobHelper = new FinanceSalesReconciliationHelper();
-        $requestData = $jobHelper->requestMinimal();
+        $requestData = $jobHelper->spoofRequestMinimal();
         $expectedMessageStartsWith = ReportingApiClientException::prepareMessage(
             $requestData->report_request_id,
             '/api/jobs',
@@ -82,7 +82,6 @@ class ReportingApiClientTest extends TestCase
         try {
             // when
             $response = $this->client->requestReport($requestData);
-            dump($response);
         } catch (ReportingApiClientException $e) {
             // then
             $this->assertStringStartsWith($expectedMessageStartsWith, $e->getMessage());
@@ -111,7 +110,7 @@ class ReportingApiClientTest extends TestCase
         ]);
         // code: gen-1 = unknown error
         $jobHelper = new FinanceSalesReconciliationHelper();
-        $requestData = $jobHelper->requestMaximal();
+        $requestData = $jobHelper->spoofRequestMaximal();
 
         $expectedMessageStartsWith = ReportingApiClientException::prepareMessage(
             $requestData->report_request_id,
@@ -137,7 +136,7 @@ class ReportingApiClientTest extends TestCase
     public function vanilla_job_request_data_returns_job_response_data(): void
     {
         $jobHelper = new FinanceSalesReconciliationHelper();
-        $requestData = $jobHelper->requestMaximal();
+        $requestData = $jobHelper->spoofRequestMaximal();
         $responseData = $this->client->requestReport($requestData);
         $this->assertInstanceOf(ReportingJobResponseData::class, $responseData);
     }

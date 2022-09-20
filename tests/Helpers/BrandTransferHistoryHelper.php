@@ -17,7 +17,7 @@ class BrandTransferHistoryHelper extends ReportingJobHelper
     {
         return ReportingJobRequestData::from([
             'report_name' => $this->reportName,
-            'filters' => $this->filtersMinimal(),
+            'filters' => $this->spoofFiltersMinimal(),
             'formatting' => FormattingData::from([
                 'localisation' => $this->localisation(),
                 'column_flags' => $this->columnFlagsOff()
@@ -32,7 +32,7 @@ class BrandTransferHistoryHelper extends ReportingJobHelper
     {
         return ReportingJobRequestData::from([
             'report_name' => $this->reportName,
-            'filters' => $this->filtersMaximal(),
+            'filters' => $this->spoofFiltersMaximal(),
             'formatting' => FormattingData::from([
                 'localisation' => $this->localisation(),
                 'column_flags' => $this->columnFlagsOn()
@@ -43,7 +43,7 @@ class BrandTransferHistoryHelper extends ReportingJobHelper
         ]);
     }
 
-    public function filtersMinimal(): FilterData
+    public function spoofFiltersMinimal(): FilterData
     {
         return BrandTransferHistoryFilterData::from(array_merge([
                 'brand_or_brand_company_id' => 1,
@@ -53,18 +53,17 @@ class BrandTransferHistoryHelper extends ReportingJobHelper
         ));
     }
 
-    public function filtersMaximal(): FilterData
+    public function spoofFiltersMaximal(): FilterData
     {
-        $minimal = $this->filtersMinimal()->toArray();
+        $minimal = $this->spoofFiltersMinimal()->toArray();
         $maximal = array_merge($minimal, [
             'partner' => 'partner',
             'relationship' => FinancialRelationship::reward_cloud_monies_on_account(),
-            'status' => SaleStatus::Pending(),
+            'status' => SaleStatus::pending(),
             'reference_number' => Uuid::uuid(),
             'order_by' => 'partner',
             'order_direction' => 'ASC'
         ]);
-
         return BrandTransferHistoryFilterData::from($maximal);
     }
 

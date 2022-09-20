@@ -18,8 +18,8 @@ abstract class ReportingJobHelper
     {
     }
 
-    abstract public function filtersMinimal(): FilterData;
-    abstract public function filtersMaximal(): FilterData;
+    abstract public function spoofFiltersMinimal(): FilterData;
+    abstract public function spoofFiltersMaximal(): FilterData;
 
     #[ArrayShape([
         'start_datetime' => "string",

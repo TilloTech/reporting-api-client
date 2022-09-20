@@ -19,11 +19,11 @@ class FinanceSalesReconciliationHelper extends ReportingJobHelper
         parent::__construct('finance_sales_reconciliation');
     }
 
-    public function requestMinimal(): ReportingJobRequestData
+    public function spoofRequestMinimal(): ReportingJobRequestData
     {
         return ReportingJobRequestData::from([
             'report_name' => $this->reportName,
-            'filters' => $this->filtersMinimal(),
+            'filters' => $this->spoofFiltersMinimal(),
             'formatting' => FormattingData::from([
                 'localisation' => $this->localisation(),
                 'column_flags' => $this->columnFlagsOff()
@@ -34,11 +34,11 @@ class FinanceSalesReconciliationHelper extends ReportingJobHelper
         ]);
     }
 
-    public function requestMaximal(): ReportingJobRequestData
+    public function spoofRequestMaximal(): ReportingJobRequestData
     {
         return ReportingJobRequestData::from([
             'report_name' => $this->reportName,
-            'filters' => $this->filtersMaximal(),
+            'filters' => $this->spoofFiltersMaximal(),
             'formatting' => FormattingData::from([
                 'localisation' => $this->localisation(),
                 'column_flags' => $this->columnFlagsOn()
@@ -49,14 +49,14 @@ class FinanceSalesReconciliationHelper extends ReportingJobHelper
         ]);
     }
 
-    public function filtersMinimal(): FilterData
+    public function spoofFiltersMinimal(): FilterData
     {
         return FinanceSalesReconciliationFilterData::from($this->filtersDateTimeRange());
     }
 
-    public function filtersMaximal(): FilterData
+    public function spoofFiltersMaximal(): FilterData
     {
-        $minimal = $this->filtersMinimal()->toArray();
+        $minimal = $this->spoofFiltersMinimal()->toArray();
         $maximal = array_merge($minimal, [
             'agency' => 'agency',
             'brand' => 'brand',
@@ -68,7 +68,7 @@ class FinanceSalesReconciliationHelper extends ReportingJobHelper
             'processor' => 'processor',
             'relationship' => FinancialRelationship::reward_cloud_monies_on_account(),
             'search_field' => 'search_field',
-            'status' => SaleStatus::Processing(),
+            'status' => SaleStatus::processing(),
             'transaction_type' => TransactionType::digital_issuance()
         ]);
         return FinanceSalesReconciliationFilterData::from($maximal);

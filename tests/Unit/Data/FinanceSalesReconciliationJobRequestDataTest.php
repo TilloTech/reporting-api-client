@@ -32,7 +32,7 @@ class FinanceSalesReconciliationJobRequestDataTest extends TestCase
     {
         $this->expectNotToPerformAssertions();
         // helper instantiates all nested Dtos
-        $this->jobHelper->requestMinimal();
+        $this->jobHelper->spoofRequestMinimal();
     }
 
     /**
@@ -42,7 +42,7 @@ class FinanceSalesReconciliationJobRequestDataTest extends TestCase
      {
          $this->expectNotToPerformAssertions();
          // helper instantiates all nested Dtos
-         $this->jobHelper->requestMaximal();
+         $this->jobHelper->spoofRequestMaximal();
      }
 
     /**
@@ -51,7 +51,7 @@ class FinanceSalesReconciliationJobRequestDataTest extends TestCase
     public function filter_dates_are_formatted_on_output()
     {
         $jobHelper = new FinanceSalesReconciliationHelper();
-        $outputs = $jobHelper->requestMinimal()->toArray();
+        $outputs = $jobHelper->spoofRequestMinimal()->toArray();
         $this->assertEquals(
             $jobHelper->filtersDateTimeRange()['start_datetime'],
             $outputs['filters']['start_datetime']

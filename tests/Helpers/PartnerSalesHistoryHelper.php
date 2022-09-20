@@ -19,7 +19,7 @@ class PartnerSalesHistoryHelper extends ReportingJobHelper
     {
         return ReportingJobRequestData::from([
             'report_name' => $this->reportName,
-            'filters' => $this->filtersMinimal(),
+            'filters' => $this->spoofFiltersMinimal(),
             'formatting' => FormattingData::from([
                 'localisation' => $this->localisation(),
                 'column_flags' => $this->columnFlagsOff()
@@ -34,7 +34,7 @@ class PartnerSalesHistoryHelper extends ReportingJobHelper
     {
         return ReportingJobRequestData::from([
             'report_name' => $this->reportName,
-            'filters' => $this->filtersMaximal(),
+            'filters' => $this->spoofFiltersMaximal(),
             'formatting' => FormattingData::from([
                 'localisation' => $this->localisation(),
                 'column_flags' => $this->columnFlagsOn()
@@ -45,7 +45,7 @@ class PartnerSalesHistoryHelper extends ReportingJobHelper
         ]);
     }
 
-    public function filtersMinimal(): FilterData
+    public function spoofFiltersMinimal(): FilterData
     {
         return PartnerSalesHistoryFilterData::from(array_merge([
                 'partner_id' => 1,
@@ -55,9 +55,9 @@ class PartnerSalesHistoryHelper extends ReportingJobHelper
         ));
     }
 
-    public function filtersMaximal(): FilterData
+    public function spoofFiltersMaximal(): FilterData
     {
-        $minimal = $this->filtersMinimal()->toArray();
+        $minimal = $this->spoofFiltersMinimal()->toArray();
         $maximal = array_merge($minimal, [
             'brand' => 'brand',
             'delivery_method' => DeliveryMethod::url(),

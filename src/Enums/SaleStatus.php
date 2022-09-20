@@ -7,11 +7,11 @@ namespace Tillo\ReportingApiClient\Enums;
 use Spatie\Enum\Enum;
 
 /**
- * @method static self Cancelled()
- * @method static self Processing()
- * @method static self Pending()
- * @method static self Requested()
- * @method static self Error()
+ * @method static self cancelled()
+ * @method static self processing()
+ * @method static self pending()
+ * @method static self requested()
+ * @method static self error()
  */
 class SaleStatus extends Enum
 {
