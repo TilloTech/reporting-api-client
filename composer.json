@@ -40,6 +40,9 @@
     "scripts": {
         "post-autoload-dump": [
             "@php ./vendor/bin/testbench package:discover --ansi"
+        ],
+        "test": [
+            "phpunit"
         ]
     },
     "minimum-stability": "stable",

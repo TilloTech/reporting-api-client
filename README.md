@@ -1,3 +1,8 @@
+# Development / Testing
+
+A Dockerfile is provided for dev/testing in a container
+Run tests from ide, or cli: composer test
+
 # Installation
 The Reporting Api Client package should be installed via [Composer](http://getcomposer.org/doc/00-intro.md).  
 To get the latest package version, add the repository in your composer.json 
