@@ -1,7 +1,11 @@
 # Development / Testing
 
 A Dockerfile is provided for dev/testing in a container
-Run tests from ide, or cli: composer test
+
+## Testing
+- connect to Tillo vpn to access dev reporting service API
+- doco exec reporting-api-client.package bash
+- composer test
 
 # Installation
 The Reporting Api Client package should be installed via [Composer](http://getcomposer.org/doc/00-intro.md).  
