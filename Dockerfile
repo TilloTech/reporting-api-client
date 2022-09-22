@@ -1,6 +1,6 @@
 FROM composer:latest as composer
 
-FROM php:8.0-fpm as base
+FROM php:8.0 as base
 
 WORKDIR /var/www
 

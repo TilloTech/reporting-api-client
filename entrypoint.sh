@@ -2,7 +2,7 @@
 
 if [ "$1" = "start" ]; then
 	echo "Running"
-	exec php-fpm
+	exec php
 else
 	echo "$@"
 	exec "$@"
