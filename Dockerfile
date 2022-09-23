@@ -4,6 +4,11 @@ FROM php:8.0 as base
 
 WORKDIR /var/www
 
+RUN apt update && apt install -y \
+	build-essential \
+	git \
+    zip
+
 COPY --from=composer /usr/bin/composer /usr/bin/composer
 
 ENTRYPOINT ["./entrypoint.sh"]
