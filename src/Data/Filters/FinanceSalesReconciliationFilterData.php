@@ -35,7 +35,8 @@ class FinanceSalesReconciliationFilterData extends Data implements FilterData
         public FinancialRelationship|null $relationship,
         public string|null                $search_field,
         public SaleStatus|null            $status,
-        public TransactionType|null       $transaction_type
+        /* @var  TransactionType[]|null $transaction_types type-safety NOT automatically enforced */
+        public array|null                 $transaction_types,
     )
     {
     }

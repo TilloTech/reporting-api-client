@@ -20,7 +20,7 @@ trait ApiReport
     /**
      *  Report files are stored in the cloud using following format
      *
-     *   <report-engine=reporting|core>/<date>/<request-id>/<report-name>.<report-file_type>
+     *   <report-engine=reporting|core>/<date>/<request-id>/<report-name>.<report-file_extension>
      *
      * eg reporting/2021-07-04/1c5824d4-f585-4e4c-a27d-9f17af157042/order_history_brand_agency.xsl
      */

@@ -28,7 +28,7 @@ class FinanceSalesReconciliationHelper extends ReportingJobHelper
                 'localisation' => $this->localisation(),
                 'column_flags' => $this->columnFlagsOff()
             ]),
-            'file_type' => 'csv',
+            'file_extension' => 'csv',
             'report_request_id' => Uuid::uuid(),
             'requester_id' => '1'
         ]);
@@ -43,7 +43,7 @@ class FinanceSalesReconciliationHelper extends ReportingJobHelper
                 'localisation' => $this->localisation(),
                 'column_flags' => $this->columnFlagsOn()
             ]),
-            'file_type' => 'csv',
+            'file_extension' => 'csv',
             'report_request_id' => Uuid::uuid(),
             'requester_id' => '1'
         ]);
@@ -69,7 +69,7 @@ class FinanceSalesReconciliationHelper extends ReportingJobHelper
             'relationship' => FinancialRelationship::reward_cloud_monies_on_account(),
             'search_field' => 'search_field',
             'status' => SaleStatus::processing(),
-            'transaction_type' => TransactionType::digital_issuance()
+            'transaction_types' => [TransactionType::digital_issuance()]
         ]);
         return FinanceSalesReconciliationFilterData::from($maximal);
     }

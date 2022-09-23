@@ -24,7 +24,7 @@ class PartnerSalesHistoryHelper extends ReportingJobHelper
                 'localisation' => $this->localisation(),
                 'column_flags' => $this->columnFlagsOff()
             ]),
-            'file_type' => 'csv',
+            'file_extension' => 'csv',
             'report_request_id' => Uuid::uuid(),
             'requester_id' => '1'
         ]);
@@ -39,7 +39,7 @@ class PartnerSalesHistoryHelper extends ReportingJobHelper
                 'localisation' => $this->localisation(),
                 'column_flags' => $this->columnFlagsOn()
             ]),
-            'file_type' => 'csv',
+            'file_extension' => 'csv',
             'report_request_id' => Uuid::uuid(),
             'requester_id' => '1'
         ]);

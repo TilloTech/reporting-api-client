@@ -34,7 +34,8 @@ class PartnerSalesHistoryFilterData extends Data implements FilterData
         public FinancialRelationship|null $financial_relationship,
         public string|null                $sector,
         public string|null                $tag,
-        public TransactionType|null       $transaction_type,
+        /* @var  TransactionType[]|null $transaction_types type-safety NOT automatically enforced */
+        public array|null                 $transaction_types,
         public string|null                $order_by,
         #[In(['ASC', 'DESC'])]
         public string|null                $order_direction

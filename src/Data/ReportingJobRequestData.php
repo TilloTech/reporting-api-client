@@ -25,7 +25,7 @@ class ReportingJobRequestData extends Data
         ])]
         public string                               $report_name,
         #[In(['csv', 'xls', 'xlsx'])]
-        public string                               $file_type,
+        public string                               $file_extension,
         public FilterData                           $filters,
         public FormattingData                       $formatting,
         public string                               $requester_id
