@@ -1,0 +1,71 @@
+<?php
+declare(strict_types=1);
+
+namespace Tests\Helpers;
+
+use Faker\Provider\Uuid;
+use JetBrains\PhpStorm\ArrayShape;
+use Tillo\ReportingApiClient\Data\Formatting\ColumnFlagsData;
+use Tillo\ReportingApiClient\Data\Formatting\LocalisationData;
+use Tillo\ReportingApiClient\Data\ReportingJobResponseData;
+use Tillo\ReportingApiClient\Interfaces\FilterData;
+
+abstract class ReportingJobHelper
+{
+    public function __construct(
+        protected string $reportName
+    )
+    {
+    }
+
+    abstract public function spoofFiltersMinimal(): FilterData;
+    abstract public function spoofFiltersMaximal(): FilterData;
+
+    #[ArrayShape([
+        'start_datetime' => "string",
+        'end_datetime' => "string"
+    ])]
+    public function filtersDateTimeRange(): array
+    {
+        return [
+            'start_datetime' => '2022-01-01 00:00:00',
+            'end_datetime' => '2022-01-01 23:59:59'
+        ];
+    }
+
+
+    public function localisation(): LocalisationData
+    {
+        return LocalisationData::from([
+            'timezone' => 'Europe/London',
+            'date_format' => 'Y/m/d',
+            'number_format' => ',.'
+        ]);
+    }
+
+    public function columnFlagsOff(): ColumnFlagsData
+    {
+        return ColumnFlagsData::from([
+            'has_commercial_role' => false,
+            'has_sectors' => false,
+            'has_tags' => false
+        ]);
+    }
+
+    public function columnFlagsOn(): ColumnFlagsData
+    {
+        return ColumnFlagsData::from([
+            'has_commercial_role' => true,
+            'has_sectors' => true,
+            'has_tags' => true
+        ]);
+    }
+
+    public function jobResponse(): ReportingJobResponseData
+    {
+        return ReportingJobResponseData::from([
+                'error' => null,
+                'job_id' => 1,
+        ]);
+    }
+}

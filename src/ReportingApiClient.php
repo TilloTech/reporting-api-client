@@ -1,0 +1,121 @@
+<?php
+declare(strict_types=1);
+
+namespace Tillo\ReportingApiClient;
+
+use Illuminate\Http\Client\Response;
+use Illuminate\Support\Facades\Http;
+use Throwable;
+use Tillo\ReportingApiClient\Data\ReportingJobRequestData;
+use Tillo\ReportingApiClient\Data\ReportingJobResponseData;
+use Illuminate\Http\Client\RequestException;
+
+/**
+ * Must be connected to Tillo vpn to use this client
+ */
+class ReportingApiClient
+{
+
+    const PRE_RESPONSE_ERROR_CODE = 1;
+    const RESPONSE_ERROR_CODE     = 2;
+
+    public function __construct(
+        public string $baseUrl,
+        public int    $timeout
+    )
+    {
+    }
+
+    /**
+     * @throws ReportingApiClientException
+     */
+    public function checkHealth(): void
+    {
+        $endpoint = '/health';
+        $this->getRequest($endpoint);
+    }
+
+    /**
+     * @throws ReportingApiClientException
+     */
+    public function requestReport(ReportingJobRequestData $requestData): ReportingJobResponseData
+    {
+        $endpoint = '/api/jobs';
+        $response = $this->postRequest(
+            $endpoint,
+            $requestData->toArray(),
+            $requestData->report_request_id
+        );
+
+        try {
+            return ReportingJobResponseData::from($response->json());
+        } catch (Throwable $previousException) {
+            throw ReportingApiClientException::buildException(
+                ReportingApiClient::RESPONSE_ERROR_CODE,
+                $endpoint,
+                $requestData->report_request_id,
+                $previousException,
+                $response->body()
+            );
+        }
+    }
+
+    /**
+     * @throws ReportingApiClientException
+     */
+    protected function getRequest(string $endpoint, array $requestParams = [], string $requestId = 'n/a'): Response
+    {
+        return $this->sendRequest('GET', $endpoint, $requestParams, $requestId);
+    }
+
+    /**
+     * @throws ReportingApiClientException
+     */
+    protected function postRequest(string $endpoint, array $requestParams = [], string $requestId = 'n/a'): Response
+    {
+        return $this->sendRequest('POST', $endpoint, $requestParams, $requestId);
+    }
+
+    /**
+     * @throws ReportingApiClientException
+     */
+    protected function sendRequest(
+        string $httpVerb,
+        string $endpoint,
+        array $requestParams,
+        string $requestId
+    ): Response
+    {
+        try {
+            $response = Http::baseUrl($this->baseUrl)
+                ->timeout($this->timeout)
+                ->acceptJson()
+                ->$httpVerb($endpoint, $requestParams);
+        } catch (Throwable $previousException) {
+            throw ReportingApiClientException::buildException(
+                ReportingApiClient::PRE_RESPONSE_ERROR_CODE,
+                $endpoint,
+                $requestId,
+                $previousException
+            );
+        }
+        try {
+            // throw if
+            // response has client or server exception
+            $response->throw();
+            // or api errors
+            if (isset($response['error'])) {
+                throw new RequestException($response);
+            }
+        } catch (RequestException $previousException) {
+            throw ReportingApiClientException::buildException(
+                ReportingApiClient::RESPONSE_ERROR_CODE,
+                $endpoint,
+                $requestId,
+                $previousException,
+                $response->body()
+            );
+        }
+        return $response;
+    }
+}

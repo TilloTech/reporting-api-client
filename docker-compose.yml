@@ -1,0 +1,15 @@
+version: "3.5"
+
+services:
+  reporting-api-client.package:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: development
+    image: reporting-api-client-dev
+    command: start
+    tty: true
+    volumes:
+      - ./:/var/www
+
+

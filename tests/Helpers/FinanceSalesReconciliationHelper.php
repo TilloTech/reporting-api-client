@@ -1,0 +1,77 @@
+<?php
+declare(strict_types=1);
+
+namespace Tests\Helpers;
+
+use Faker\Provider\Uuid;
+use Tillo\ReportingApiClient\Data\Filters\FinanceSalesReconciliationFilterData;
+use Tillo\ReportingApiClient\Data\Formatting\FormattingData;
+use Tillo\ReportingApiClient\Data\ReportingJobRequestData;
+use Tillo\ReportingApiClient\Enums\FinancialRelationship;
+use Tillo\ReportingApiClient\Enums\SaleStatus;
+use Tillo\ReportingApiClient\Enums\TransactionType;
+use Tillo\ReportingApiClient\Interfaces\FilterData;
+
+class FinanceSalesReconciliationHelper extends ReportingJobHelper
+{
+    public function __construct()
+    {
+        parent::__construct('finance_sales_reconciliation');
+    }
+
+    public function spoofRequestMinimal(): ReportingJobRequestData
+    {
+        return ReportingJobRequestData::from([
+            'report_name' => $this->reportName,
+            'filters' => $this->spoofFiltersMinimal(),
+            'formatting' => FormattingData::from([
+                'localisation' => $this->localisation(),
+                'column_flags' => $this->columnFlagsOff()
+            ]),
+            'file_extension' => 'csv',
+            'report_request_id' => Uuid::uuid(),
+            'requester_id' => '1'
+        ]);
+    }
+
+    public function spoofRequestMaximal(): ReportingJobRequestData
+    {
+        return ReportingJobRequestData::from([
+            'report_name' => $this->reportName,
+            'filters' => $this->spoofFiltersMaximal(),
+            'formatting' => FormattingData::from([
+                'localisation' => $this->localisation(),
+                'column_flags' => $this->columnFlagsOn()
+            ]),
+            'file_extension' => 'csv',
+            'report_request_id' => Uuid::uuid(),
+            'requester_id' => '1'
+        ]);
+    }
+
+    public function spoofFiltersMinimal(): FilterData
+    {
+        return FinanceSalesReconciliationFilterData::from($this->filtersDateTimeRange());
+    }
+
+    public function spoofFiltersMaximal(): FilterData
+    {
+        $minimal = $this->spoofFiltersMinimal()->toArray();
+        $maximal = array_merge($minimal, [
+            'agency' => 'agency',
+            'brand' => 'brand',
+            'brand_company' => 'brand_company',
+            'currency' => 'GBP',
+            'maximum_face_value' => '10.00',
+            'minimum_face_value' => '1.00',
+            'partner' => 'partner',
+            'processor' => 'processor',
+            'relationship' => FinancialRelationship::reward_cloud_monies_on_account(),
+            'search_field' => 'search_field',
+            'status' => SaleStatus::processing(),
+            'transaction_types' => [TransactionType::digital_issuance()]
+        ]);
+        return FinanceSalesReconciliationFilterData::from($maximal);
+    }
+
+}

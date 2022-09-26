@@ -1,0 +1,23 @@
+<?php
+declare(strict_types=1);
+
+
+namespace Tillo\ReportingApiClient\Enums;
+
+use Spatie\Enum\Enum;
+
+/**
+ * @method static self cancelled_digital_issuance()
+ * @method static self cancelled_physical_activation()
+ * @method static self cancelled_physical_top_up()
+ * @method static self digital_issuance()
+ * @method static self physical_activation()
+ * @method static self physical_top_up()
+ * @method static self balance_check()
+ * @method static self digital_cash_out()
+ * @method static self physical_cash_out()
+ */
+class TransactionType extends Enum
+{
+
+}
