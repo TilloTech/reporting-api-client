@@ -58,7 +58,10 @@ class BrandTransferHistoryHelper extends ReportingJobHelper
         $minimal = $this->spoofFiltersMinimal()->toArray();
         $maximal = array_merge($minimal, [
             'partner' => 'partner',
-            'relationship' => FinancialRelationship::reward_cloud_monies_on_account(),
+            'financial_relationships' => [
+                FinancialRelationship::reward_cloud_monies_on_account(),
+                FinancialRelationship::reward_cloud_credit()
+            ],
             'status' => SaleStatus::pending(),
             'reference_number' => Uuid::uuid(),
             'order_by' => 'partner',
