@@ -78,8 +78,8 @@ class ReportStatusUpdateDataTest extends TestCase
             ReportStatusUpdateData::validate($this->validMessage);
         } catch (BadMethodCallException $e) {
             $this->assertStringStartsWith(
-                    "There's no value foo defined for enum",
-                    $e->getMessage()
+                "There's no value foo defined for enum",
+                $e->getMessage()
             );
             return;
         }
