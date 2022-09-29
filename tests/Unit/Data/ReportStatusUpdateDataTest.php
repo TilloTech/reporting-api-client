@@ -4,10 +4,11 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Data;
 
+use BadMethodCallException;
 use Faker\Provider\Uuid;
+use Illuminate\Validation\ValidationException;
 use Orchestra\Testbench\TestCase;
 use Spatie\LaravelData\LaravelDataServiceProvider;
-use Throwable;
 use Tillo\ReportingApiClient\Data\MqMessages\ReportStatusUpdateData;
 
 class ReportStatusUpdateDataTest extends TestCase
@@ -52,13 +53,19 @@ class ReportStatusUpdateDataTest extends TestCase
      */
     public function it_validates_id_is_uuid()
     {
-        $this->expectNotToPerformAssertions();
         $this->validMessage['id'] = 'not-a-uuid';
         try {
             ReportStatusUpdateData::validate($this->validMessage);
-            $this->fail();
-        } catch (Throwable $e) {
+        } catch (ValidationException $e) {
+            $this->assertSame([
+                'id' => [
+                    'The id must be a valid UUID.'
+                ]
+            ], $e->validator->errors()->messages());
+            return;
         }
+
+        $this->fail('Expected ValidationException but none got');
     }
 
     /**
@@ -66,13 +73,18 @@ class ReportStatusUpdateDataTest extends TestCase
      */
     public function it_validates_status_is_enum()
     {
-        $this->expectNotToPerformAssertions();
         $this->validMessage['status'] = 'foo';
         try {
             ReportStatusUpdateData::validate($this->validMessage);
-            $this->fail();
-        } catch (Throwable $e) {
+        } catch (BadMethodCallException $e) {
+            $this->assertStringStartsWith(
+                    "There's no value foo defined for enum",
+                    $e->getMessage()
+            );
+            return;
         }
+
+        $this->fail('Expected BadMethodCallException but none got');
     }
 
     /**
@@ -80,13 +92,18 @@ class ReportStatusUpdateDataTest extends TestCase
      */
     public function it_validates_job_type_is_enum()
     {
-        $this->expectNotToPerformAssertions();
-        $this->validMessage['job_type'] = 'foo';
+        $this->validMessage['job_type'] = 'bar';
         try {
             ReportStatusUpdateData::validate($this->validMessage);
-            $this->fail();
-        } catch (Throwable $e) {
+        } catch (BadMethodCallException $e) {
+            $this->assertStringStartsWith(
+                "There's no value bar defined for enum",
+                $e->getMessage()
+            );
+            return;
         }
+
+        $this->fail('Expected BadMethodCallException but none got');
     }
 
     /**
@@ -94,13 +111,19 @@ class ReportStatusUpdateDataTest extends TestCase
      */
     public function it_validates_job_id_is_filled()
     {
-        $this->expectNotToPerformAssertions();
         $this->validMessage['job_id'] = '';
         try {
             ReportStatusUpdateData::validate($this->validMessage);
-            $this->fail();
-        } catch (Throwable $e) {
+        } catch (ValidationException $e) {
+            $this->assertSame([
+                'job_id' => [
+                    'The job id field must have a value.'
+                ]
+            ], $e->validator->errors()->messages());
+            return;
         }
+
+        $this->fail('Expected ValidationException but none got');
     }
 
     /**
@@ -108,12 +131,18 @@ class ReportStatusUpdateDataTest extends TestCase
      */
     public function it_validates_user_id_is_filled()
     {
-        $this->expectNotToPerformAssertions();
         $this->validMessage['user_id'] = '';
         try {
             ReportStatusUpdateData::validate($this->validMessage);
-            $this->fail();
-        } catch (Throwable $e) {
+        } catch (ValidationException $e) {
+            $this->assertSame([
+                'user_id' => [
+                    'The user id field must have a value.'
+                ]
+            ], $e->validator->errors()->messages());
+            return;
         }
+
+        $this->fail('Expected ValidationException but none got');
     }
 }
