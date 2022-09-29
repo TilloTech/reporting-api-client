@@ -31,11 +31,13 @@ class PartnerSalesHistoryFilterData extends Data implements FilterData
         public string|null                $brand,
         public DeliveryMethod|null        $delivery_method,
         public DiscountType|null          $discount_type,
-        public FinancialRelationship|null $financial_relationship,
+        /* @var  FinancialRelationship[]|null $financial_relationships type-safety NOT automatically enforced */
+        public array|null                 $financial_relationships,
         public string|null                $sector,
         public string|null                $tag,
         /* @var  TransactionType[]|null $transaction_types type-safety NOT automatically enforced */
         public array|null                 $transaction_types,
+        // the sort order and direction of the report query may also be passed in
         public string|null                $order_by,
         #[In(['ASC', 'DESC'])]
         public string|null                $order_direction

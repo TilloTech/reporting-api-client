@@ -61,17 +61,21 @@ class ReportingApiClient
     }
 
     /**
+     * Not all endpoints have requestParams
+     * Not all endpoints require a unique client requestId
      * @throws ReportingApiClientException
      */
-    protected function getRequest(string $endpoint, array $requestParams = [], string $requestId = 'n/a'): Response
+    protected function getRequest(string $endpoint, array $requestParams = [], string $requestId = ''): Response
     {
         return $this->sendRequest('GET', $endpoint, $requestParams, $requestId);
     }
 
     /**
+     * Not all endpoints have requestParams
+     * Not all endpoints require a unique client requestId
      * @throws ReportingApiClientException
      */
-    protected function postRequest(string $endpoint, array $requestParams = [], string $requestId = 'n/a'): Response
+    protected function postRequest(string $endpoint, array $requestParams = [], string $requestId = ''): Response
     {
         return $this->sendRequest('POST', $endpoint, $requestParams, $requestId);
     }
