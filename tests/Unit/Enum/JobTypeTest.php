@@ -18,6 +18,8 @@ class JobTypeTest extends TestCase
     {
         $enum = JobType::fromKebab('ad-hoc');
         EnumAssertions::assertIsEnum($enum);
+        EnumAssertions::assertSameEnumLabel($enum, JobType::ad_hoc()->label);
+        EnumAssertions::assertSameEnumValue($enum, JobType::ad_hoc()->value);
     }
 
 
