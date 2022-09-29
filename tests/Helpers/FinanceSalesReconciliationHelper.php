@@ -66,7 +66,10 @@ class FinanceSalesReconciliationHelper extends ReportingJobHelper
             'minimum_face_value' => '1.00',
             'partner' => 'partner',
             'processor' => 'processor',
-            'relationship' => FinancialRelationship::reward_cloud_monies_on_account(),
+            'financial_relationships' => [
+                FinancialRelationship::reward_cloud_monies_on_account(),
+                FinancialRelationship::reward_cloud_credit()
+            ],
             'search_field' => 'search_field',
             'status' => SaleStatus::processing(),
             'transaction_types' => [TransactionType::digital_issuance()]

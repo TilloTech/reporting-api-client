@@ -62,7 +62,10 @@ class PartnerSalesHistoryHelper extends ReportingJobHelper
             'brand' => 'brand',
             'delivery_method' => DeliveryMethod::url(),
             'discount_type' => DiscountType::standard(),
-            'financial_relationship' => FinancialRelationship::reward_cloud_monies_on_account(),
+            'financial_relationships' => [
+                FinancialRelationship::reward_cloud_monies_on_account(),
+                FinancialRelationship::reward_cloud_credit()
+            ],
             'sector' => 'sector',
             'tag' => 'tag',
             'transaction_types' => [TransactionType::digital_issuance()],

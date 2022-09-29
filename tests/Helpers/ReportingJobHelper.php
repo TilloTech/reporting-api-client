@@ -3,7 +3,6 @@ declare(strict_types=1);
 
 namespace Tests\Helpers;
 
-use Faker\Provider\Uuid;
 use JetBrains\PhpStorm\ArrayShape;
 use Tillo\ReportingApiClient\Data\Formatting\ColumnFlagsData;
 use Tillo\ReportingApiClient\Data\Formatting\LocalisationData;

@@ -27,9 +27,11 @@ class BrandTransferHistoryFilterData extends Data implements FilterData
         public bool                       $is_brand_company,
         // optional
         public string|null                $partner,
-        public FinancialRelationship|null $relationship,
+        /* @var  FinancialRelationship[]|null $financial_relationships type-safety NOT automatically enforced */
+        public array|null                 $financial_relationships,
         public SaleStatus|null            $status,
         public string|null                $reference_number,
+        // the sort order and direction of the report query may also be passed in
         public string|null                $order_by,
         #[In(['ASC', 'DESC'])]
         public string|null                $order_direction

@@ -5,7 +5,6 @@ namespace Tests\Unit\Data;
 
 use Orchestra\Testbench\TestCase;
 use Spatie\LaravelData\LaravelDataServiceProvider;
-use Tests\Helpers\BrandSalesHistoryHelper;
 use Tests\Helpers\BrandTransferHistoryHelper;
 
 class BrandTransferHistoryJobRequestDataTest extends TestCase
