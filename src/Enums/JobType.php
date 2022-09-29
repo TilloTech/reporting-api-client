@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Tillo\ReportingApiClient\Enums;
 
 use Spatie\Enum\Enum;
-use Tillo\ReportingApiClient\Traits\HasKebabEnumValues;
 
 /**
  * @method static self adhoc()
@@ -13,5 +12,4 @@ use Tillo\ReportingApiClient\Traits\HasKebabEnumValues;
  */
 class JobType extends Enum
 {
-    use HasKebabEnumValues;
 }
