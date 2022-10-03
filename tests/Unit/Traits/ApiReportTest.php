@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Tests\Unit\Traits;
+namespace Tillo\ReportingApiClient\Tests\Unit\Traits;
 
 use Faker\Provider\Uuid;
 use Illuminate\Support\Facades\Config;

@@ -1,13 +1,13 @@
 <?php
 declare(strict_types=1);
 
-namespace Tests\Integration;
+namespace Tillo\ReportingApiClient\Tests\Integration;
 
 use Illuminate\Http\Client\RequestException;
 use Illuminate\Support\Facades\Http;
 use Orchestra\Testbench\TestCase;
 use Spatie\LaravelData\LaravelDataServiceProvider;
-use Tests\Helpers\FinanceSalesReconciliationHelper;
+use Tillo\ReportingApiClient\Tests\Helpers\FinanceSalesReconciliationHelper;
 use Tillo\ReportingApiClient\Data\ReportingJobResponseData;
 use Tillo\ReportingApiClient\ReportingApiClient;
 use Tillo\ReportingApiClient\ReportingApiClientException;

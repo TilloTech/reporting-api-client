@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Tests\Helpers;
+namespace Tillo\ReportingApiClient\Tests\Helpers;
 
 use JetBrains\PhpStorm\ArrayShape;
 use Tillo\ReportingApiClient\Data\Formatting\ColumnFlagsData;

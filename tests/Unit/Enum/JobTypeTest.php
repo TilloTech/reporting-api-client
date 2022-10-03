@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 
-namespace Tests\Unit\Enum;
+namespace Tillo\ReportingApiClient\Tests\Unit\Enum;
 
 use Orchestra\Testbench\TestCase;
 use Spatie\Enum\Phpunit\EnumAssertions;
