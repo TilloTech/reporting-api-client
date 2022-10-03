@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Tests\Helpers;
+namespace Tillo\ReportingApiClient\Tests\Helpers;
 
 use Faker\Provider\Uuid;
 use Tillo\ReportingApiClient\Data\Filters\PartnerSalesHistoryFilterData;

@@ -1,11 +1,11 @@
 <?php
 declare(strict_types=1);
 
-namespace Tests\Unit\Data;
+namespace Tillo\ReportingApiClient\Tests\Unit\Data;
 
 use Orchestra\Testbench\TestCase;
 use Spatie\LaravelData\LaravelDataServiceProvider;
-use Tests\Helpers\BrandTransferHistoryHelper;
+use Tillo\ReportingApiClient\Tests\Helpers\BrandTransferHistoryHelper;
 
 class BrandTransferHistoryJobRequestDataTest extends TestCase
 {

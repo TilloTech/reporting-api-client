@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 
-namespace Tests\Unit\Data;
+namespace Tillo\ReportingApiClient\Tests\Unit\Data;
 
 use BadMethodCallException;
 use Faker\Provider\Uuid;
