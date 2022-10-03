@@ -15,6 +15,11 @@ return [
         'brand_sales_history' => env('REPORTING_API_BRAND_SALES_HISTORY_ENABLED', false),
         'brand_transfer_history' => env('REPORTING_API_BRAND_TRANSFER_HISTORY_ENABLED', false),
     ],
+    // feature flag for sending comparisons
+    // 'my_report' will only send comparisons while legacy reporting is active i.e.
+    //      send_legacy_comparisons_to_s3 = true
+    //      AND reports.my_report = false
+    'send_legacy_comparisons_to_s3' => env('REPORTING_API_SEND_LEGACY_COMPARISONS_TO_S3', false),
     'url' => env('REPORTING_API_URL', 'http://reporting.dev.tillo.dev:8080'),
     'timeout' => env('REPORTING_API_TIMEOUT', 5)
 ];
