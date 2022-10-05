@@ -40,6 +40,7 @@ class ReportingApiClientTest extends TestCase
 
     /**
      * @test
+     * @group integration
      */
     public function check_reporting_service_health(): void
     {
@@ -54,6 +55,7 @@ class ReportingApiClientTest extends TestCase
     /**
      * error with code gen-1
      * @test
+     * @group integration
      */
     public function gen_1_unknown_error_is_wrapped_in_reporting_api_exception(): void
     {
@@ -93,6 +95,7 @@ class ReportingApiClientTest extends TestCase
     /**
      * error with code gen-2
      * @test
+     * @group integration
      */
     public function gen_2_invalid_arguments_response_error_is_wrapped_in_reporting_api_exception(): void
     {
@@ -132,6 +135,7 @@ class ReportingApiClientTest extends TestCase
 
     /**
      * @test
+     * @group integration
      */
     public function vanilla_job_request_data_returns_job_response_data(): void
     {
