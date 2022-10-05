@@ -7,6 +7,7 @@ namespace Tillo\ReportingApiClient\Enums;
 use Spatie\Enum\Enum;
 
 /**
+ * @method static self success()
  * @method static self cancelled()
  * @method static self processing()
  * @method static self pending()
