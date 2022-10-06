@@ -54,6 +54,12 @@ class FinanceSalesReconciliationHelper extends ReportingJobHelper
         return FinanceSalesReconciliationFilterData::from($this->filtersDateTimeRange());
     }
 
+    /**
+     * financial_relationships simulates ALL_TILLO
+     * transaction_types simulates ALL_DIGITAL
+     *
+     * @return FilterData
+     */
     public function spoofFiltersMaximal(): FilterData
     {
         $minimal = $this->spoofFiltersMinimal()->toArray();
@@ -71,8 +77,12 @@ class FinanceSalesReconciliationHelper extends ReportingJobHelper
                 FinancialRelationship::reward_cloud_credit()
             ],
             'search_field' => 'search_field',
-            'status' => SaleStatus::processing(),
-            'transaction_types' => [TransactionType::digital_issuance()]
+            'status' => SaleStatus::success(),
+            'transaction_types' => [
+                TransactionType::digital_issuance(),
+                TransactionType::cancelled_digital_issuance(),
+                TransactionType::digital_cash_out()
+            ]
         ]);
         return FinanceSalesReconciliationFilterData::from($maximal);
     }
