@@ -33,6 +33,8 @@ class ReportingApiClientTest extends TestCase
         foreach ($expected as $reportName) {
             $app->config->set("reporting-api-client.reports.{$reportName}", true);
         }
+        $disabledReportName = 'agency_sales_history';
+        $app->config->set("reporting-api-client.reports.{$disabledReportName}", false);
     }
 
     /**
