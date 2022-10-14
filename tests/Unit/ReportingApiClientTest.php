@@ -47,7 +47,7 @@ class ReportingApiClientTest extends TestCase
         $expected = ['finance_sales_reconciliation', 'partner_sales_history_detail'];
 
         // when
-        $actual = $this->client->reportsEnabled();
+        $actual = $this->client->listEnabledReports();
         // then
         $this->assertEquals($expected, $actual);
     }

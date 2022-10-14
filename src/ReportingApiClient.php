@@ -124,7 +124,7 @@ class ReportingApiClient
         return $response;
     }
 
-    public function reportsEnabled(): array
+    public function listEnabledReports(): array
     {
         $enabled = collect(Config::get('reporting-api-client.reports'))->filter();
         return $enabled->keys()->toArray();
