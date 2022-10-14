@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace Tillo\ReportingApiClient;
 
 use Illuminate\Http\Client\Response;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Http;
 use Throwable;
 use Tillo\ReportingApiClient\Data\ReportingJobRequestData;
@@ -121,5 +122,11 @@ class ReportingApiClient
             );
         }
         return $response;
+    }
+
+    public function listEnabledReports(): array
+    {
+        $enabled = collect(Config::get('reporting-api-client.reports'))->filter();
+        return $enabled->keys()->toArray();
     }
 }
