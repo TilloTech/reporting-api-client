@@ -146,4 +146,25 @@ class ReportStatusUpdateDataTest extends TestCase
 
         $this->fail('Expected ValidationException but none got');
     }
+
+    /**
+     * @test
+     */
+    public function it_validates_report_name_is_enum()
+    {
+        $this->validMessage['report_name'] = 'bar';
+        try {
+            ReportStatusUpdateData::validate($this->validMessage);
+        } catch (BadMethodCallException $e) {
+            $this->assertStringStartsWith(
+                "There's no value bar defined for enum",
+                $e->getMessage()
+            );
+            return;
+        }
+
+        $this->fail('Expected BadMethodCallException but none got');
+    }
+
+
 }
