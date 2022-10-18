@@ -14,8 +14,11 @@ use Tillo\ReportingApiClient\Interfaces\FilterData;
 
 class FinanceSalesReconciliationHelper extends ReportingJobHelper
 {
+    public string $uuid;
+
     public function __construct()
     {
+        $this->uuid = Uuid::uuid();
         parent::__construct('finance_sales_reconciliation');
     }
 
@@ -29,7 +32,7 @@ class FinanceSalesReconciliationHelper extends ReportingJobHelper
                 'column_flags' => $this->columnFlagsOff()
             ]),
             'file_extension' => 'csv',
-            'report_request_id' => Uuid::uuid(),
+            'report_request_id' => $this->uuid,
             'requester_id' => '1'
         ]);
     }
@@ -44,7 +47,7 @@ class FinanceSalesReconciliationHelper extends ReportingJobHelper
                 'column_flags' => $this->columnFlagsOn()
             ]),
             'file_extension' => 'csv',
-            'report_request_id' => Uuid::uuid(),
+            'report_request_id' => $this->uuid,
             'requester_id' => '1'
         ]);
     }

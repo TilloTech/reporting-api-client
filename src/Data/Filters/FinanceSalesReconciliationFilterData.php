@@ -9,6 +9,7 @@ use Spatie\LaravelData\Attributes\WithTransformer;
 use Spatie\LaravelData\Casts\DateTimeInterfaceCast;
 use Spatie\LaravelData\Data;
 use Spatie\LaravelData\Transformers\DateTimeInterfaceTransformer;
+use Tillo\ReportingApiClient\Data\Transformers\NullableEnumArrayTransformer;
 use Tillo\ReportingApiClient\Enums\FinancialRelationship;
 use Tillo\ReportingApiClient\Enums\SaleStatus;
 use Tillo\ReportingApiClient\Enums\TransactionType;
@@ -32,10 +33,12 @@ class FinanceSalesReconciliationFilterData extends Data implements FilterData
         public float|null                 $minimum_face_value,
         public string|null                $partner,
         public string|null                $processor,
+        #[WithTransformer(NullableEnumArrayTransformer::class)]
         /* @var  FinancialRelationship[]|null $financial_relationships type-safety NOT automatically enforced */
         public array|null                 $financial_relationships,
         public string|null                $search_field,
         public SaleStatus|null            $status,
+        #[WithTransformer(NullableEnumArrayTransformer::class)]
         /* @var  TransactionType[]|null $transaction_types type-safety NOT automatically enforced */
         public array|null                 $transaction_types,
     )

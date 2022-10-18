@@ -5,6 +5,7 @@ namespace Tillo\ReportingApiClient\Tests\Unit\Data;
 
 use Orchestra\Testbench\TestCase;
 use Spatie\LaravelData\LaravelDataServiceProvider;
+use Tillo\ReportingApiClient\Enums\ReportName;
 use Tillo\ReportingApiClient\Tests\Helpers\PartnerSalesHistoryHelper;
 
 class PartnerSalesHistoryJobRequestDataTest extends TestCase
@@ -62,8 +63,8 @@ class PartnerSalesHistoryJobRequestDataTest extends TestCase
     public function reportNameProvider(): array
     {
         return [
-            ['order_history_partner_detailed'],
-            ['order_history_partner_summary'],
+            [ReportName::partner_sales_history_detail()->value],
+            [ReportName::partner_sales_history_summary()->value],
         ];
     }
 }

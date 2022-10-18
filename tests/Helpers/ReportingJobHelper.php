@@ -7,14 +7,16 @@ use JetBrains\PhpStorm\ArrayShape;
 use Tillo\ReportingApiClient\Data\Formatting\ColumnFlagsData;
 use Tillo\ReportingApiClient\Data\Formatting\LocalisationData;
 use Tillo\ReportingApiClient\Data\ReportingJobResponseData;
+use Tillo\ReportingApiClient\Enums\ReportName;
 use Tillo\ReportingApiClient\Interfaces\FilterData;
 
 abstract class ReportingJobHelper
 {
-    public function __construct(
-        protected string $reportName
-    )
+    public ReportName $reportName;
+
+    public function __construct(string $reportName)
     {
+        $this->reportName = ReportName::from($reportName);
     }
 
     abstract public function spoofFiltersMinimal(): FilterData;

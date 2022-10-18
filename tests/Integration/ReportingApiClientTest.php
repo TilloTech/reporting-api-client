@@ -3,10 +3,15 @@ declare(strict_types=1);
 
 namespace Tillo\ReportingApiClient\Tests\Integration;
 
+use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Http\Client\RequestException;
 use Illuminate\Support\Facades\Http;
 use Orchestra\Testbench\TestCase;
+use Spatie\Enum\Enum;
 use Spatie\LaravelData\LaravelDataServiceProvider;
+use Spatie\LaravelData\Transformers\ArrayableTransformer;
+use Spatie\LaravelData\Transformers\DateTimeInterfaceTransformer;
+use Spatie\LaravelData\Transformers\EnumTransformer;
 use Tillo\ReportingApiClient\Tests\Helpers\FinanceSalesReconciliationHelper;
 use Tillo\ReportingApiClient\Data\ReportingJobResponseData;
 use Tillo\ReportingApiClient\ReportingApiClient;
@@ -36,6 +41,13 @@ class ReportingApiClientTest extends TestCase
     {
         $app->config->set('reporting-api-client.url', 'http://reporting.dev.tillo.dev:8080');
         $app->config->set('reporting-api-client.timeout', '5');
+
+        $enumClass = Enum::class;
+        $app->config->set("data.transformers.$enumClass", EnumTransformer::class);
+        $dateTimeClass = DateTimeInterface::class;
+        $app->config->set("data.transformers.$dateTimeClass", DateTimeInterfaceTransformer::class);
+        $arrayableClass = Arrayable::class;
+        $app->config->set("data.transformers.$arrayableClass", ArrayableTransformer::class);
     }
 
     /**
