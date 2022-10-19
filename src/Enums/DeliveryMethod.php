@@ -9,6 +9,8 @@ use Spatie\Enum\Enum;
 use Tillo\ReportingApiClient\Traits\HasKebabEnumValues;
 
 /**
+ * @codeCoverageIgnore
+ *
  * @method static self code()
  * @method static self email()
  * @method static self expiring_url()

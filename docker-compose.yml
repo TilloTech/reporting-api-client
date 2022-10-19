@@ -11,5 +11,5 @@ services:
     tty: true
     volumes:
       - ./:/var/www
-
-
+      - ./local/xdebug/xdebug.ini:/usr/local/etc/php/conf.d/docker-php-ext-xdebug.ini
+      - ./local/php/local.ini:/usr/local/etc/php/conf.d/local.ini

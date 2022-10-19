@@ -7,6 +7,8 @@ namespace Tillo\ReportingApiClient\Enums;
 use Spatie\Enum\Enum;
 
 /**
+ * @codeCoverageIgnore
+ *
  * @method static self received()
  * @method static self queued()
  * @method static self processing()

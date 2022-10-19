@@ -17,8 +17,10 @@ CMD ["start"]
 
 FROM base as development
 
-RUN apt update  && \
-    pecl install xdebug && \
+COPY --from=mlocati/php-extension-installer /usr/bin/install-php-extensions /usr/local/bin/
+
+RUN chmod +x /usr/local/bin/install-php-extensions && \
+    install-php-extensions xdebug pcov && \
 	touch /var/log/xdebug.log
 
 CMD ["start"]

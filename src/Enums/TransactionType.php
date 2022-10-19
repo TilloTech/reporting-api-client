@@ -7,6 +7,8 @@ namespace Tillo\ReportingApiClient\Enums;
 use Spatie\Enum\Enum;
 
 /**
+ * @codeCoverageIgnore
+ *
  * @method static self cancelled_digital_issuance()
  * @method static self cancelled_physical_activation()
  * @method static self cancelled_physical_top_up()

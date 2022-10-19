@@ -19,8 +19,8 @@ abstract class ReportingJobHelper
         $this->reportName = ReportName::from($reportName);
     }
 
-    abstract public function spoofFiltersMinimal(): FilterData;
-    abstract public function spoofFiltersMaximal(): FilterData;
+    abstract protected function spoofFiltersMinimal(): FilterData;
+    abstract protected function spoofFiltersMaximal(): FilterData;
 
     #[ArrayShape([
         'start_datetime' => "string",
@@ -33,7 +33,6 @@ abstract class ReportingJobHelper
             'end_datetime' => '2022-01-01 23:59:59'
         ];
     }
-
 
     public function localisation(): LocalisationData
     {

@@ -11,7 +11,7 @@ class ReportingApiClientException extends Exception
     public static function buildException(
         int        $code,
         string     $endpoint,
-        string     $requestId,
+        ?string     $requestId,
         ?Throwable $previousException,
         ?string    $responseBody = null
     ): self
@@ -24,7 +24,7 @@ class ReportingApiClientException extends Exception
         );
     }
 
-    public static function prepareMessage(string $requestId, string $endpoint, ?string $responseBody): string
+    public static function prepareMessage(?string $requestId, string $endpoint, ?string $responseBody): string
     {
         $message = "Request {$requestId} failed to reporting-api endpoint {$endpoint}.";
         return is_null($responseBody)
