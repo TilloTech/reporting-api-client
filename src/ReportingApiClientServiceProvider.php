@@ -13,7 +13,7 @@ class ReportingApiClientServiceProvider extends PackageServiceProvider
     {
         $package
             ->name('reporting-api-client')
-            ->hasConfigFile();
+            ->hasConfigFile(['reporting-api-client', 'data']);
     }
 
     public function packageRegistered()

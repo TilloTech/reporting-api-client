@@ -34,7 +34,7 @@ If new reports have been added to the config file, add --force to overwrite the 
 php artisan vendor:publish --tag=reporting-api-client-config 
 ```
 
-This will create the `config/reporting-api-client.php` configuration file.
+This will create the `config/reporting-api-client.php` and `config/data` configuration files.
 
 # End points
 Source of truth for up to date report endpoints is:

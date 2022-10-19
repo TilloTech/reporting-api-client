@@ -9,8 +9,10 @@ use Spatie\LaravelData\Attributes\Validation\Uuid;
 use Spatie\LaravelData\Attributes\WithCast;
 use Spatie\LaravelData\Data;
 use Tillo\ReportingApiClient\Data\Casts\JobTypeCast;
+use Tillo\ReportingApiClient\Data\Casts\ReportNameCast;
 use Tillo\ReportingApiClient\Data\Casts\ReportStatusCast;
 use Tillo\ReportingApiClient\Enums\JobType;
+use Tillo\ReportingApiClient\Enums\ReportName;
 use Tillo\ReportingApiClient\Enums\ReportStatus;
 
 class ReportStatusUpdateData extends Data
@@ -18,13 +20,20 @@ class ReportStatusUpdateData extends Data
     public function __construct(
         #[Uuid]
         public string           $id,
+
         #[WithCast(ReportStatusCast::class)]
         public ReportStatus     $status,
+
         #[WithCast(JobTypeCast::class)]
         public JobType          $job_type,
+
         #[Filled]
         public string           $job_id,
+
         #[Filled]
-        public string           $user_id
+        public string           $user_id,
+
+        #[WithCast(ReportNameCast::class)]
+        public ReportName       $report_name
     ){}
 }

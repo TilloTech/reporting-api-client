@@ -16,8 +16,4 @@ use Spatie\Enum\Enum;
  */
 class SaleStatus extends Enum
 {
-    public static function fromString(string $value): self
-    {
-        return parent::from(ucfirst(strtolower($value)));
-    }
 }
