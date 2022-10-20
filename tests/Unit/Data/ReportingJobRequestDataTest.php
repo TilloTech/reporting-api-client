@@ -10,6 +10,7 @@ use Spatie\LaravelData\LaravelDataServiceProvider;
 use Spatie\LaravelData\Transformers\ArrayableTransformer;
 use Spatie\LaravelData\Transformers\DateTimeInterfaceTransformer;
 use Spatie\LaravelData\Transformers\EnumTransformer;
+use Tillo\ReportingApiClient\Tests\Helpers\FinanceSalesReconciliationHelper;
 use Tillo\ReportingApiClient\Tests\Helpers\ProvidesRequestHelpers;
 
 class ReportingJobRequestDataTest extends TestCase
@@ -36,12 +37,11 @@ class ReportingJobRequestDataTest extends TestCase
 
     /**
      * @test
-     * @dataProvider requestHelperProvider
      */
-    public function finance_sales_reconciliation_request_minimal_transforms_to_primitive_values(string $helperClass)
+    public function finance_sales_reconciliation_request_minimal_transforms_to_primitive_values()
     {
         // given
-        $helper = new $helperClass();
+        $helper = new FinanceSalesReconciliationHelper();
         $expectedPrimitiveValues = [
             'report_request_id' => $helper->uuid,
             'report_name' => $helper->reportName->value,
@@ -87,12 +87,11 @@ class ReportingJobRequestDataTest extends TestCase
 
     /**
      * @test
-     * @dataProvider requestHelperProvider
      */
-    public function finance_sales_reconciliation_request_maximal_transforms_to_primitive_values(string $helperClass)
+    public function finance_sales_reconciliation_request_maximal_transforms_to_primitive_values()
     {
         // given
-        $helper = new $helperClass();
+        $helper = new FinanceSalesReconciliationHelper();
         $expectedPrimitiveValues = [
             'report_request_id' => $helper->uuid,
             'report_name' => $helper->reportName->value,

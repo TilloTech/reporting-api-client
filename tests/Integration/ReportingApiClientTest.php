@@ -72,7 +72,7 @@ class ReportingApiClientTest extends TestCase
     /**
      * error with code gen-1
      * @test
-     * @dataProvider requestHelperProvider
+     * @dataProvider integratedRequestHelperProvider
      * @group integration
      */
     public function gen_1_unknown_error_is_wrapped_in_reporting_api_exception(string $helperClass): void
@@ -90,7 +90,7 @@ class ReportingApiClientTest extends TestCase
             ])
         ]);
         // code: gen-1 = unknown error
-        $jobHelper = new $helperClass();
+        $jobHelper = new $helperClass($this->dataName());
         $requestData = $jobHelper->spoofRequestMinimal();
         $expectedMessageStartsWith = ReportingApiClientException::prepareMessage(
             $requestData->report_request_id,
@@ -113,7 +113,7 @@ class ReportingApiClientTest extends TestCase
     /**
      * error with code gen-2
      * @test
-     * @dataProvider requestHelperProvider
+     * @dataProvider integratedRequestHelperProvider
      * @group integration
      */
     public function gen_2_invalid_arguments_response_error_is_wrapped_in_reporting_api_exception(string $helperClass): void
@@ -131,7 +131,7 @@ class ReportingApiClientTest extends TestCase
             ])
         ]);
         // code: gen-2 = invalid arguments
-        $jobHelper = new $helperClass();
+        $jobHelper = new $helperClass($this->dataName());
         $requestData = $jobHelper->spoofRequestMaximal();
 
         $expectedMessageStartsWith = ReportingApiClientException::prepareMessage(
@@ -195,25 +195,26 @@ class ReportingApiClientTest extends TestCase
 
     /**
      * @test
-     * @dataProvider requestHelperProvider
+     * @dataProvider integratedRequestHelperProvider
      * @group integration
      */
     public function maximal_job_request_data_returns_job_response_data(string $helperClass): void
     {
-        $jobHelper = new $helperClass();
+        $jobHelper = new $helperClass($this->dataName());
         $requestData = $jobHelper->spoofRequestMaximal();
+        var_dump($requestData->toArray());
         $responseData = $this->client->requestReport($requestData);
         $this->assertInstanceOf(ReportingJobResponseData::class, $responseData);
     }
 
     /**
      * @test
-     * @dataProvider requestHelperProvider
+     * @dataProvider integratedRequestHelperProvider
      * @group integration
      */
     public function minimal_job_request_data_returns_job_response_data(string $helperClass): void
     {
-        $jobHelper = new $helperClass();
+        $jobHelper = new $helperClass($this->dataName());
         $requestData = $jobHelper->spoofRequestMinimal();
         $responseData = $this->client->requestReport($requestData);
         $this->assertInstanceOf(ReportingJobResponseData::class, $responseData);

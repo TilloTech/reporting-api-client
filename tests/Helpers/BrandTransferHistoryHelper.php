@@ -13,7 +13,15 @@ use Tillo\ReportingApiClient\Interfaces\FilterData;
 
 class BrandTransferHistoryHelper extends ReportingJobHelper
 {
-    public function requestMinimal(): ReportingJobRequestData
+    public string $uuid;
+
+    public function __construct(string $reportName)
+    {
+        $this->uuid = Uuid::uuid();
+        parent::__construct($reportName);
+    }
+
+    public function spoofRequestMinimal(): ReportingJobRequestData
     {
         return ReportingJobRequestData::from([
             'report_name' => $this->reportName,
@@ -23,12 +31,12 @@ class BrandTransferHistoryHelper extends ReportingJobHelper
                 'column_flags' => $this->columnFlagsOff()
             ]),
             'file_extension' => 'csv',
-            'report_request_id' => Uuid::uuid(),
+            'report_request_id' => $this->uuid,
             'requester_id' => '1'
         ]);
     }
 
-    public function requestMaximal(): ReportingJobRequestData
+    public function spoofRequestMaximal(): ReportingJobRequestData
     {
         return ReportingJobRequestData::from([
             'report_name' => $this->reportName,
@@ -38,7 +46,7 @@ class BrandTransferHistoryHelper extends ReportingJobHelper
                 'column_flags' => $this->columnFlagsOn()
             ]),
             'file_extension' => 'csv',
-            'report_request_id' => Uuid::uuid(),
+            'report_request_id' => $this->uuid,
             'requester_id' => '1'
         ]);
     }
@@ -63,7 +71,7 @@ class BrandTransferHistoryHelper extends ReportingJobHelper
                 FinancialRelationship::reward_cloud_credit()
             ],
             'status' => SaleStatus::pending(),
-            'reference_number' => Uuid::uuid(),
+            'reference_number' => $this->uuid,
             'order_by' => 'partner',
             'order_direction' => 'ASC'
         ]);
