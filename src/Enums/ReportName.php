@@ -7,6 +7,8 @@ namespace Tillo\ReportingApiClient\Enums;
 use Spatie\Enum\Enum;
 
 /**
+ * @codeCoverageIgnore
+ *
  * @method static self finance_sales_reconciliation()
  * @method static self partner_sales_history_detail()
  * @method static self partner_sales_history_summary()

@@ -4,12 +4,13 @@ declare(strict_types=1);
 namespace Tillo\ReportingApiClient;
 
 use Illuminate\Http\Client\Response;
+use Illuminate\Http\Client\RequestException;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Http;
 use Throwable;
 use Tillo\ReportingApiClient\Data\ReportingJobRequestData;
 use Tillo\ReportingApiClient\Data\ReportingJobResponseData;
-use Illuminate\Http\Client\RequestException;
+use Tillo\ReportingApiClient\Data\ReportUrlResponseData;
 
 /**
  * Must be connected to Tillo vpn to use this client
@@ -55,6 +56,27 @@ class ReportingApiClient
                 ReportingApiClient::RESPONSE_ERROR_CODE,
                 $endpoint,
                 $requestData->report_request_id,
+                $previousException,
+                $response->body()
+            );
+        }
+    }
+
+    /**
+     * @throws ReportingApiClientException
+     */
+    public function requestReportUrl(string $jobId): string
+    {
+        $endpoint = "/api/jobs/{$jobId}/url";
+        $response = $this->getRequest($endpoint);
+
+        try {
+            return ReportUrlResponseData::from($response->json())->url;
+        } catch (Throwable $previousException) {
+            throw ReportingApiClientException::buildException(
+                ReportingApiClient::RESPONSE_ERROR_CODE,
+                $endpoint,
+                null,
                 $previousException,
                 $response->body()
             );

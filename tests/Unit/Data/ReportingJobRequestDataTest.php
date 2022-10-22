@@ -10,10 +10,12 @@ use Spatie\LaravelData\LaravelDataServiceProvider;
 use Spatie\LaravelData\Transformers\ArrayableTransformer;
 use Spatie\LaravelData\Transformers\DateTimeInterfaceTransformer;
 use Spatie\LaravelData\Transformers\EnumTransformer;
-use Tillo\ReportingApiClient\Tests\Helpers\FinanceSalesReconciliationHelper;
+use Tillo\ReportingApiClient\Tests\Helpers\ProvidesRequestHelpers;
 
 class ReportingJobRequestDataTest extends TestCase
 {
+    use ProvidesRequestHelpers;
+
     protected function getPackageProviders($app): array
     {
         return [
@@ -31,13 +33,66 @@ class ReportingJobRequestDataTest extends TestCase
         $app->config->set("data.transformers.$arrayableClass", ArrayableTransformer::class);
     }
 
+
     /**
      * @test
+     * @dataProvider requestHelperProvider
      */
-    public function finance_sales_reconciliation_request_transforms_to_primitive_values()
+    public function finance_sales_reconciliation_request_minimal_transforms_to_primitive_values(string $helperClass)
     {
         // given
-        $helper = new FinanceSalesReconciliationHelper();
+        $helper = new $helperClass();
+        $expectedPrimitiveValues = [
+            'report_request_id' => $helper->uuid,
+            'report_name' => $helper->reportName->value,
+            'file_extension' => 'csv',
+            'filters' => [
+                'start_datetime' => '2022-01-01 00:00:00',
+                'end_datetime' => '2022-01-01 23:59:59',
+                'agency' => null,
+                'brand' => null,
+                'brand_company' => null,
+                'currency' => null,
+                'maximum_face_value' => null,
+                'minimum_face_value' => null,
+                'partner' => null,
+                'processor' => null,
+                'financial_relationships' => null,
+                'search_field' => null,
+                'status' => null,
+                'transaction_types' => null
+            ],
+            'formatting' => [
+                'localisation' => [
+                    'timezone' => 'Europe/London',
+                    'date_format' => 'Y/m/d',
+                    'number_format' => ',.'
+                ],
+                'column_flags' => [
+                    'has_commercial_role' => false,
+                    'has_sectors' => false,
+                    'has_tags' => false
+                ],
+            ],
+            'requester_id' => '1'
+        ];
+        $request = $helper->spoofRequestMinimal();
+
+        //when
+        $actual = $request->toArray();
+
+        // then
+        $this->assertEquals($expectedPrimitiveValues, $actual);
+    }
+
+    /**
+     * @test
+     * @dataProvider requestHelperProvider
+     */
+    public function finance_sales_reconciliation_request_maximal_transforms_to_primitive_values(string $helperClass)
+    {
+        // given
+        $helper = new $helperClass();
         $expectedPrimitiveValues = [
             'report_request_id' => $helper->uuid,
             'report_name' => $helper->reportName->value,

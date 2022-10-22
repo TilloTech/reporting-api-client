@@ -8,6 +8,8 @@ use Spatie\Enum\Enum;
 use Tillo\ReportingApiClient\Traits\HasKebabEnumValues;
 
 /**
+ * @codeCoverageIgnore
+ *
  * @method static self reward_cloud_monies_on_account()
  * @method static self reward_cloud_credit()
  * @method static self brand_monies_on_account()

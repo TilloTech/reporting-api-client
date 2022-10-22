@@ -7,13 +7,15 @@ namespace Tillo\ReportingApiClient\Data\Transformers;
 use Spatie\LaravelData\Support\DataProperty;
 use Spatie\LaravelData\Transformers\Transformer;
 
-class NullableEnumArrayTransformer implements Transformer
+class EnumArrayTransformer implements Transformer
 {
+    /**
+     * @param DataProperty $property
+     * @param mixed $value DataTransformer never passes in null
+     * @return mixed
+     */
     public function transform(DataProperty $property, mixed $value): mixed
     {
-        if (empty($value)) {
-            return [];
-        }
         $values = [];
         foreach ($value as $enum) {
             $values[] = $enum->value;

@@ -52,7 +52,7 @@ class FinanceSalesReconciliationHelper extends ReportingJobHelper
         ]);
     }
 
-    public function spoofFiltersMinimal(): FilterData
+    protected function spoofFiltersMinimal(): FilterData
     {
         return FinanceSalesReconciliationFilterData::from($this->filtersDateTimeRange());
     }
@@ -63,7 +63,7 @@ class FinanceSalesReconciliationHelper extends ReportingJobHelper
      *
      * @return FilterData
      */
-    public function spoofFiltersMaximal(): FilterData
+    protected function spoofFiltersMaximal(): FilterData
     {
         $minimal = $this->spoofFiltersMinimal()->toArray();
         $maximal = array_merge($minimal, [
