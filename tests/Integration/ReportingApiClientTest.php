@@ -202,7 +202,7 @@ class ReportingApiClientTest extends TestCase
     {
         $jobHelper = new $helperClass($this->dataName());
         $requestData = $jobHelper->spoofRequestMaximal();
-        var_dump($requestData->toArray());
+
         $responseData = $this->client->requestReport($requestData);
         $this->assertInstanceOf(ReportingJobResponseData::class, $responseData);
     }

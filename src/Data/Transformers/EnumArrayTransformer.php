@@ -12,9 +12,9 @@ class EnumArrayTransformer implements Transformer
     /**
      * @param DataProperty $property
      * @param mixed $value DataTransformer never passes in null
-     * @return mixed
+     * @return array
      */
-    public function transform(DataProperty $property, mixed $value): mixed
+    public function transform(DataProperty $property, mixed $value): array
     {
         $values = [];
         foreach ($value as $enum) {
