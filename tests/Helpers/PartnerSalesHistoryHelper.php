@@ -55,10 +55,8 @@ class PartnerSalesHistoryHelper extends ReportingJobHelper
 
     public function spoofFiltersMinimal(): FilterData
     {
-        return PartnerSalesHistoryFilterData::from(array_merge([
-                'partner_id' => 1,
-                'currency' => 'GBP',
-            ],
+        return PartnerSalesHistoryFilterData::from(array_merge(
+            $this->spoofRequiredInputs(),
             $this->filtersDateTimeRange()
         ));
     }
@@ -66,7 +64,21 @@ class PartnerSalesHistoryHelper extends ReportingJobHelper
     public function spoofFiltersMaximal(): FilterData
     {
         $minimal = $this->spoofFiltersMinimal()->toArray();
-        $maximal = array_merge($minimal, [
+        $maximal = array_merge($minimal, $this->spoofOptionalInputs());
+        return PartnerSalesHistoryFilterData::from($maximal);
+    }
+
+    protected function spoofRequiredInputs(): array
+    {
+        return [
+            'partner_id' => 1,
+            'currency' => 'GBP',
+        ];
+    }
+
+    protected function spoofOptionalInputs(): array
+    {
+        return [
             'brand' => 'brand',
             'delivery_method' => DeliveryMethod::url(),
             'discount_type' => DiscountType::standard(),
@@ -79,8 +91,6 @@ class PartnerSalesHistoryHelper extends ReportingJobHelper
             'transaction_types' => [TransactionType::digital_issuance()],
             'order_by' => 'brand',
             'order_direction' => 'ASC'
-        ]);
-        return PartnerSalesHistoryFilterData::from($maximal);
+        ];
     }
-
 }

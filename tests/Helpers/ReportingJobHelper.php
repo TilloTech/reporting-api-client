@@ -20,11 +20,14 @@ abstract class ReportingJobHelper
         $this->reportName = ReportName::from($reportName);
     }
 
-    abstract protected function spoofRequestMinimal(): ReportingJobRequestData;
-    abstract protected function spoofRequestMaximal(): ReportingJobRequestData;
+    abstract public function spoofRequestMinimal(): ReportingJobRequestData;
+    abstract public function spoofRequestMaximal(): ReportingJobRequestData;
 
     abstract protected function spoofFiltersMinimal(): FilterData;
     abstract protected function spoofFiltersMaximal(): FilterData;
+
+    abstract protected function spoofRequiredInputs(): array;
+    abstract protected function spoofOptionalInputs(): array;
 
     #[ArrayShape([
         'start_datetime' => "string",
@@ -38,7 +41,43 @@ abstract class ReportingJobHelper
         ];
     }
 
-    public function localisation(): LocalisationData
+    #[ArrayShape([
+        'start_datetime' => "string",
+        'end_datetime' => "string"
+    ])]
+    public function filtersDateTimeRangeToday(): array
+    {
+        return [
+            'start_datetime' => '2022-01-01 00:00:00',
+            'end_datetime' => '2022-01-01 23:59:59'
+        ];
+    }
+
+    #[ArrayShape([
+        'start_datetime' => "string",
+        'end_datetime' => "string"
+    ])]
+    public function filtersDateTimeRangeYesterday(): array
+    {
+        return [
+            'start_datetime' => '2022-01-01 00:00:00',
+            'end_datetime' => '2022-01-01 23:59:59'
+        ];
+    }
+
+    #[ArrayShape([
+        'start_datetime' => "string",
+        'end_datetime' => "string"
+    ])]
+    public function filtersDateTimeRangeYesterdayAndToday(): array
+    {
+        return [
+            'start_datetime' => '2022-01-01 00:00:00',
+            'end_datetime' => '2022-01-01 23:59:59'
+        ];
+    }
+
+    protected function localisation(): LocalisationData
     {
         return LocalisationData::from([
             'timezone' => 'Europe/London',
@@ -47,7 +86,7 @@ abstract class ReportingJobHelper
         ]);
     }
 
-    public function columnFlagsOff(): ColumnFlagsData
+    protected function columnFlagsOff(): ColumnFlagsData
     {
         return ColumnFlagsData::from([
             'has_commercial_role' => false,
@@ -56,7 +95,7 @@ abstract class ReportingJobHelper
         ]);
     }
 
-    public function columnFlagsOn(): ColumnFlagsData
+    protected function columnFlagsOn(): ColumnFlagsData
     {
         return ColumnFlagsData::from([
             'has_commercial_role' => true,
