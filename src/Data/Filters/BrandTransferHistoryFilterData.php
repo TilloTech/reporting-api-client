@@ -10,6 +10,7 @@ use Spatie\LaravelData\Attributes\WithTransformer;
 use Spatie\LaravelData\Casts\DateTimeInterfaceCast;
 use Spatie\LaravelData\Data;
 use Spatie\LaravelData\Transformers\DateTimeInterfaceTransformer;
+use Tillo\ReportingApiClient\Data\Transformers\EnumArrayTransformer;
 use Tillo\ReportingApiClient\Enums\FinancialRelationship;
 use Tillo\ReportingApiClient\Enums\SaleStatus;
 use Tillo\ReportingApiClient\Interfaces\FilterData;
@@ -27,6 +28,7 @@ class BrandTransferHistoryFilterData extends Data implements FilterData
         public bool                       $is_brand_company,
         // optional
         public string|null                $partner,
+        #[WithTransformer(EnumArrayTransformer::class)]
         /* @var  FinancialRelationship[]|null $financial_relationships type-safety NOT automatically enforced */
         public array|null                 $financial_relationships,
         public SaleStatus|null            $status,

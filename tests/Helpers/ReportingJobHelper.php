@@ -6,6 +6,7 @@ namespace Tillo\ReportingApiClient\Tests\Helpers;
 use JetBrains\PhpStorm\ArrayShape;
 use Tillo\ReportingApiClient\Data\Formatting\ColumnFlagsData;
 use Tillo\ReportingApiClient\Data\Formatting\LocalisationData;
+use Tillo\ReportingApiClient\Data\ReportingJobRequestData;
 use Tillo\ReportingApiClient\Data\ReportingJobResponseData;
 use Tillo\ReportingApiClient\Enums\ReportName;
 use Tillo\ReportingApiClient\Interfaces\FilterData;
@@ -18,6 +19,9 @@ abstract class ReportingJobHelper
     {
         $this->reportName = ReportName::from($reportName);
     }
+
+    abstract protected function spoofRequestMinimal(): ReportingJobRequestData;
+    abstract protected function spoofRequestMaximal(): ReportingJobRequestData;
 
     abstract protected function spoofFiltersMinimal(): FilterData;
     abstract protected function spoofFiltersMaximal(): FilterData;
