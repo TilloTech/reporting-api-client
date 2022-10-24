@@ -23,7 +23,6 @@ class BrandTransferHistoryHelper extends ReportingJobHelper
 
     public function spoofRequestMinimal(): ReportingJobRequestData
     {
-        $dateTimeFilters = $this->filtersDateTimeRangeToday();
         return ReportingJobRequestData::from([
             'report_name' => $this->reportName,
             'filters' => $this->spoofFiltersMinimal(),
@@ -52,11 +51,12 @@ class BrandTransferHistoryHelper extends ReportingJobHelper
         ]);
     }
 
-    public function spoofFiltersMinimal(): FilterData
+    public function spoofFiltersMinimal(string $startDay = self::REPRESENTATIVE_DAY,
+                                        string $endDay = self::REPRESENTATIVE_DAY): FilterData
     {
         return BrandTransferHistoryFilterData::from(array_merge(
             $this->spoofRequiredInputs(),
-            $this->filtersDateTimeRange()
+            $this->filtersDateTimeRange($startDay, $endDay)
         ));
     }
 

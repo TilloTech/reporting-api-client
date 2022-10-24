@@ -13,6 +13,9 @@ use Tillo\ReportingApiClient\Interfaces\FilterData;
 
 abstract class ReportingJobHelper
 {
+    // dev environment has both analytics data and core data for this day
+    const REPRESENTATIVE_DAY = '2022-08-08';
+
     public ReportName $reportName;
 
     public function __construct(string $reportName)
@@ -33,47 +36,14 @@ abstract class ReportingJobHelper
         'start_datetime' => "string",
         'end_datetime' => "string"
     ])]
-    public function filtersDateTimeRange(): array
+    public function filtersDateTimeRange(
+        string $startDay = self::REPRESENTATIVE_DAY,
+        string $endDay = self::REPRESENTATIVE_DAY
+    ): array
     {
         return [
-            'start_datetime' => '2022-01-01 00:00:00',
-            'end_datetime' => '2022-01-01 23:59:59'
-        ];
-    }
-
-    #[ArrayShape([
-        'start_datetime' => "string",
-        'end_datetime' => "string"
-    ])]
-    public function filtersDateTimeRangeToday(): array
-    {
-        return [
-            'start_datetime' => '2022-01-01 00:00:00',
-            'end_datetime' => '2022-01-01 23:59:59'
-        ];
-    }
-
-    #[ArrayShape([
-        'start_datetime' => "string",
-        'end_datetime' => "string"
-    ])]
-    public function filtersDateTimeRangeYesterday(): array
-    {
-        return [
-            'start_datetime' => '2022-01-01 00:00:00',
-            'end_datetime' => '2022-01-01 23:59:59'
-        ];
-    }
-
-    #[ArrayShape([
-        'start_datetime' => "string",
-        'end_datetime' => "string"
-    ])]
-    public function filtersDateTimeRangeYesterdayAndToday(): array
-    {
-        return [
-            'start_datetime' => '2022-01-01 00:00:00',
-            'end_datetime' => '2022-01-01 23:59:59'
+            'start_datetime' => "$startDay 00:00:00",
+            'end_datetime' => "$endDay 23:59:59"
         ];
     }
 

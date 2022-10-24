@@ -52,11 +52,12 @@ class FinanceSalesReconciliationHelper extends ReportingJobHelper
         ]);
     }
 
-    protected function spoofFiltersMinimal(): FilterData
+    protected function spoofFiltersMinimal(string $startDay = self::REPRESENTATIVE_DAY,
+                                           string $endDay = self::REPRESENTATIVE_DAY): FilterData
     {
         return FinanceSalesReconciliationFilterData::from(array_merge(
             $this->spoofRequiredInputs(),
-            $this->filtersDateTimeRange()
+            $this->filtersDateTimeRange($startDay, $endDay)
         ));
     }
 

@@ -53,12 +53,12 @@ class BrandSalesHistoryHelper extends ReportingJobHelper
         ]);
     }
 
-    protected function spoofFiltersMinimal(): FilterData
+    protected function spoofFiltersMinimal(string $startDay = self::REPRESENTATIVE_DAY,
+                                           string $endDay = self::REPRESENTATIVE_DAY): FilterData
     {
-        $dateTimeFilters = $this->filtersDateTimeRangeToday();
         return BrandSalesHistoryFilterData::from(array_merge(
             $this->spoofRequiredInputs(),
-            $dateTimeFilters
+            $this->filtersDateTimeRange($startDay, $endDay)
         ));
     }
 

@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace Tillo\ReportingApiClient\Tests\Integration;
 
+use Carbon\Carbon;
 use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Http\Client\RequestException;
 use Illuminate\Support\Facades\Http;
@@ -216,6 +217,50 @@ class ReportingApiClientTest extends TestCase
     {
         $jobHelper = new $helperClass($this->dataName());
         $requestData = $jobHelper->spoofRequestMinimal();
+        $responseData = $this->client->requestReport($requestData);
+        $this->assertInstanceOf(ReportingJobResponseData::class, $responseData);
+    }
+
+    /**
+     * @test
+     * @dataProvider integratedRequestHelperProvider
+     * @group integration
+     */
+    public function today_job_request_data_returns_job_response_data(string $helperClass): void
+    {
+        $jobHelper = new $helperClass($this->dataName());
+        $day = Carbon::today()->toDateString();
+        $requestData = $jobHelper->spoofRequestMinimal($day, $day);
+        $responseData = $this->client->requestReport($requestData);
+        $this->assertInstanceOf(ReportingJobResponseData::class, $responseData);
+    }
+
+    /**
+     * @test
+     * @dataProvider integratedRequestHelperProvider
+     * @group integration
+     */
+    public function yesterday_job_request_data_returns_job_response_data(string $helperClass): void
+    {
+        $jobHelper = new $helperClass($this->dataName());
+        $day = Carbon::yesterday()->toDateString();
+        $requestData = $jobHelper->spoofRequestMinimal($day, $day);
+        $responseData = $this->client->requestReport($requestData);
+        $this->assertInstanceOf(ReportingJobResponseData::class, $responseData);
+    }
+
+    /**
+     * @test
+     * @dataProvider integratedRequestHelperProvider
+     * @group integration
+     */
+    public function yesterday_today_job_request_data_returns_job_response_data(string $helperClass): void
+    {
+        $jobHelper = new $helperClass($this->dataName());
+        $yesterday = Carbon::yesterday()->toDateString();
+        $today = Carbon::today()->toDateString();
+        $requestData = $jobHelper->spoofRequestMinimal($yesterday, $today);
+
         $responseData = $this->client->requestReport($requestData);
         $this->assertInstanceOf(ReportingJobResponseData::class, $responseData);
     }
