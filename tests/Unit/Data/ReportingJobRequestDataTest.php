@@ -12,6 +12,7 @@ use Spatie\LaravelData\Transformers\DateTimeInterfaceTransformer;
 use Spatie\LaravelData\Transformers\EnumTransformer;
 use Tillo\ReportingApiClient\Tests\Helpers\FinanceSalesReconciliationHelper;
 use Tillo\ReportingApiClient\Tests\Helpers\ProvidesRequestHelpers;
+use Tillo\ReportingApiClient\Tests\Helpers\ReportingJobHelper;
 
 class ReportingJobRequestDataTest extends TestCase
 {
@@ -42,13 +43,14 @@ class ReportingJobRequestDataTest extends TestCase
     {
         // given
         $helper = new FinanceSalesReconciliationHelper();
+        $day = ReportingJobHelper::REPRESENTATIVE_DAY;
         $expectedPrimitiveValues = [
             'report_request_id' => $helper->uuid,
             'report_name' => $helper->reportName->value,
             'file_extension' => 'csv',
             'filters' => [
-                'start_datetime' => '2022-01-01 00:00:00',
-                'end_datetime' => '2022-01-01 23:59:59',
+                'start_datetime' => "$day 00:00:00",
+                'end_datetime' => "$day 23:59:59",
                 'agency' => null,
                 'brand' => null,
                 'brand_company' => null,
@@ -92,13 +94,14 @@ class ReportingJobRequestDataTest extends TestCase
     {
         // given
         $helper = new FinanceSalesReconciliationHelper();
+        $day = ReportingJobHelper::REPRESENTATIVE_DAY;
         $expectedPrimitiveValues = [
             'report_request_id' => $helper->uuid,
             'report_name' => $helper->reportName->value,
             'file_extension' => 'csv',
             'filters' => [
-                'start_datetime' => '2022-01-01 00:00:00',
-                'end_datetime' => '2022-01-01 23:59:59',
+                'start_datetime' => "$day 00:00:00",
+                'end_datetime' => "$day 23:59:59",
                 'agency' => 'agency',
                 'brand' => 'brand',
                 'brand_company' => 'brand_company',
