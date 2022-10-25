@@ -12,8 +12,6 @@ trait ProvidesRequestHelpers
     {
         return [
             ReportName::finance_sales_reconciliation()->value => [FinanceSalesReconciliationHelper::class],
-            ReportName::brand_transfer_history()->value => [BrandTransferHistoryHelper::class],
-            ReportName::partner_sales_history_detail()->value => [PartnerSalesHistoryHelper::class],
         ];
     }
 
