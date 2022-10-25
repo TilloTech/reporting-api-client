@@ -53,20 +53,33 @@ class PartnerSalesHistoryHelper extends ReportingJobHelper
         ]);
     }
 
-    public function spoofFiltersMinimal(): FilterData
+    public function spoofFiltersMinimal(string $startDay = self::REPRESENTATIVE_DAY,
+                                        string $endDay = self::REPRESENTATIVE_DAY): FilterData
     {
-        return PartnerSalesHistoryFilterData::from(array_merge([
-                'partner_id' => 1,
-                'currency' => 'GBP',
-            ],
-            $this->filtersDateTimeRange()
+        return PartnerSalesHistoryFilterData::from(array_merge(
+            $this->spoofRequiredInputs(),
+            $this->filtersDateTimeRange($startDay, $endDay)
         ));
     }
 
     public function spoofFiltersMaximal(): FilterData
     {
         $minimal = $this->spoofFiltersMinimal()->toArray();
-        $maximal = array_merge($minimal, [
+        $maximal = array_merge($minimal, $this->spoofOptionalInputs());
+        return PartnerSalesHistoryFilterData::from($maximal);
+    }
+
+    protected function spoofRequiredInputs(): array
+    {
+        return [
+            'partner_id' => 1,
+            'currency' => 'GBP',
+        ];
+    }
+
+    protected function spoofOptionalInputs(): array
+    {
+        return [
             'brand' => 'brand',
             'delivery_method' => DeliveryMethod::url(),
             'discount_type' => DiscountType::standard(),
@@ -79,8 +92,6 @@ class PartnerSalesHistoryHelper extends ReportingJobHelper
             'transaction_types' => [TransactionType::digital_issuance()],
             'order_by' => 'brand',
             'order_direction' => 'ASC'
-        ]);
-        return PartnerSalesHistoryFilterData::from($maximal);
+        ];
     }
-
 }

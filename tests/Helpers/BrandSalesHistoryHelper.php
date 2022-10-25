@@ -53,20 +53,33 @@ class BrandSalesHistoryHelper extends ReportingJobHelper
         ]);
     }
 
-    public function spoofFiltersMinimal(): FilterData
+    protected function spoofFiltersMinimal(string $startDay = self::REPRESENTATIVE_DAY,
+                                           string $endDay = self::REPRESENTATIVE_DAY): FilterData
     {
-        return BrandSalesHistoryFilterData::from(array_merge([
-                'brand_company_id' => 1,
-                'currency' => 'GBP',
-            ],
-            $this->filtersDateTimeRange()
+        return BrandSalesHistoryFilterData::from(array_merge(
+            $this->spoofRequiredInputs(),
+            $this->filtersDateTimeRange($startDay, $endDay)
         ));
     }
 
-    public function spoofFiltersMaximal(): FilterData
+    protected function spoofRequiredInputs(): array
+    {
+        return [
+            'brand_company_id' => 1,
+            'currency' => 'GBP',
+        ];
+    }
+
+    protected function spoofFiltersMaximal(): FilterData
     {
         $minimal = $this->spoofFiltersMinimal()->toArray();
-        $maximal = array_merge($minimal, [
+        $maximal = array_merge($minimal, $this->spoofOptionalInputs());
+        return BrandSalesHistoryFilterData::from($maximal);
+    }
+
+    protected function spoofOptionalInputs(): array
+    {
+        return [
             'brand' => 'brand',
             'delivery_method' => DeliveryMethod::url(),
             'discount_type' => DiscountType::standard(),
@@ -79,8 +92,6 @@ class BrandSalesHistoryHelper extends ReportingJobHelper
             'transaction_types' => [TransactionType::digital_issuance()],
             'order_by' => 'brand',
             'order_direction' => 'ASC'
-        ]);
-        return BrandSalesHistoryFilterData::from($maximal);
+        ];
     }
-
 }

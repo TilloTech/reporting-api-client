@@ -52,9 +52,18 @@ class FinanceSalesReconciliationHelper extends ReportingJobHelper
         ]);
     }
 
-    protected function spoofFiltersMinimal(): FilterData
+    protected function spoofFiltersMinimal(string $startDay = self::REPRESENTATIVE_DAY,
+                                           string $endDay = self::REPRESENTATIVE_DAY): FilterData
     {
-        return FinanceSalesReconciliationFilterData::from($this->filtersDateTimeRange());
+        return FinanceSalesReconciliationFilterData::from(array_merge(
+            $this->spoofRequiredInputs(),
+            $this->filtersDateTimeRange($startDay, $endDay)
+        ));
+    }
+
+    protected function spoofRequiredInputs(): array
+    {
+        return [];
     }
 
     /**
@@ -65,8 +74,15 @@ class FinanceSalesReconciliationHelper extends ReportingJobHelper
      */
     protected function spoofFiltersMaximal(): FilterData
     {
-        $minimal = $this->spoofFiltersMinimal()->toArray();
-        $maximal = array_merge($minimal, [
+        return FinanceSalesReconciliationFilterData::from(array_merge(
+            $this->spoofFiltersMinimal()->toArray(),
+            $this->spoofOptionalInputs(),
+        ));
+    }
+
+    protected function spoofOptionalInputs(): array
+    {
+        return [
             'agency' => 'agency',
             'brand' => 'brand',
             'brand_company' => 'brand_company',
@@ -86,8 +102,6 @@ class FinanceSalesReconciliationHelper extends ReportingJobHelper
                 TransactionType::cancelled_digital_issuance(),
                 TransactionType::digital_cash_out()
             ]
-        ]);
-        return FinanceSalesReconciliationFilterData::from($maximal);
+        ];
     }
-
 }

@@ -13,6 +13,9 @@ use Tillo\ReportingApiClient\Interfaces\FilterData;
 
 abstract class ReportingJobHelper
 {
+    // dev environment has both analytics data and core data for this day
+    const REPRESENTATIVE_DAY = '2022-08-08';
+
     public ReportName $reportName;
 
     public function __construct(string $reportName)
@@ -20,25 +23,31 @@ abstract class ReportingJobHelper
         $this->reportName = ReportName::from($reportName);
     }
 
-    abstract protected function spoofRequestMinimal(): ReportingJobRequestData;
-    abstract protected function spoofRequestMaximal(): ReportingJobRequestData;
+    abstract public function spoofRequestMinimal(): ReportingJobRequestData;
+    abstract public function spoofRequestMaximal(): ReportingJobRequestData;
 
     abstract protected function spoofFiltersMinimal(): FilterData;
     abstract protected function spoofFiltersMaximal(): FilterData;
+
+    abstract protected function spoofRequiredInputs(): array;
+    abstract protected function spoofOptionalInputs(): array;
 
     #[ArrayShape([
         'start_datetime' => "string",
         'end_datetime' => "string"
     ])]
-    public function filtersDateTimeRange(): array
+    public function filtersDateTimeRange(
+        string $startDay = self::REPRESENTATIVE_DAY,
+        string $endDay = self::REPRESENTATIVE_DAY
+    ): array
     {
         return [
-            'start_datetime' => '2022-01-01 00:00:00',
-            'end_datetime' => '2022-01-01 23:59:59'
+            'start_datetime' => "$startDay 00:00:00",
+            'end_datetime' => "$endDay 23:59:59"
         ];
     }
 
-    public function localisation(): LocalisationData
+    protected function localisation(): LocalisationData
     {
         return LocalisationData::from([
             'timezone' => 'Europe/London',
@@ -47,7 +56,7 @@ abstract class ReportingJobHelper
         ]);
     }
 
-    public function columnFlagsOff(): ColumnFlagsData
+    protected function columnFlagsOff(): ColumnFlagsData
     {
         return ColumnFlagsData::from([
             'has_commercial_role' => false,
@@ -56,7 +65,7 @@ abstract class ReportingJobHelper
         ]);
     }
 
-    public function columnFlagsOn(): ColumnFlagsData
+    protected function columnFlagsOn(): ColumnFlagsData
     {
         return ColumnFlagsData::from([
             'has_commercial_role' => true,

@@ -51,20 +51,34 @@ class BrandTransferHistoryHelper extends ReportingJobHelper
         ]);
     }
 
-    public function spoofFiltersMinimal(): FilterData
+    public function spoofFiltersMinimal(string $startDay = self::REPRESENTATIVE_DAY,
+                                        string $endDay = self::REPRESENTATIVE_DAY): FilterData
     {
-        return BrandTransferHistoryFilterData::from(array_merge([
-                'brand_or_brand_company_id' => 1,
-                'is_brand_company' => true
-            ],
-            $this->filtersDateTimeRange()
+        return BrandTransferHistoryFilterData::from(array_merge(
+            $this->spoofRequiredInputs(),
+            $this->filtersDateTimeRange($startDay, $endDay)
         ));
+    }
+
+    protected function spoofRequiredInputs(): array
+    {
+        return [
+            'brand_or_brand_company_id' => 1,
+            'is_brand_company' => true
+        ];
     }
 
     public function spoofFiltersMaximal(): FilterData
     {
-        $minimal = $this->spoofFiltersMinimal()->toArray();
-        $maximal = array_merge($minimal, [
+        return BrandTransferHistoryFilterData::from(array_merge(
+            $this->spoofFiltersMinimal()->toArray(),
+            $this->spoofOptionalInputs()
+        ));
+    }
+
+    protected function spoofOptionalInputs(): array
+    {
+        return [
             'partner' => 'partner',
             'financial_relationships' => [
                 FinancialRelationship::reward_cloud_monies_on_account(),
@@ -74,8 +88,6 @@ class BrandTransferHistoryHelper extends ReportingJobHelper
             'reference_number' => $this->uuid,
             'order_by' => 'partner',
             'order_direction' => 'ASC'
-        ]);
-        return BrandTransferHistoryFilterData::from($maximal);
+        ];
     }
-
 }
