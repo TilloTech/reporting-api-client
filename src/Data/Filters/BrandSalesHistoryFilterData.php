@@ -5,11 +5,8 @@ namespace Tillo\ReportingApiClient\Data\Filters;
 
 use DateTime;
 use Spatie\LaravelData\Attributes\Validation\In;
-use Spatie\LaravelData\Attributes\WithCast;
 use Spatie\LaravelData\Attributes\WithTransformer;
-use Spatie\LaravelData\Casts\DateTimeInterfaceCast;
 use Spatie\LaravelData\Data;
-use Spatie\LaravelData\Transformers\DateTimeInterfaceTransformer;
 use Tillo\ReportingApiClient\Data\Transformers\EnumArrayTransformer;
 use Tillo\ReportingApiClient\Enums\DeliveryMethod;
 use Tillo\ReportingApiClient\Enums\DiscountType;
@@ -20,11 +17,7 @@ use Tillo\ReportingApiClient\Interfaces\FilterData;
 class BrandSalesHistoryFilterData extends Data implements FilterData
 {
     public function __construct(
-        #[WithCast(DateTimeInterfaceCast::class, format: 'Y-m-d H:i:s')]
-        #[WithTransformer(DateTimeInterfaceTransformer::class, format: 'Y-m-d H:i:s')]
         public DateTime                   $start_datetime,
-        #[WithCast(DateTimeInterfaceCast::class, format: 'Y-m-d H:i:s')]
-        #[WithTransformer(DateTimeInterfaceTransformer::class, format: 'Y-m-d H:i:s')]
         public DateTime                   $end_datetime,
         public int                        $brand_company_id,
         public string                     $currency,

@@ -20,11 +20,7 @@ use Tillo\ReportingApiClient\Interfaces\FilterData;
 class PartnerSalesHistoryFilterData extends Data implements FilterData
 {
     public function __construct(
-        #[WithCast(DateTimeInterfaceCast::class, format: 'Y-m-d H:i:s')]
-        #[WithTransformer(DateTimeInterfaceTransformer::class, format: 'Y-m-d H:i:s')]
         public DateTime                   $start_datetime,
-        #[WithCast(DateTimeInterfaceCast::class, format: 'Y-m-d H:i:s')]
-        #[WithTransformer(DateTimeInterfaceTransformer::class, format: 'Y-m-d H:i:s')]
         public DateTime                   $end_datetime,
         public int                        $partner_id,
         public string                     $currency,

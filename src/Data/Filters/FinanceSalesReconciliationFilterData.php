@@ -18,11 +18,7 @@ use Tillo\ReportingApiClient\Interfaces\FilterData;
 class FinanceSalesReconciliationFilterData extends Data implements FilterData
 {
     public function __construct(
-        #[WithCast(DateTimeInterfaceCast::class, format: 'Y-m-d H:i:s')]
-        #[WithTransformer(DateTimeInterfaceTransformer::class, format: 'Y-m-d H:i:s')]
         public DateTime                   $start_datetime,
-        #[WithCast(DateTimeInterfaceCast::class, format: 'Y-m-d H:i:s')]
-        #[WithTransformer(DateTimeInterfaceTransformer::class, format: 'Y-m-d H:i:s')]
         public DateTime                   $end_datetime,
         // optional
         public string|null                $agency,
