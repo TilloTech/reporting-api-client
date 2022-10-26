@@ -32,7 +32,7 @@ class FinanceSalesReconciliationHelper extends ReportingJobHelper
                 'column_flags' => $this->columnFlagsOff()
             ]),
             'file_extension' => 'csv',
-            'report_request_id' => $this->uuid,
+            'request_id' => $this->uuid,
             'requester_id' => '1'
         ]);
     }
@@ -47,7 +47,7 @@ class FinanceSalesReconciliationHelper extends ReportingJobHelper
                 'column_flags' => $this->columnFlagsOn()
             ]),
             'file_extension' => 'csv',
-            'report_request_id' => $this->uuid,
+            'request_id' => $this->uuid,
             'requester_id' => '1'
         ]);
     }
@@ -87,7 +87,7 @@ class FinanceSalesReconciliationHelper extends ReportingJobHelper
             'brand' => 'brand',
             'brand_company' => 'brand_company',
             'currency' => 'GBP',
-            'maximum_face_value' => '10.00',
+            'maximum_face_value' => '1000.00',
             'minimum_face_value' => '1.00',
             'partner' => 'partner',
             'processor' => 'processor',

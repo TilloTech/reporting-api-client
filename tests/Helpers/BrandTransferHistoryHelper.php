@@ -31,7 +31,7 @@ class BrandTransferHistoryHelper extends ReportingJobHelper
                 'column_flags' => $this->columnFlagsOff()
             ]),
             'file_extension' => 'csv',
-            'report_request_id' => $this->uuid,
+            'request_id' => $this->uuid,
             'requester_id' => '1'
         ]);
     }
@@ -46,7 +46,7 @@ class BrandTransferHistoryHelper extends ReportingJobHelper
                 'column_flags' => $this->columnFlagsOn()
             ]),
             'file_extension' => 'csv',
-            'report_request_id' => $this->uuid,
+            'request_id' => $this->uuid,
             'requester_id' => '1'
         ]);
     }
