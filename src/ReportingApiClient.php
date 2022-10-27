@@ -46,7 +46,7 @@ class ReportingApiClient
         $response = $this->postRequest(
             $endpoint,
             $requestData->toArray(),
-            $requestData->report_request_id
+            $requestData->request_id
         );
 
         try {
@@ -55,7 +55,7 @@ class ReportingApiClient
             throw ReportingApiClientException::buildException(
                 ReportingApiClient::RESPONSE_ERROR_CODE,
                 $endpoint,
-                $requestData->report_request_id,
+                $requestData->request_id,
                 $previousException,
                 $response->body()
             );
