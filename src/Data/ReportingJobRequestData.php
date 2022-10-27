@@ -14,7 +14,7 @@ class ReportingJobRequestData extends Data
 {
     public function __construct(
         #[Uuid]
-        public string                        $report_request_id,
+        public string                        $request_id,
         public ReportName                    $report_name,
         #[In(['csv', 'xls', 'xlsx'])]
         public string                        $file_extension,

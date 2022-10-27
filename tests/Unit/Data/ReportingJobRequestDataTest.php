@@ -35,7 +35,7 @@ class ReportingJobRequestDataTest extends TestCase
         $helper = new FinanceSalesReconciliationHelper();
         $day = ReportingJobHelper::REPRESENTATIVE_DAY;
         $expectedPrimitiveValues = [
-            'report_request_id' => $helper->uuid,
+            'request_id' => $helper->uuid,
             'report_name' => $helper->reportName->value,
             'file_extension' => 'csv',
             'filters' => [
@@ -86,7 +86,7 @@ class ReportingJobRequestDataTest extends TestCase
         $helper = new FinanceSalesReconciliationHelper();
         $day = ReportingJobHelper::REPRESENTATIVE_DAY;
         $expectedPrimitiveValues = [
-            'report_request_id' => $helper->uuid,
+            'request_id' => $helper->uuid,
             'report_name' => $helper->reportName->value,
             'file_extension' => 'csv',
             'filters' => [
@@ -96,7 +96,7 @@ class ReportingJobRequestDataTest extends TestCase
                 'brand' => 'brand',
                 'brand_company' => 'brand_company',
                 'currency' => 'GBP',
-                'maximum_face_value' => 10.0,
+                'maximum_face_value' => 1000.0,
                 'minimum_face_value' => 1.0,
                 'partner' => 'partner',
                 'processor' => 'processor',
