@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace Tillo\ReportingApiClient\Traits;
 
 use Illuminate\Support\Facades\Config;
+use Tillo\ReportingApiClient\Enums\ReportName;
 
 trait ApiReport
 {
@@ -41,6 +42,6 @@ trait ApiReport
     }
 
     // use snake_case for report names, as per reporting service's naming convention
-    abstract public function getReportingServiceReportName(): string;
+    abstract public function getReportingServiceReportName(): ReportName;
 
 }

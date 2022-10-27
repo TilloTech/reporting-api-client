@@ -6,6 +6,8 @@ namespace Tillo\ReportingApiClient\Tests\Unit\Traits;
 use Faker\Provider\Uuid;
 use Illuminate\Support\Facades\Config;
 use Orchestra\Testbench\TestCase;
+use PHPUnit\Framework\MockObject\MockObject;
+use Tillo\ReportingApiClient\Enums\ReportName;
 use Tillo\ReportingApiClient\Traits\ApiReport;
 
 class ApiReportTest extends TestCase
@@ -16,10 +18,11 @@ class ApiReportTest extends TestCase
      public function it_reports_enabled_or_disabled()
      {
          // given
-         $mock = $this->getMockForTrait(ApiReport::class);
+         $mock = $this->mockTrait();
 
          //when
          $reportName = $mock->getReportingServiceReportName();
+
          //then
          $this->assertNull(Config::get("reporting-api-client.reports.$reportName"));
          $this->assertFalse($mock->isApiReportEnabled());
@@ -37,12 +40,27 @@ class ApiReportTest extends TestCase
 
     /**
      * @test
+     */
+     public function it_has_an_enum_name()
+     {
+         // given
+         $mock = $this->mockTrait();
+
+         //when
+         $reportName = $mock->getReportingServiceReportName();
+
+         //then
+         $this->assertInstanceOf(ReportName::class, $reportName);
+     }
+
+    /**
+     * @test
      * @dataProvider extensionProvider
      */
     public function it_formats_cloud_report_file_name_with_normalized_extension(string $extension)
     {
         // given
-        $mock = $this->getMockForTrait(ApiReport::class);
+        $mock = $this->mockTrait();
 
         $reportEngine = 'reporting';
         $dayYmd = '2022-06-30';
@@ -73,5 +91,14 @@ class ApiReportTest extends TestCase
             ['CSV'],
             ['.csv']
         ];
+    }
+
+    protected function mockTrait(): MockObject
+    {
+        $mock = $this->getMockForTrait(ApiReport::class);
+        $mock->expects($this->any())
+            ->method('getReportingServiceReportName')
+            ->willReturn(ReportName::finance_sales_reconciliation());
+        return $mock;
     }
 }

@@ -3,20 +3,16 @@ declare(strict_types=1);
 
 namespace Tillo\ReportingApiClient\Tests\Unit\Data;
 
-use Illuminate\Contracts\Support\Arrayable;
 use Orchestra\Testbench\TestCase;
-use Spatie\Enum\Enum;
 use Spatie\LaravelData\LaravelDataServiceProvider;
-use Spatie\LaravelData\Transformers\ArrayableTransformer;
-use Spatie\LaravelData\Transformers\DateTimeInterfaceTransformer;
-use Spatie\LaravelData\Transformers\EnumTransformer;
+use Tillo\ReportingApiClient\Tests\Helpers\ConfiguresData;
 use Tillo\ReportingApiClient\Tests\Helpers\FinanceSalesReconciliationHelper;
 use Tillo\ReportingApiClient\Tests\Helpers\ProvidesRequestHelpers;
 use Tillo\ReportingApiClient\Tests\Helpers\ReportingJobHelper;
 
 class ReportingJobRequestDataTest extends TestCase
 {
-    use ProvidesRequestHelpers;
+    use ProvidesRequestHelpers, ConfiguresData;
 
     protected function getPackageProviders($app): array
     {
@@ -25,16 +21,10 @@ class ReportingJobRequestDataTest extends TestCase
         ];
     }
 
-    protected function defineEnvironment($app)
+    protected function defineEnvironment($app): void
     {
-        $enumClass = Enum::class;
-        $app->config->set("data.transformers.$enumClass", EnumTransformer::class);
-        $dateTimeClass = DateTimeInterface::class;
-        $app->config->set("data.transformers.$dateTimeClass", DateTimeInterfaceTransformer::class);
-        $arrayableClass = Arrayable::class;
-        $app->config->set("data.transformers.$arrayableClass", ArrayableTransformer::class);
+        $this->configureData($app);
     }
-
 
     /**
      * @test
