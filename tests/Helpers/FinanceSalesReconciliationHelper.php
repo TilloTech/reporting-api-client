@@ -52,7 +52,7 @@ class FinanceSalesReconciliationHelper extends ReportingJobHelper
         ]);
     }
 
-    protected function spoofFiltersMinimal(string $startDay = self::REPRESENTATIVE_DAY,
+    public function spoofFiltersMinimal(string $startDay = self::REPRESENTATIVE_DAY,
                                            string $endDay = self::REPRESENTATIVE_DAY): FilterData
     {
         return FinanceSalesReconciliationFilterData::from(array_merge(
@@ -72,7 +72,7 @@ class FinanceSalesReconciliationHelper extends ReportingJobHelper
      *
      * @return FilterData
      */
-    protected function spoofFiltersMaximal(): FilterData
+    public function spoofFiltersMaximal(): FilterData
     {
         return FinanceSalesReconciliationFilterData::from(array_merge(
             $this->spoofFiltersMinimal()->toArray(),
