@@ -26,7 +26,7 @@ class ReportStatusTest extends TestCase
               ['received'],
               ['queued'],
               ['processing'],
-              ['exported'],
+              ['exporting'],
               ['uploading'],
               ['completed'],
               ['failed'],

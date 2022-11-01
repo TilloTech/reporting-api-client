@@ -12,7 +12,7 @@ use Spatie\Enum\Enum;
  * @method static self received()
  * @method static self queued()
  * @method static self processing()
- * @method static self exported()
+ * @method static self exporting()
  * @method static self uploading()
  * @method static self completed()
  * @method static self failed()
