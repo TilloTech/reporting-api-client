@@ -15,6 +15,7 @@ return [
         'brand_sales_history' => env('REPORTING_API_BRAND_SALES_HISTORY_ENABLED', false),
         'brand_transfer_history' => env('REPORTING_API_BRAND_TRANSFER_HISTORY_ENABLED', false),
     ],
+    'status-updates-queue' => env('REPORTING_API_STATUS_UPDATES_QUEUE', 'events-core'),
     // feature flag for sending comparisons
     // 'my_report' will only send comparisons while legacy reporting is active i.e.
     //      send_legacy_comparisons_to_s3 = true

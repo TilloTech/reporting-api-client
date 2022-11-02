@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tillo\ReportingApiClient\Data\MqMessages;
 
+use JsonException;
 use Spatie\LaravelData\Attributes\Validation\Filled;
 use Spatie\LaravelData\Attributes\Validation\Uuid;
 use Spatie\LaravelData\Attributes\WithCast;
@@ -36,4 +37,13 @@ class ReportStatusUpdateData extends Data
         #[WithCast(ReportNameCast::class)]
         public ReportName       $report_name
     ){}
+
+    /**
+     * @throws JsonException
+     */
+    public static function fromAmqpMessageBody(string $body): static
+    {
+        $payload = json_decode($body, true, 512, JSON_THROW_ON_ERROR);
+        return self::from($payload);
+    }
 }

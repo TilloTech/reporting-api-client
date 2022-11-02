@@ -192,7 +192,6 @@ class ReportingApiClientTest extends TestCase
      */
     public function maximal_job_request_data_returns_job_response_data(string $helperClass): void
     {
-        $this->markTestSkipped();
         $jobHelper = new $helperClass($this->dataName());
         $requestData = $jobHelper->spoofRequestMaximal();
 
