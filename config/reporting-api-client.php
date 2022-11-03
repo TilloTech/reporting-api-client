@@ -22,5 +22,6 @@ return [
     //      AND reports.my_report = false
     'send_legacy_comparisons_to_s3' => env('REPORTING_API_SEND_LEGACY_COMPARISONS_TO_S3', false),
     'url' => env('REPORTING_API_URL', 'http://reporting.dev.tillo.dev:8080'),
-    'timeout' => env('REPORTING_API_TIMEOUT', 5)
+    'timeout' => env('REPORTING_API_TIMEOUT', 5),
+    'retries' => env('REPORTING_API_RETRIES', 3),
 ];
