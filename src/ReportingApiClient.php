@@ -23,7 +23,8 @@ class ReportingApiClient
 
     public function __construct(
         public string $baseUrl,
-        public int    $timeout
+        public int    $timeout,
+        public int    $retries
     )
     {
     }
@@ -117,6 +118,7 @@ class ReportingApiClient
             $response = Http::baseUrl($this->baseUrl)
                 ->timeout($this->timeout)
                 ->acceptJson()
+                ->retry($this->retries)
                 ->$httpVerb($endpoint, $requestParams);
         } catch (Throwable $previousException) {
             throw ReportingApiClientException::buildException(

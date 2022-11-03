@@ -21,7 +21,8 @@ class ReportingApiClientServiceProvider extends PackageServiceProvider
         $this->app->singleton(ReportingApiClient::class, function ($app) {
             return new ReportingApiClient(
                 $app['config']['reporting-api-client']['url'],
-                (int)$app['config']['reporting-api-client']['timeout']
+                (int)$app['config']['reporting-api-client']['timeout'],
+                (int)$app['config']['reporting-api-client']['retries']
             );
         });
     }
