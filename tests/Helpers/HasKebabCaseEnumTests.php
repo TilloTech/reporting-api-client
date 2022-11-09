@@ -50,7 +50,7 @@ trait HasKebabCaseEnumTests
      * @test
      * @dataProvider enumMethodNamesProvider
      */
-    public function it_has_expected_values(string $enumMethodName): void
+    public function it_has_expected_value(string $enumMethodName): void
     {
         $enumClass = static::$enumClass;
         $kebab = $enumClass::snakeToKebab($enumMethodName);
@@ -61,11 +61,38 @@ trait HasKebabCaseEnumTests
      * @test
      * @dataProvider enumMethodNamesProvider
      */
-    public function it_has_expected_labels(string $enumMethodName): void
+    public function it_has_expected_label(string $enumMethodName): void
     {
         $enumClass = static::$enumClass;
         $kebab = $enumClass::snakeToKebab($enumMethodName);
         EnumAssertions::assertIsEnumLabel(static::$enumClass, $kebab);
     }
 
+    /**
+     * @test
+     */
+    public function it_has_expected_values(): void
+    {
+        $enumClass = static::$enumClass;
+        $expected = [];
+        foreach ($this->enumMethodNamesProvider() as $dataSet) {
+            $enumMethodName = $dataSet[0];
+            $expected[] = $enumClass::snakeToKebab($enumMethodName);
+        }
+        $this->assertEquals($expected, $enumClass::toValues());
+    }
+
+    /**
+     * @test
+     */
+    public function it_has_expected_labels(): void
+    {
+        $enumClass = static::$enumClass;
+        $expected = [];
+        foreach ($this->enumMethodNamesProvider() as $dataSet) {
+            $enumMethodName = $dataSet[0];
+            $expected[] = $enumClass::snakeToKebab($enumMethodName);
+        }
+        $this->assertEquals($expected, $enumClass::toLabels());
+    }
 }
