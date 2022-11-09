@@ -29,7 +29,7 @@ class ReportingApiClientTest extends TestCase
 
     protected function enableTwoReports($app): void
     {
-        $expected = ['finance_sales_reconciliation', 'partner_sales_history_detail'];
+        $expected = ['finance-sales-reconciliation', 'partner-sales-history-detail'];
         foreach ($expected as $reportName) {
             $app->config->set("reporting-api-client.reports.{$reportName}", true);
         }
@@ -44,7 +44,7 @@ class ReportingApiClientTest extends TestCase
     public function it_lists_enabled_reports()
     {
         // given
-        $expected = ['finance_sales_reconciliation', 'partner_sales_history_detail'];
+        $expected = ['finance-sales-reconciliation', 'partner-sales-history-detail'];
 
         // when
         $actual = $this->client->listEnabledReports();

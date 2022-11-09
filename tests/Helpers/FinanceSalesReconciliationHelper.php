@@ -19,7 +19,7 @@ class FinanceSalesReconciliationHelper extends ReportingJobHelper
     public function __construct()
     {
         $this->uuid = Uuid::uuid();
-        parent::__construct('finance_sales_reconciliation');
+        parent::__construct('finance-sales-reconciliation');
     }
 
     public function spoofRequestMinimal(): ReportingJobRequestData
