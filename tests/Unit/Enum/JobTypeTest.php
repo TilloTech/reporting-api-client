@@ -5,38 +5,20 @@ declare(strict_types=1);
 namespace Tillo\ReportingApiClient\Tests\Unit\Enum;
 
 use Orchestra\Testbench\TestCase;
-use Spatie\Enum\Phpunit\EnumAssertions;
 use Tillo\ReportingApiClient\Enums\JobType;
+use Tillo\ReportingApiClient\Tests\Helpers\HasKebabCaseEnumTests;
 
 class JobTypeTest extends TestCase
 {
+    use HasKebabCaseEnumTests;
 
-    /**
-     * @test
-     */
-    public function it_builds_ad_hoc_from_kebab_case()
+    static string $enumClass = JobType::class;
+
+    public function enumMethodNamesProvider(): array
     {
-        $enum = JobType::fromKebab('ad-hoc');
-        EnumAssertions::assertIsEnum($enum);
-        EnumAssertions::assertSameEnumLabel($enum, JobType::ad_hoc()->label);
-        EnumAssertions::assertSameEnumValue($enum, JobType::ad_hoc()->value);
+        return [
+            ['ad_hoc'],
+            ['scheduled'],
+        ];
     }
-
-
-     /**
-      * @test
-      * @dataProvider valuesProvider
-      */
-      public function it_has_expected_values($value)
-      {
-          EnumAssertions::assertIsEnumValue(JobType::class, $value);
-      }
-
-      public function valuesProvider(): array
-      {
-          return [
-              ['ad_hoc'],
-              ['scheduled'],
-          ];
-      }
 }

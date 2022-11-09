@@ -5,31 +5,25 @@ declare(strict_types=1);
 namespace Tillo\ReportingApiClient\Tests\Unit\Enum;
 
 use Orchestra\Testbench\TestCase;
-use Spatie\Enum\Phpunit\EnumAssertions;
 use Tillo\ReportingApiClient\Enums\ReportStatus;
+use Tillo\ReportingApiClient\Tests\Helpers\HasEnumTests;
 
 class ReportStatusTest extends TestCase
 {
+    use HasEnumTests;
 
-     /**
-      * @test
-      * @dataProvider valuesProvider
-      */
-      public function it_has_expected_values($value)
-      {
-          EnumAssertions::assertIsEnumValue(ReportStatus::class, $value);
-      }
+    static string $enumClass = ReportStatus::class;
 
-      public function valuesProvider(): array
-      {
-          return [
-              ['received'],
-              ['queued'],
-              ['processing'],
-              ['exporting'],
-              ['uploading'],
-              ['completed'],
-              ['failed'],
-          ];
-      }
+    public function enumMethodNamesProvider(): array
+    {
+        return [
+            ['received'],
+            ['queued'],
+            ['processing'],
+            ['exporting'],
+            ['uploading'],
+            ['completed'],
+            ['failed'],
+        ];
+    }
 }

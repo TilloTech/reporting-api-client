@@ -5,22 +5,16 @@ declare(strict_types=1);
 namespace Tillo\ReportingApiClient\Tests\Unit\Enum;
 
 use Orchestra\Testbench\TestCase;
-use Spatie\Enum\Phpunit\EnumAssertions;
 use Tillo\ReportingApiClient\Enums\ReportName;
+use Tillo\ReportingApiClient\Tests\Helpers\HasKebabCaseEnumTests;
 
 class ReportNameTest extends TestCase
 {
+    use HasKebabCaseEnumTests;
 
-     /**
-      * @test
-      * @dataProvider valuesProvider
-      */
-      public function it_has_expected_values($value)
-      {
-          EnumAssertions::assertIsEnumValue(ReportName::class, $value);
-      }
+    static string $enumClass = ReportName::class;
 
-      public function valuesProvider(): array
+    public function enumMethodNamesProvider(): array
       {
           return [
               ['finance_sales_reconciliation'],
