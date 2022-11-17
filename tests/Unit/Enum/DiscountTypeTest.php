@@ -14,7 +14,7 @@ class DiscountTypeTest extends TestCase
 
     static string $enumClass = DiscountType::class;
 
-    public function enumMethodNamesProvider(): array
+    public function enumValueProvider(): array
     {
         return [
             ['standard'],

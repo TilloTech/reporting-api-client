@@ -21,5 +21,4 @@ use Spatie\Enum\Enum;
  */
 class TransactionType extends Enum
 {
-
 }

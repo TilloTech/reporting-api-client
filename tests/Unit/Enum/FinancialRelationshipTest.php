@@ -14,7 +14,7 @@ class FinancialRelationshipTest extends TestCase
 
     static string $enumClass = FinancialRelationship::class;
 
-    public function enumMethodNamesProvider(): array
+    public function enumValueProvider(): array
     {
         return [
             ['reward_cloud_monies_on_account'],

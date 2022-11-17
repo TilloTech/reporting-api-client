@@ -6,37 +6,29 @@ namespace Tillo\ReportingApiClient\Traits;
 
 use Closure;
 use Illuminate\Support\Str;
-use Spatie\Enum\Enum;
 
 /**
  * Enum method name definition annotations can't use kebab case names.
  *
- * So a fromKebab builder method is provided to convert to snake case before instantiation.
- *
- * values() and labels() methods are then over-ridden to return kebab-case
+ * So values() and labels() methods are over-ridden to return kebab-case, Spaced case respectively
  */
 trait HasKebabCaseEnums
 {
 
     protected static function values(): Closure
     {
-        return fn (string $name) => self::snakeToKebab($name);
+        return fn (string $methodName) => self::snakeToKebab($methodName);
     }
 
     protected static function labels(): Closure
     {
-        return fn (string $name) => self::snakeToKebab($name);
+        return fn (string $methodName) => self::snakeToLabel($methodName);
     }
 
-    public static function fromKebab(string $kebab): Enum
+    public static function snakeToLabel(string $snake): string
     {
-        return self::from(self::kebabToSnake($kebab));
-    }
-
-    public static function kebabToSnake(string $kebab): string
-    {
-        $camel = Str::camel($kebab);
-        return Str::snake($camel);
+        $spaces = Str::replace('_',' ', $snake);
+        return Str::ucfirst($spaces);
     }
 
     public static function snakeToKebab(string $snake): string
@@ -44,5 +36,4 @@ trait HasKebabCaseEnums
         $camel = Str::camel($snake);
         return Str::kebab($camel);
     }
-
 }

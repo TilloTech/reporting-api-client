@@ -10,7 +10,7 @@ use Tillo\ReportingApiClient\Enums\ReportStatus;
 
 class ReportStatusCast implements Cast
 {
-    public function cast(DataProperty $property, mixed $value): mixed
+    public function cast(DataProperty $property, mixed $value): ReportStatus
     {
         return ReportStatus::from($value);
     }

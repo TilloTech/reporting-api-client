@@ -14,10 +14,10 @@ class JobTypeTest extends TestCase
 
     static string $enumClass = JobType::class;
 
-    public function enumMethodNamesProvider(): array
+    public function enumValueProvider(): array
     {
         return [
-            ['ad_hoc'],
+            ['ad-hoc'],
             ['scheduled'],
         ];
     }

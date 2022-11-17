@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tillo\ReportingApiClient\Tests\Helpers;
 
+use Illuminate\Support\Str;
 use Spatie\Enum\Phpunit\EnumAssertions;
 
 trait HasKebabCaseEnumTests
@@ -16,56 +17,46 @@ trait HasKebabCaseEnumTests
         $this->assertEquals('a-b', $enumClass::snakeToKebab($snake));
     }
 
-    /** @test */
-    public function it_converts_kebab_to_snake(): void
-    {
-        $enumClass = static::$enumClass;
-        $kebab = 'a-b';
-        $this->assertEquals('a_b', $enumClass::kebabToSnake($kebab));
-    }
-
     /**
      * @test
-     * @dataProvider enumMethodNamesProvider
+     * @dataProvider enumValueProvider
      */
-    public function it_builds_from_kebab_case(string $enumMethodName): void
+    public function it_builds_from_kebab_case(string $enumValue): void
     {
         // given
         $enumClass = static::$enumClass;
-        $kebab = $enumClass::snakeToKebab($enumMethodName);
+        $enumLabel = $this->kebabToLabel($enumValue);
 
         // when
-        $enum = $enumClass::fromKebab($kebab);
+        $enum = $enumClass::from($enumValue);
 
         //then
         EnumAssertions::assertIsEnum($enum);
-        EnumAssertions::assertSameEnumValue($enum, $kebab);
-        $this->assertEquals($enum->value, $kebab);
+        EnumAssertions::assertSameEnumValue($enum, $enumValue);
+        $this->assertEquals($enum->value, $enumValue);
 
-        EnumAssertions::assertSameEnumLabel($enum, $kebab);
-        $this->assertEquals($enum->label, $kebab);
+        EnumAssertions::assertSameEnumLabel($enum, $enumLabel);
+        $this->assertEquals($enum->label, $enumLabel);
     }
 
     /**
      * @test
-     * @dataProvider enumMethodNamesProvider
+     * @dataProvider enumValueProvider
      */
-    public function it_has_expected_value(string $enumMethodName): void
+    public function it_has_expected_value(string $enumValue): void
     {
-        $enumClass = static::$enumClass;
-        $kebab = $enumClass::snakeToKebab($enumMethodName);
-        EnumAssertions::assertIsEnumValue(static::$enumClass, $kebab);
+        EnumAssertions::assertIsEnumValue(static::$enumClass, $enumValue);
     }
 
     /**
      * @test
-     * @dataProvider enumMethodNamesProvider
+     * @dataProvider enumValueProvider
      */
-    public function it_has_expected_label(string $enumMethodName): void
+    public function it_has_expected_label(string $enumValue): void
     {
         $enumClass = static::$enumClass;
-        $kebab = $enumClass::snakeToKebab($enumMethodName);
-        EnumAssertions::assertIsEnumLabel(static::$enumClass, $kebab);
+        $enumLabel = $this->kebabToLabel($enumValue);
+        EnumAssertions::assertIsEnumLabel($enumClass, $enumLabel);
     }
 
     /**
@@ -75,9 +66,8 @@ trait HasKebabCaseEnumTests
     {
         $enumClass = static::$enumClass;
         $expected = [];
-        foreach ($this->enumMethodNamesProvider() as $dataSet) {
-            $enumMethodName = $dataSet[0];
-            $expected[] = $enumClass::snakeToKebab($enumMethodName);
+        foreach ($this->enumValueProvider() as $dataSet) {
+            $expected[] = $dataSet[0];
         }
         $this->assertEquals($expected, $enumClass::toValues());
     }
@@ -89,10 +79,34 @@ trait HasKebabCaseEnumTests
     {
         $enumClass = static::$enumClass;
         $expected = [];
-        foreach ($this->enumMethodNamesProvider() as $dataSet) {
-            $enumMethodName = $dataSet[0];
-            $expected[] = $enumClass::snakeToKebab($enumMethodName);
+        foreach ($this->enumValueProvider() as $dataSet) {
+            $enumValue = $dataSet[0];
+            $expected[] = $this->kebabToLabel($enumValue);
         }
         $this->assertEquals($expected, $enumClass::toLabels());
+    }
+
+    /** @test */
+    public function helper_converts_kebab_to_snake(): void
+    {
+        $this->assertEquals('a_b', $this->kebabToSnake('a-b'));
+    }
+
+    /** @test */
+    public function helper_converts_kebab_to_label(): void
+    {
+        $this->assertEquals('A b', $this->kebabToLabel('a-b'));
+    }
+
+    public function kebabToLabel(string $kebab): string
+    {
+        $spaces = Str::replace('-',' ', $kebab);
+        return Str::ucfirst($spaces);
+    }
+
+    public function kebabToSnake(string $kebab): string
+    {
+        $camel = Str::camel($kebab);
+        return Str::snake($camel);
     }
 }

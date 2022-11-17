@@ -14,7 +14,7 @@ class ReportStatusTest extends TestCase
 
     static string $enumClass = ReportStatus::class;
 
-    public function enumMethodNamesProvider(): array
+    public function enumValueProvider(): array
     {
         return [
             ['received'],

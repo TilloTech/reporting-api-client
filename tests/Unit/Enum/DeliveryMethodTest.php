@@ -14,7 +14,7 @@ class DeliveryMethodTest extends TestCase
 
     static string $enumClass = DeliveryMethod::class;
 
-    public function enumMethodNamesProvider(): array
+    public function enumValueProvider(): array
     {
         return [
             ['code'],

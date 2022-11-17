@@ -14,7 +14,7 @@ class SaleStatusTest extends TestCase
 
     static string $enumClass = SaleStatus::class;
 
-    public function enumMethodNamesProvider(): array
+    public function enumValueProvider(): array
     {
         return [
             ['success'],

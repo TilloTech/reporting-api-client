@@ -11,20 +11,20 @@ trait HasEnumTests
 
     /**
      * @test
-     * @dataProvider enumMethodNamesProvider
+     * @dataProvider enumValueProvider
      */
-    public function it_has_expected_values(string $enumMethodName): void
+    public function it_has_expected_values(string $enumValue): void
     {
-        EnumAssertions::assertIsEnumValue(static::$enumClass, $enumMethodName);
+        EnumAssertions::assertIsEnumValue(static::$enumClass, $enumValue);
     }
 
     /**
      * @test
-     * @dataProvider enumMethodNamesProvider
+     * @dataProvider enumValueProvider
      */
-    public function it_has_expected_labels(string $enumMethodName): void
+    public function it_has_expected_labels(string $enumValue): void
     {
-        EnumAssertions::assertIsEnumLabel(static::$enumClass, $enumMethodName);
+        EnumAssertions::assertIsEnumLabel(static::$enumClass, $enumValue);
     }
 
 }
