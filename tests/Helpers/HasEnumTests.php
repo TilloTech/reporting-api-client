@@ -8,6 +8,7 @@ use Spatie\Enum\Phpunit\EnumAssertions;
 
 trait HasEnumTests
 {
+    use ProvidesEnums;
 
     /**
      * @test
@@ -20,11 +21,11 @@ trait HasEnumTests
 
     /**
      * @test
-     * @dataProvider enumValueProvider
+     * @dataProvider enumLabelProvider
      */
-    public function it_has_expected_labels(string $enumValue): void
+    public function it_has_expected_labels(string $enumLabel): void
     {
-        EnumAssertions::assertIsEnumLabel(static::$enumClass, $enumValue);
+        EnumAssertions::assertIsEnumLabel(static::$enumClass, $enumLabel);
     }
 
 }

@@ -22,7 +22,7 @@ class SaleStatusTest extends TestCase
             ['processing'],
             ['pending'],
             ['requested'],
-            ['error'],
+            ['error']
         ];
     }
 
