@@ -18,7 +18,7 @@ class ReportStatusTest extends TestCase
     {
         return [
             ['received'],
-            ['queued'],
+            ['queueing'],
             ['processing'],
             ['exporting'],
             ['uploading'],
