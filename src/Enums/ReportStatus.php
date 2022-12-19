@@ -10,7 +10,7 @@ use Spatie\Enum\Enum;
  * @codeCoverageIgnore
  *
  * @method static self received()
- * @method static self queued()
+ * @method static self queueing()
  * @method static self processing()
  * @method static self exporting()
  * @method static self uploading()
@@ -19,5 +19,4 @@ use Spatie\Enum\Enum;
  */
 class ReportStatus extends Enum
 {
-
 }

@@ -10,8 +10,8 @@ use Tillo\ReportingApiClient\Enums\JobType;
 
 class JobTypeCast implements Cast
 {
-    public function cast(DataProperty $property, mixed $value): mixed
+    public function cast(DataProperty $property, mixed $value): JobType
     {
-        return JobType::fromKebab($value);
+        return JobType::from($value);
     }
 }

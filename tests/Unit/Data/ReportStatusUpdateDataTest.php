@@ -28,7 +28,7 @@ class ReportStatusUpdateDataTest extends TestCase
             'job_type' => 'ad-hoc',
             'job_id' => '123',
             'user_id' => '234',
-            'report_name' => 'finance_sales_reconciliation'
+            'report_name' => 'finance-sales-reconciliation'
         ];
     }
 

@@ -6,7 +6,6 @@ namespace Tillo\ReportingApiClient\Enums;
 
 
 use Spatie\Enum\Enum;
-use Tillo\ReportingApiClient\Traits\HasKebabEnumValues;
 
 /**
  * @codeCoverageIgnore
@@ -19,5 +18,4 @@ use Tillo\ReportingApiClient\Traits\HasKebabEnumValues;
  */
 class DeliveryMethod extends Enum
 {
-    use HasKebabEnumValues;
 }
