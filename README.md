@@ -4,7 +4,9 @@ A Dockerfile is provided for dev/testing in a container
 
 ## Testing
 - connect to Tillo vpn to access dev reporting service API
-- doco exec reporting-api-client.package bash
+- docker-compose up --build -d
+- docker-compose exec reporting-api-client.package bash
+- composer install
 - composer test
 
 # Installation

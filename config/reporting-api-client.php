@@ -14,6 +14,7 @@ return [
         'brand-company-sales-history' => env('REPORTING_API_BRAND_COMPANY_SALES_HISTORY_ENABLED', false),
         'brand-sales-history' => env('REPORTING_API_BRAND_SALES_HISTORY_ENABLED', false),
         'brand-transfer-history' => env('REPORTING_API_BRAND_TRANSFER_HISTORY_ENABLED', false),
+        'finance-in-flight-sales-transactions' => env('REPORTING_API_FINANCE_IN_FLIGHT_SALES_TRANSACTIONS_ENABLED', false),
     ],
     'status-updates-queue' => env('REPORTING_API_STATUS_UPDATES_QUEUE', 'events-core'),
     // feature flag for sending comparisons

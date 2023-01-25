@@ -24,6 +24,7 @@ class ReportNameTest extends TestCase
               ['brand-company-sales-history'],
               ['brand-sales-history'],
               ['brand-transfer-history'],
+              ['finance-in-flight-sales-transactions'],
           ];
       }
 }
