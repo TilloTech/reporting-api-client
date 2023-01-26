@@ -9,6 +9,14 @@ A Dockerfile is provided for dev/testing in a container
 - composer install
 - composer test
 
+## Once the work is merged into `master`
+- The minor version will need to be stepped up
+  - checkout to the master branch
+  - `git tag` to list all tags
+  - `git tag v1.x` to add a new tag version, where x is the next minor version number
+  - `git push origin v1.x` x will need to be replaced with the actual number
+
+
 # Installation
 The Reporting Api Client package should be installed via [Composer](http://getcomposer.org/doc/00-intro.md).  
 To get the latest package version, add the repository in your composer.json 
