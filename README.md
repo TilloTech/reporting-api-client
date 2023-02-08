@@ -4,8 +4,18 @@ A Dockerfile is provided for dev/testing in a container
 
 ## Testing
 - connect to Tillo vpn to access dev reporting service API
-- doco exec reporting-api-client.package bash
+- docker-compose up --build -d
+- docker-compose exec reporting-api-client.package bash
+- composer install
 - composer test
+
+## Once the work is merged into `master`
+- The minor version will need to be stepped up
+  - checkout to the master branch
+  - `git tag` to list all tags
+  - `git tag v1.x` to add a new tag version, where x is the next minor version number
+  - `git push origin v1.x` x will need to be replaced with the actual number
+
 
 # Installation
 The Reporting Api Client package should be installed via [Composer](http://getcomposer.org/doc/00-intro.md).  
