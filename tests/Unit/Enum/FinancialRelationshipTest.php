@@ -17,11 +17,11 @@ class FinancialRelationshipTest extends TestCase
     public function enumValueProvider(): array
     {
         return [
-            ['reward_cloud_monies_on_account'],
-            ['reward_cloud_credit'],
-            ['brand_monies_on_account'],
-            ['brand_credit'],
-            ['own_terms']
+            ['reward-cloud-monies-on-account'],
+            ['reward-cloud-credit'],
+            ['brand-monies-on-account'],
+            ['brand-credit'],
+            ['own-terms']
         ];
     }
 }

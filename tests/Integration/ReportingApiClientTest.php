@@ -189,6 +189,7 @@ class ReportingApiClientTest extends TestCase
      * @test
      * @dataProvider integratedRequestHelperProvider
      * @group integration
+     * @throws ReportingApiClientException
      */
     public function maximal_job_request_data_returns_job_response_data(string $helperClass): void
     {
@@ -203,6 +204,7 @@ class ReportingApiClientTest extends TestCase
      * @test
      * @dataProvider integratedRequestHelperProvider
      * @group integration
+     * @throws ReportingApiClientException
      */
     public function minimal_job_request_data_returns_job_response_data(string $helperClass): void
     {
@@ -216,6 +218,7 @@ class ReportingApiClientTest extends TestCase
      * @test
      * @dataProvider integratedRequestHelperProvider
      * @group integration
+     * @throws ReportingApiClientException
      */
     public function today_job_request_data_returns_job_response_data(string $helperClass): void
     {
@@ -230,6 +233,7 @@ class ReportingApiClientTest extends TestCase
      * @test
      * @dataProvider integratedRequestHelperProvider
      * @group integration
+     * @throws ReportingApiClientException
      */
     public function yesterday_job_request_data_returns_job_response_data(string $helperClass): void
     {
@@ -244,6 +248,7 @@ class ReportingApiClientTest extends TestCase
      * @test
      * @dataProvider integratedRequestHelperProvider
      * @group integration
+     * @throws ReportingApiClientException
      */
     public function yesterday_today_job_request_data_returns_job_response_data(string $helperClass): void
     {
@@ -259,6 +264,7 @@ class ReportingApiClientTest extends TestCase
     /**
      * @test
      * @group integration
+     * @throws ReportingApiClientException
      */
     public function url_request_data_returns_url_response_data(): void
     {

@@ -66,7 +66,7 @@ class ReportingJobRequestDataTest extends TestCase
                     'has_tags' => false
                 ],
             ],
-            'requester_id' => '1'
+            'requester_id' => ReportingJobHelper::REQUESTER_ID
         ];
         $request = $helper->spoofRequestMinimal();
 
@@ -101,8 +101,8 @@ class ReportingJobRequestDataTest extends TestCase
                 'partner' => 'partner',
                 'processor' => 'processor',
                 'financial_relationships' => [
-                    'reward_cloud_monies_on_account',
-                    'reward_cloud_credit'
+                    'reward-cloud-monies-on-account',
+                    'reward-cloud-credit'
                 ],
                 'search_field' => 'search_field',
                 'status' => 'success',
@@ -124,7 +124,7 @@ class ReportingJobRequestDataTest extends TestCase
                     'has_tags' => true
                 ],
             ],
-            'requester_id' => '1'
+            'requester_id' => ReportingJobHelper::REQUESTER_ID
         ];
         $request = $helper->spoofRequestMaximal();
 

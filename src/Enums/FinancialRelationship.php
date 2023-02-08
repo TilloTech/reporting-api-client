@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tillo\ReportingApiClient\Enums;
 
 use Spatie\Enum\Enum;
+use Tillo\ReportingApiClient\Traits\HasKebabCaseEnums;
 
 /**
  * @codeCoverageIgnore
@@ -17,4 +18,5 @@ use Spatie\Enum\Enum;
  */
 class FinancialRelationship extends Enum
 {
+    use HasKebabCaseEnums;
 }
