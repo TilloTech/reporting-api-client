@@ -33,7 +33,7 @@ class FinanceSalesReconciliationHelper extends ReportingJobHelper
             ]),
             'file_extension' => 'csv',
             'request_id' => $this->uuid,
-            'requester_id' => self::REQUESTER_ID
+            'requester_id' => self::MH_REQUESTER_ID
         ]);
     }
 
@@ -48,7 +48,7 @@ class FinanceSalesReconciliationHelper extends ReportingJobHelper
             ]),
             'file_extension' => 'csv',
             'request_id' => $this->uuid,
-            'requester_id' => self::REQUESTER_ID
+            'requester_id' => self::MH_REQUESTER_ID
         ]);
     }
 

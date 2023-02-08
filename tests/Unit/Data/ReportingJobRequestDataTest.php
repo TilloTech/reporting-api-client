@@ -66,7 +66,7 @@ class ReportingJobRequestDataTest extends TestCase
                     'has_tags' => false
                 ],
             ],
-            'requester_id' => ReportingJobHelper::REQUESTER_ID
+            'requester_id' => ReportingJobHelper::MH_REQUESTER_ID
         ];
         $request = $helper->spoofRequestMinimal();
 
@@ -124,7 +124,7 @@ class ReportingJobRequestDataTest extends TestCase
                     'has_tags' => true
                 ],
             ],
-            'requester_id' => ReportingJobHelper::REQUESTER_ID
+            'requester_id' => ReportingJobHelper::MH_REQUESTER_ID
         ];
         $request = $helper->spoofRequestMaximal();
 

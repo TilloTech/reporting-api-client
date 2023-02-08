@@ -15,7 +15,7 @@ abstract class ReportingJobHelper
 {
     // dev environment has both analytics data and core data for this day
     const REPRESENTATIVE_DAY = '2022-08-08';
-    const REQUESTER_ID = '387';
+    const MH_REQUESTER_ID = '387';
 
     public ReportName $reportName;
 
