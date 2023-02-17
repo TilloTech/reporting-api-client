@@ -16,6 +16,9 @@ use Spatie\Enum\Enum;
  * @method static self uploading()
  * @method static self completed()
  * @method static self failed()
+
+ * @method static self cancelled()
+
  */
 class ReportStatus extends Enum
 {
