@@ -24,6 +24,7 @@ class ReportStatusTest extends TestCase
             ['uploading'],
             ['completed'],
             ['failed'],
+            ['cancelled'],
         ];
     }
 }
