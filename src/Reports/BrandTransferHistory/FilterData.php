@@ -1,36 +1,31 @@
 <?php
 declare(strict_types=1);
 
-namespace Tillo\ReportingApiClient\Data\Filters;
+namespace Tillo\ReportingApiClient\Reports\BrandTransferHistory;
 
 use DateTime;
 use Spatie\LaravelData\Attributes\Validation\In;
 use Spatie\LaravelData\Attributes\WithTransformer;
 use Spatie\LaravelData\Data;
-use Tillo\ReportingApiClient\Data\Transformers\EnumArrayTransformer;
-use Tillo\ReportingApiClient\Enums\DeliveryMethod;
-use Tillo\ReportingApiClient\Enums\DiscountType;
+use Tillo\ReportingApiClient\Transformers\EnumArrayTransformer;
 use Tillo\ReportingApiClient\Enums\FinancialRelationship;
-use Tillo\ReportingApiClient\Enums\TransactionType;
-use Tillo\ReportingApiClient\Interfaces\FilterData;
+use Tillo\ReportingApiClient\Enums\SaleStatus;
+use Tillo\ReportingApiClient\Interfaces\FilterDataInterface;
 
-class BrandSalesHistoryFilterData extends Data implements FilterData
+class FilterData extends Data implements FilterDataInterface
 {
     public function __construct(
         public DateTime                   $start_datetime,
         public DateTime                   $end_datetime,
-        public int                        $brand_company_id,
-        public string                     $currency,
+        public int                        $brand_or_brand_company_id,
+        public bool                       $is_brand_company,
         // optional
         public string|null                $partner,
-        public DeliveryMethod|null        $delivery_method,
-        public DiscountType|null          $discount_type,
         #[WithTransformer(EnumArrayTransformer::class)]
         /* @var  FinancialRelationship[]|null $financial_relationships type-safety NOT automatically enforced */
         public array|null                 $financial_relationships,
-        #[WithTransformer(EnumArrayTransformer::class)]
-        /* @var  TransactionType[]|null $transaction_types type-safety NOT automatically enforced */
-        public array|null                 $transaction_types,
+        public SaleStatus|null            $status,
+        public string|null                $reference_number,
         // the sort order and direction of the report query may also be passed in
         public string|null                $order_by,
         #[In(['ASC', 'DESC'])]

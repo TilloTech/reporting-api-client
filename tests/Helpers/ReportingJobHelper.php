@@ -6,16 +6,18 @@ namespace Tillo\ReportingApiClient\Tests\Helpers;
 use JetBrains\PhpStorm\ArrayShape;
 use Tillo\ReportingApiClient\Data\Formatting\ColumnFlagsData;
 use Tillo\ReportingApiClient\Data\Formatting\LocalisationData;
-use Tillo\ReportingApiClient\Data\ReportingJobRequestData;
-use Tillo\ReportingApiClient\Data\ReportingJobResponseData;
+use Tillo\ReportingApiClient\Data\Requests\ReportingJobRequestData;
+use Tillo\ReportingApiClient\Data\Responses\ReportingJobResponseData;
 use Tillo\ReportingApiClient\Enums\ReportName;
-use Tillo\ReportingApiClient\Interfaces\FilterData;
+use Tillo\ReportingApiClient\Interfaces\FilterDataInterface;
 
 abstract class ReportingJobHelper
 {
     // dev environment has both analytics data and core data for this day
     const REPRESENTATIVE_DAY = '2022-08-08';
-    const MH_REQUESTER_ID = '387';
+    const TEST_DOUBLE_MH_REQUESTER_ID = '357';
+    const TEST_DOUBLE_START_DATE_TIME_FOR_LIST_REQUESTED_REPORTS = '2023-03-06 00:00:00.000000';
+    const TEST_DOUBLE_END_DATE_TIME_FOR_LIST_REQUESTED_REPORTS = '2023-03-06 23:00:00.999999';
 
     public ReportName $reportName;
 
@@ -27,8 +29,8 @@ abstract class ReportingJobHelper
     abstract public function spoofRequestMinimal(): ReportingJobRequestData;
     abstract public function spoofRequestMaximal(): ReportingJobRequestData;
 
-    abstract protected function spoofFiltersMinimal(): FilterData;
-    abstract protected function spoofFiltersMaximal(): FilterData;
+    abstract protected function spoofFiltersMinimal(): FilterDataInterface;
+    abstract protected function spoofFiltersMaximal(): FilterDataInterface;
 
     abstract protected function spoofRequiredInputs(): array;
     abstract protected function spoofOptionalInputs(): array;
@@ -43,8 +45,8 @@ abstract class ReportingJobHelper
     ): array
     {
         return [
-            'start_datetime' => "$startDay 00:00:00",
-            'end_datetime' => "$endDay 23:59:59"
+            'start_datetime' => "$startDay 00:00:00.000000",
+            'end_datetime' => "$endDay 23:59:59.999999"
         ];
     }
 

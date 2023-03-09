@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 
-namespace Tillo\ReportingApiClient\Data\Transformers;
+namespace Tillo\ReportingApiClient\Transformers;
 
 use Spatie\LaravelData\Support\DataProperty;
 use Spatie\LaravelData\Transformers\Transformer;

@@ -39,8 +39,8 @@ class ReportingJobRequestDataTest extends TestCase
             'report_name' => $helper->reportName->value,
             'file_extension' => 'csv',
             'filters' => [
-                'start_datetime' => "$day 00:00:00",
-                'end_datetime' => "$day 23:59:59",
+                'start_datetime' => "$day 00:00:00.000000",
+                'end_datetime' => "$day 23:59:59.999999",
                 'agency' => null,
                 'brand' => null,
                 'brand_company' => null,
@@ -66,7 +66,7 @@ class ReportingJobRequestDataTest extends TestCase
                     'has_tags' => false
                 ],
             ],
-            'requester_id' => ReportingJobHelper::MH_REQUESTER_ID
+            'requester_id' => ReportingJobHelper::TEST_DOUBLE_MH_REQUESTER_ID
         ];
         $request = $helper->spoofRequestMinimal();
 
@@ -90,8 +90,8 @@ class ReportingJobRequestDataTest extends TestCase
             'report_name' => $helper->reportName->value,
             'file_extension' => 'csv',
             'filters' => [
-                'start_datetime' => "$day 00:00:00",
-                'end_datetime' => "$day 23:59:59",
+                'start_datetime' => "$day 00:00:00.000000",
+                'end_datetime' => "$day 23:59:59.999999",
                 'agency' => 'agency',
                 'brand' => 'brand',
                 'brand_company' => 'brand_company',
@@ -124,7 +124,7 @@ class ReportingJobRequestDataTest extends TestCase
                     'has_tags' => true
                 ],
             ],
-            'requester_id' => ReportingJobHelper::MH_REQUESTER_ID
+            'requester_id' => ReportingJobHelper::TEST_DOUBLE_MH_REQUESTER_ID
         ];
         $request = $helper->spoofRequestMaximal();
 

@@ -5,7 +5,7 @@ namespace Tillo\ReportingApiClient\Tests\Unit\Data;
 
 use Orchestra\Testbench\TestCase;
 use Spatie\LaravelData\LaravelDataServiceProvider;
-use Tillo\ReportingApiClient\Data\ReportUrlResponseData;
+use Tillo\ReportingApiClient\Data\Responses\ReportUrlResponseData;
 
 class ReportUrlResponseDataTest extends TestCase
 {

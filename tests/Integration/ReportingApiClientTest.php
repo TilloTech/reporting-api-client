@@ -8,12 +8,14 @@ use Illuminate\Http\Client\RequestException;
 use Illuminate\Support\Facades\Http;
 use Orchestra\Testbench\TestCase;
 use Spatie\LaravelData\LaravelDataServiceProvider;
-use Tillo\ReportingApiClient\Data\ReportingJobResponseData;
+use Tillo\ReportingApiClient\Data\Responses\ListRequestedReportsResponseData;
+use Tillo\ReportingApiClient\Data\Responses\ReportingJobResponseData;
 use Tillo\ReportingApiClient\ReportingApiClient;
 use Tillo\ReportingApiClient\ReportingApiClientException;
 use Tillo\ReportingApiClient\ReportingApiClientServiceProvider;
 use Tillo\ReportingApiClient\Tests\Helpers\ConfiguresData;
 use Tillo\ReportingApiClient\Tests\Helpers\ProvidesRequestHelpers;
+use Tillo\ReportingApiClient\Tests\Helpers\ReportingJobHelper;
 
 /**
  * @covers \Tillo\ReportingApiClient\ReportingApiClient
@@ -266,7 +268,7 @@ class ReportingApiClientTest extends TestCase
      * @group integration
      * @throws ReportingApiClientException
      */
-    public function url_request_data_returns_url_response_data(): void
+    public function request_report_url_returns_report_url(): void
     {
         // given
         $job_id = '159'; // picked a random completed report in dev db
@@ -274,6 +276,24 @@ class ReportingApiClientTest extends TestCase
         $reportUrl = $this->client->requestReportUrl($job_id);
         // then
         $this->assertStringStartsWith('http', $reportUrl);
+    }
+
+    /**
+     * @test
+     * @group integration
+     * @throws ReportingApiClientException
+     */
+    public function list_requested_reports_returns_requester_report_jobs_response_data(): void
+    {
+        // given
+        $requester_id = ReportingJobHelper::TEST_DOUBLE_MH_REQUESTER_ID;
+        $startDateTime = ReportingJobHelper::TEST_DOUBLE_START_DATE_TIME_FOR_LIST_REQUESTED_REPORTS;
+        $endDateTime = ReportingJobHelper::TEST_DOUBLE_END_DATE_TIME_FOR_LIST_REQUESTED_REPORTS;
+        // when
+        $responseData = $this->client->listRequestedReports($requester_id, $startDateTime, $endDateTime);
+        // then
+        $this->assertInstanceOf(ListRequestedReportsResponseData::class, $responseData);
+        $this->assertCount(2, $responseData->jobs);
     }
 
 }

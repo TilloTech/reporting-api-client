@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 
-namespace Tillo\ReportingApiClient\Data\Casts;
+namespace Tillo\ReportingApiClient\Casts;
 
 use Spatie\LaravelData\Casts\Cast;
 use Spatie\LaravelData\Support\DataProperty;

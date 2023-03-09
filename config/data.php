@@ -10,7 +10,7 @@ use Spatie\LaravelData\Transformers\DateTimeInterfaceTransformer;
 use Spatie\LaravelData\Transformers\EnumTransformer;
 
 return [
-    'date_format' => 'Y-m-d H:i:s',
+    'date_format' => 'Y-m-d H:i:s.u',
     'casts' => [
         DateTimeInterface::class => DateTimeInterfaceCast::class,
         Enum::class => EnumCast::class,
