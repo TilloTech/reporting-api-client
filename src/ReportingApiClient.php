@@ -98,9 +98,6 @@ class ReportingApiClient
         ]);
 
         try {
-            $data = $response->json();
-            $d0 = $data['jobs'][0];
-            $r0 = RequestedReportData::from($d0);
             return ListRequestedReportsResponseData::from($response->json());
         } catch (Throwable $previousException) {
             throw ReportingApiClientException::buildException(
