@@ -8,21 +8,23 @@ use Illuminate\Http\Client\RequestException;
 use Illuminate\Support\Facades\Http;
 use Orchestra\Testbench\TestCase;
 use Spatie\LaravelData\LaravelDataServiceProvider;
+use Tillo\ReportingApiClient\Data\RequestedReportData;
 use Tillo\ReportingApiClient\Data\Responses\ListRequestedReportsResponseData;
 use Tillo\ReportingApiClient\Data\Responses\ReportingJobResponseData;
 use Tillo\ReportingApiClient\ReportingApiClient;
 use Tillo\ReportingApiClient\ReportingApiClientException;
 use Tillo\ReportingApiClient\ReportingApiClientServiceProvider;
 use Tillo\ReportingApiClient\Tests\Helpers\ConfiguresData;
-use Tillo\ReportingApiClient\Tests\Helpers\ProvidesRequestHelpers;
+use Tillo\ReportingApiClient\Tests\Helpers\ProvidesReportRequestHelpers;
 use Tillo\ReportingApiClient\Tests\Helpers\ReportingJobHelper;
 
 /**
  * @covers \Tillo\ReportingApiClient\ReportingApiClient
+ * @noinspection
  */
 class ReportingApiClientTest extends TestCase
 {
-    use ProvidesRequestHelpers, ConfiguresData;
+    use ProvidesReportRequestHelpers, ConfiguresData;
 
     protected ReportingApiClient $client;
 
@@ -191,7 +193,6 @@ class ReportingApiClientTest extends TestCase
      * @test
      * @dataProvider integratedRequestHelperProvider
      * @group integration
-     * @throws ReportingApiClientException
      */
     public function maximal_job_request_data_returns_job_response_data(string $helperClass): void
     {
@@ -206,7 +207,6 @@ class ReportingApiClientTest extends TestCase
      * @test
      * @dataProvider integratedRequestHelperProvider
      * @group integration
-     * @throws ReportingApiClientException
      */
     public function minimal_job_request_data_returns_job_response_data(string $helperClass): void
     {
@@ -220,7 +220,6 @@ class ReportingApiClientTest extends TestCase
      * @test
      * @dataProvider integratedRequestHelperProvider
      * @group integration
-     * @throws ReportingApiClientException
      */
     public function today_job_request_data_returns_job_response_data(string $helperClass): void
     {
@@ -235,7 +234,6 @@ class ReportingApiClientTest extends TestCase
      * @test
      * @dataProvider integratedRequestHelperProvider
      * @group integration
-     * @throws ReportingApiClientException
      */
     public function yesterday_job_request_data_returns_job_response_data(string $helperClass): void
     {
@@ -250,7 +248,6 @@ class ReportingApiClientTest extends TestCase
      * @test
      * @dataProvider integratedRequestHelperProvider
      * @group integration
-     * @throws ReportingApiClientException
      */
     public function yesterday_today_job_request_data_returns_job_response_data(string $helperClass): void
     {
@@ -266,7 +263,6 @@ class ReportingApiClientTest extends TestCase
     /**
      * @test
      * @group integration
-     * @throws ReportingApiClientException
      */
     public function request_report_url_returns_report_url(): void
     {
@@ -281,7 +277,6 @@ class ReportingApiClientTest extends TestCase
     /**
      * @test
      * @group integration
-     * @throws ReportingApiClientException
      */
     public function list_requested_reports_returns_requester_report_jobs_response_data(): void
     {
@@ -294,6 +289,7 @@ class ReportingApiClientTest extends TestCase
         // then
         $this->assertInstanceOf(ListRequestedReportsResponseData::class, $responseData);
         $this->assertCount(2, $responseData->jobs);
+        $this->assertInstanceOf(RequestedReportData::class, $responseData->jobs->toCollection()->first());
     }
 
 }

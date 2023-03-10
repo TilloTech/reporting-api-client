@@ -1,18 +1,17 @@
 <?php
 declare(strict_types=1);
 
-namespace Tillo\ReportingApiClient\Tests\Unit\Data;
+namespace Tillo\ReportingApiClient\Tests\Unit\Data\Requests\Reports\FinanceSalesReconciliation;
 
 use Orchestra\Testbench\TestCase;
 use Spatie\LaravelData\LaravelDataServiceProvider;
 use Tillo\ReportingApiClient\Tests\Helpers\ConfiguresData;
 use Tillo\ReportingApiClient\Tests\Helpers\FinanceSalesReconciliationHelper;
-use Tillo\ReportingApiClient\Tests\Helpers\ProvidesRequestHelpers;
 use Tillo\ReportingApiClient\Tests\Helpers\ReportingJobHelper;
 
 class ReportingJobRequestDataTest extends TestCase
 {
-    use ProvidesRequestHelpers, ConfiguresData;
+    use ConfiguresData;
 
     protected function getPackageProviders($app): array
     {
@@ -29,7 +28,7 @@ class ReportingJobRequestDataTest extends TestCase
     /**
      * @test
      */
-    public function finance_sales_reconciliation_request_minimal_transforms_to_primitive_values()
+    public function request_minimal_transforms_to_primitive_values()
     {
         // given
         $helper = new FinanceSalesReconciliationHelper();
@@ -80,7 +79,7 @@ class ReportingJobRequestDataTest extends TestCase
     /**
      * @test
      */
-    public function finance_sales_reconciliation_request_maximal_transforms_to_primitive_values()
+    public function request_maximal_transforms_to_primitive_values()
     {
         // given
         $helper = new FinanceSalesReconciliationHelper();

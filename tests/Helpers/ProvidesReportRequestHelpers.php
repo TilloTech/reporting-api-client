@@ -6,12 +6,17 @@ namespace Tillo\ReportingApiClient\Tests\Helpers;
 
 use Tillo\ReportingApiClient\Enums\ReportName;
 
-trait ProvidesRequestHelpers
+trait ProvidesReportRequestHelpers
 {
+    /**
+     * Integrated means we have clients using it (ie core!)
+     * @return array[]
+     */
     public function integratedRequestHelperProvider(): array
     {
         return [
             ReportName::finance_sales_reconciliation()->value => [FinanceSalesReconciliationHelper::class],
+            ReportName::finance_in_flight_sales_transactions()->value => [FinanceSalesReconciliationHelper::class],
         ];
     }
 
@@ -19,6 +24,7 @@ trait ProvidesRequestHelpers
     {
         return [
             ReportName::finance_sales_reconciliation()->value => [FinanceSalesReconciliationHelper::class],
+            ReportName::finance_in_flight_sales_transactions()->value => [FinanceSalesReconciliationHelper::class],
             ReportName::agency_sales_history()->value => [BrandSalesHistoryHelper::class],
             ReportName::brand_company_sales_history()->value => [BrandSalesHistoryHelper::class],
             ReportName::brand_sales_history()->value => [BrandSalesHistoryHelper::class],
