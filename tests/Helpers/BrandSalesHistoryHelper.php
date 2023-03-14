@@ -3,15 +3,17 @@ declare(strict_types=1);
 
 namespace Tillo\ReportingApiClient\Tests\Helpers;
 
+use Exception;
 use Faker\Provider\Uuid;
 use Tillo\ReportingApiClient\Data\Formatting\FormattingData;
 use Tillo\ReportingApiClient\Data\Requests\ReportingJobRequestData;
 use Tillo\ReportingApiClient\Enums\DeliveryMethod;
-use Tillo\ReportingApiClient\Enums\DiscountType;
 use Tillo\ReportingApiClient\Enums\FinancialRelationship;
+use Tillo\ReportingApiClient\Enums\ReportName;
 use Tillo\ReportingApiClient\Enums\TransactionType;
 use Tillo\ReportingApiClient\Interfaces\FilterDataInterface;
-use Tillo\ReportingApiClient\Reports\BrandSalesHistory\FilterData;
+use Tillo\ReportingApiClient\Reports\BrandSalesHistory\BrandCompanyFilterData;
+use Tillo\ReportingApiClient\Reports\BrandSalesHistory\BrandFilterData;
 
 class BrandSalesHistoryHelper extends ReportingJobHelper
 {
@@ -53,10 +55,16 @@ class BrandSalesHistoryHelper extends ReportingJobHelper
         ]);
     }
 
-    protected function spoofFiltersMinimal(string $startDay = self::REPRESENTATIVE_DAY,
-                                           string $endDay = self::REPRESENTATIVE_DAY): FilterDataInterface
+    protected function spoofFiltersMinimal(string $startDay = self::TEST_DOUBLE_REPRESENTATIVE_DAY,
+                                           string $endDay = self::TEST_DOUBLE_REPRESENTATIVE_DAY): FilterDataInterface
     {
-        return FilterData::from(array_merge(
+        $class = match ($this->reportName->value) {
+            ReportName::agency_sales_history()->value,
+            ReportName::brand_company_sales_history()->value => BrandCompanyFilterData::class,
+            ReportName::brand_sales_history()->value => BrandFilterData::class,
+            default => throw new Exception("Unexpected match value: $this->reportName"),
+        };
+        return $class::from(array_merge(
             $this->spoofRequiredInputs(),
             $this->filtersDateTimeRange($startDay, $endDay)
         ));
@@ -64,17 +72,30 @@ class BrandSalesHistoryHelper extends ReportingJobHelper
 
     protected function spoofRequiredInputs(): array
     {
-        return [
-            'brand_company_id' => 1,
+        $defaults = [
             'currency' => 'GBP',
         ];
+        $key = match ($this->reportName->value) {
+            ReportName::agency_sales_history()->value,
+            ReportName::brand_company_sales_history()->value => 'brand_company_id',
+            ReportName::brand_sales_history()->value => 'brand_id',
+            default => throw new Exception("Unexpected match value: $this->reportName"),
+        };
+        $defaults[$key] = 1;
+        return $defaults;
     }
 
     protected function spoofFiltersMaximal(): FilterDataInterface
     {
         $minimal = $this->spoofFiltersMinimal()->toArray();
         $maximal = array_merge($minimal, $this->spoofOptionalInputs());
-        return FilterData::from($maximal);
+        $class = match ($this->reportName->value) {
+            ReportName::agency_sales_history()->value,
+            ReportName::brand_company_sales_history()->value => BrandCompanyFilterData::class,
+            ReportName::brand_sales_history()->value => BrandFilterData::class,
+            default => throw new Exception("Unexpected match value: $this->reportName"),
+        };
+        return $class::from($maximal);
     }
 
     protected function spoofOptionalInputs(): array
@@ -82,7 +103,7 @@ class BrandSalesHistoryHelper extends ReportingJobHelper
         return [
             'brand' => 'brand',
             'delivery_method' => DeliveryMethod::url(),
-            'discount_type' => DiscountType::standard(),
+            'is_flash_sale' => true,
             'financial_relationships' => [
                 FinancialRelationship::reward_cloud_monies_on_account(),
                 FinancialRelationship::reward_cloud_credit()

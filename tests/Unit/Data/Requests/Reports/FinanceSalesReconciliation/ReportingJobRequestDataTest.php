@@ -32,7 +32,7 @@ class ReportingJobRequestDataTest extends TestCase
     {
         // given
         $helper = new FinanceSalesReconciliationHelper();
-        $day = ReportingJobHelper::REPRESENTATIVE_DAY;
+        $day = ReportingJobHelper::TEST_DOUBLE_REPRESENTATIVE_DAY;
         $expectedPrimitiveValues = [
             'request_id' => $helper->uuid,
             'report_name' => $helper->reportName->value,
@@ -83,7 +83,7 @@ class ReportingJobRequestDataTest extends TestCase
     {
         // given
         $helper = new FinanceSalesReconciliationHelper();
-        $day = ReportingJobHelper::REPRESENTATIVE_DAY;
+        $day = ReportingJobHelper::TEST_DOUBLE_REPRESENTATIVE_DAY;
         $expectedPrimitiveValues = [
             'request_id' => $helper->uuid,
             'report_name' => $helper->reportName->value,

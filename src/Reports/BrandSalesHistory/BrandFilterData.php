@@ -1,0 +1,35 @@
+<?php
+declare(strict_types=1);
+
+namespace Tillo\ReportingApiClient\Reports\BrandSalesHistory;
+
+use DateTime;
+
+class BrandFilterData extends BaseFilterData
+{
+    public function __construct(
+        // required
+        DateTime            $start_datetime,
+        DateTime            $end_datetime,
+        // subclass has only 1 promoted property
+        public string       $brand_id,
+        string              $currency,
+        // optional
+        string|null         $partner,
+        bool|null           $is_flash_sale,
+        array|null          $financial_relationships,
+        array|null          $transaction_types,
+    )
+    {
+        parent::__construct(
+            $start_datetime,
+            $end_datetime,
+            $currency,
+            $partner,
+//            $delivery_method,
+            $is_flash_sale,
+            $financial_relationships,
+            $transaction_types
+        );
+    }
+}

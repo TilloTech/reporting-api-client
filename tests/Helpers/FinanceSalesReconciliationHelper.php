@@ -52,8 +52,8 @@ class FinanceSalesReconciliationHelper extends ReportingJobHelper
         ]);
     }
 
-    public function spoofFiltersMinimal(string $startDay = self::REPRESENTATIVE_DAY,
-                                           string $endDay = self::REPRESENTATIVE_DAY): FilterDataInterface
+    public function spoofFiltersMinimal(string $startDay = self::TEST_DOUBLE_REPRESENTATIVE_DAY,
+                                           string $endDay = self::TEST_DOUBLE_REPRESENTATIVE_DAY): FilterDataInterface
     {
         return FilterData::from(array_merge(
             $this->spoofRequiredInputs(),

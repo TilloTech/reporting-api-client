@@ -1,7 +1,6 @@
 <?php
 declare(strict_types=1);
 
-
 namespace Tillo\ReportingApiClient\Tests\Unit\Data;
 
 use Orchestra\Testbench\TestCase;
@@ -27,7 +26,7 @@ class ReportingJobHelperTest extends TestCase
 
     /**
      * @test
-     * @dataProvider requestHelperProvider
+     * @dataProvider reportRequestHelperProvider
      */
     public function all_request_required_fields_are_present(string $helperClass)
     {
@@ -39,7 +38,7 @@ class ReportingJobHelperTest extends TestCase
 
     /**
      * @test
-     * @dataProvider requestHelperProvider
+     * @dataProvider reportRequestHelperProvider
      */
     public function all_request_fields_are_type_checked(string $helperClass)
     {
@@ -51,7 +50,7 @@ class ReportingJobHelperTest extends TestCase
 
     /**
      * @test
-     * @dataProvider requestHelperProvider
+     * @dataProvider reportRequestHelperProvider
      */
     public function filter_dates_are_formatted_on_output(string $helperClass)
     {

@@ -14,8 +14,12 @@ use Tillo\ReportingApiClient\Interfaces\FilterDataInterface;
 abstract class ReportingJobHelper
 {
     // dev environment has both analytics data and core data for this day
-    const REPRESENTATIVE_DAY = '2022-08-08';
+    const TEST_DOUBLE_REPRESENTATIVE_DAY = '2022-08-08';
+
+    // a user id for each hub
     const TEST_DOUBLE_MH_REQUESTER_ID = '357';
+    const TEST_DOUBLE_BH_REQUESTER_ID = '387';
+
     const TEST_DOUBLE_START_DATE_TIME_FOR_LIST_REQUESTED_REPORTS = '2023-03-06 00:00:00.000000';
     const TEST_DOUBLE_END_DATE_TIME_FOR_LIST_REQUESTED_REPORTS = '2023-03-06 23:00:00.999999';
 
@@ -40,8 +44,8 @@ abstract class ReportingJobHelper
         'end_datetime' => "string"
     ])]
     public function filtersDateTimeRange(
-        string $startDay = self::REPRESENTATIVE_DAY,
-        string $endDay = self::REPRESENTATIVE_DAY
+        string $startDay = self::TEST_DOUBLE_REPRESENTATIVE_DAY,
+        string $endDay = self::TEST_DOUBLE_REPRESENTATIVE_DAY
     ): array
     {
         return [

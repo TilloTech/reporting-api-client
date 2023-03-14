@@ -68,7 +68,7 @@ class ReportingApiClientTest extends TestCase
     /**
      * error with code gen-1
      * @test
-     * @dataProvider integratedRequestHelperProvider
+     * @dataProvider integratedReportRequestHelperProvider
      * @group integration
      */
     public function gen_1_unknown_error_is_wrapped_in_reporting_api_exception(string $helperClass): void
@@ -109,7 +109,7 @@ class ReportingApiClientTest extends TestCase
     /**
      * error with code gen-2
      * @test
-     * @dataProvider integratedRequestHelperProvider
+     * @dataProvider integratedReportRequestHelperProvider
      * @group integration
      */
     public function gen_2_invalid_arguments_response_error_is_wrapped_in_reporting_api_exception(string $helperClass): void
@@ -191,7 +191,7 @@ class ReportingApiClientTest extends TestCase
 
     /**
      * @test
-     * @dataProvider integratedRequestHelperProvider
+     * @dataProvider integratedReportRequestHelperProvider
      * @group integration
      */
     public function maximal_job_request_data_returns_job_response_data(string $helperClass): void
@@ -200,12 +200,12 @@ class ReportingApiClientTest extends TestCase
         $requestData = $jobHelper->spoofRequestMaximal();
 
         $responseData = $this->client->requestReport($requestData);
-        $this->assertInstanceOf(ReportingJobResponseData::class, $responseData);
+        $this->assertInstanceOf(ReportingJobResponseData::class, $responseData, $this->dataName());
     }
 
     /**
      * @test
-     * @dataProvider integratedRequestHelperProvider
+     * @dataProvider integratedReportRequestHelperProvider
      * @group integration
      */
     public function minimal_job_request_data_returns_job_response_data(string $helperClass): void
@@ -218,7 +218,7 @@ class ReportingApiClientTest extends TestCase
 
     /**
      * @test
-     * @dataProvider integratedRequestHelperProvider
+     * @dataProvider integratedReportRequestHelperProvider
      * @group integration
      */
     public function today_job_request_data_returns_job_response_data(string $helperClass): void
@@ -232,7 +232,7 @@ class ReportingApiClientTest extends TestCase
 
     /**
      * @test
-     * @dataProvider integratedRequestHelperProvider
+     * @dataProvider integratedReportRequestHelperProvider
      * @group integration
      */
     public function yesterday_job_request_data_returns_job_response_data(string $helperClass): void
@@ -246,7 +246,7 @@ class ReportingApiClientTest extends TestCase
 
     /**
      * @test
-     * @dataProvider integratedRequestHelperProvider
+     * @dataProvider integratedReportRequestHelperProvider
      * @group integration
      */
     public function yesterday_today_job_request_data_returns_job_response_data(string $helperClass): void
@@ -277,19 +277,27 @@ class ReportingApiClientTest extends TestCase
     /**
      * @test
      * @group integration
+     * @dataProvider hubUserProvider
      */
-    public function list_requested_reports_returns_requester_report_jobs_response_data(): void
+    public function list_requested_reports_returns_requester_report_jobs_response_data(
+        string $requester_id,
+        int $expectedTestDoublesCount,
+        array $expectedReportNames
+    ): void
     {
         // given
-        $requester_id = ReportingJobHelper::TEST_DOUBLE_MH_REQUESTER_ID;
         $startDateTime = ReportingJobHelper::TEST_DOUBLE_START_DATE_TIME_FOR_LIST_REQUESTED_REPORTS;
         $endDateTime = ReportingJobHelper::TEST_DOUBLE_END_DATE_TIME_FOR_LIST_REQUESTED_REPORTS;
         // when
         $responseData = $this->client->listRequestedReports($requester_id, $startDateTime, $endDateTime);
         // then
         $this->assertInstanceOf(ListRequestedReportsResponseData::class, $responseData);
-        $this->assertCount(2, $responseData->jobs);
-        $this->assertInstanceOf(RequestedReportData::class, $responseData->jobs->toCollection()->first());
+
+        $this->assertCount($expectedTestDoublesCount, $responseData->jobs);
+        foreach ($responseData->jobs as $job) {
+            $this->assertInstanceOf(RequestedReportData::class, $job);
+            $this->assertContains($job->report_name->value, $expectedReportNames);
+        }
     }
 
 }
