@@ -8,7 +8,6 @@ use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Http;
 use Throwable;
-use Tillo\ReportingApiClient\Data\RequestedReportData;
 use Tillo\ReportingApiClient\Data\Requests\ReportingJobRequestData;
 use Tillo\ReportingApiClient\Data\Responses\ListRequestedReportsResponseData;
 use Tillo\ReportingApiClient\Data\Responses\ReportingJobResponseData;
