@@ -1,18 +1,18 @@
 <?php
 declare(strict_types=1);
 
-namespace Tillo\ReportingApiClient\Data\Filters;
+namespace Tillo\ReportingApiClient\Reports\FinanceSalesReconciliation;
 
 use DateTime;
 use Spatie\LaravelData\Attributes\WithTransformer;
 use Spatie\LaravelData\Data;
-use Tillo\ReportingApiClient\Data\Transformers\EnumArrayTransformer;
+use Tillo\ReportingApiClient\Transformers\EnumArrayTransformer;
 use Tillo\ReportingApiClient\Enums\FinancialRelationship;
 use Tillo\ReportingApiClient\Enums\SaleStatus;
 use Tillo\ReportingApiClient\Enums\TransactionType;
-use Tillo\ReportingApiClient\Interfaces\FilterData;
+use Tillo\ReportingApiClient\Interfaces\FilterDataInterface;
 
-class FinanceSalesReconciliationFilterData extends Data implements FilterData
+class FilterData extends Data implements FilterDataInterface
 {
     public function __construct(
         public DateTime                   $start_datetime,

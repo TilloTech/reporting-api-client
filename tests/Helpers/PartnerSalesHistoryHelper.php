@@ -4,14 +4,14 @@ declare(strict_types=1);
 namespace Tillo\ReportingApiClient\Tests\Helpers;
 
 use Faker\Provider\Uuid;
-use Tillo\ReportingApiClient\Data\Filters\PartnerSalesHistoryFilterData;
 use Tillo\ReportingApiClient\Data\Formatting\FormattingData;
-use Tillo\ReportingApiClient\Data\ReportingJobRequestData;
+use Tillo\ReportingApiClient\Data\Requests\ReportingJobRequestData;
 use Tillo\ReportingApiClient\Enums\DeliveryMethod;
 use Tillo\ReportingApiClient\Enums\DiscountType;
 use Tillo\ReportingApiClient\Enums\FinancialRelationship;
 use Tillo\ReportingApiClient\Enums\TransactionType;
-use Tillo\ReportingApiClient\Interfaces\FilterData;
+use Tillo\ReportingApiClient\Interfaces\FilterDataInterface;
+use Tillo\ReportingApiClient\Reports\PartnerSalesHistory\FilterData;
 
 class PartnerSalesHistoryHelper extends ReportingJobHelper
 {
@@ -34,7 +34,7 @@ class PartnerSalesHistoryHelper extends ReportingJobHelper
             ]),
             'file_extension' => 'csv',
             'request_id' => $this->uuid,
-            'requester_id' => self::MH_REQUESTER_ID
+            'requester_id' => self::TEST_DOUBLE_MH_REQUESTER_ID
         ]);
     }
 
@@ -49,24 +49,24 @@ class PartnerSalesHistoryHelper extends ReportingJobHelper
             ]),
             'file_extension' => 'csv',
             'request_id' => $this->uuid,
-            'requester_id' => self::MH_REQUESTER_ID
+            'requester_id' => self::TEST_DOUBLE_MH_REQUESTER_ID
         ]);
     }
 
     public function spoofFiltersMinimal(string $startDay = self::REPRESENTATIVE_DAY,
-                                        string $endDay = self::REPRESENTATIVE_DAY): FilterData
+                                        string $endDay = self::REPRESENTATIVE_DAY): FilterDataInterface
     {
-        return PartnerSalesHistoryFilterData::from(array_merge(
+        return FilterData::from(array_merge(
             $this->spoofRequiredInputs(),
             $this->filtersDateTimeRange($startDay, $endDay)
         ));
     }
 
-    public function spoofFiltersMaximal(): FilterData
+    public function spoofFiltersMaximal(): FilterDataInterface
     {
         $minimal = $this->spoofFiltersMinimal()->toArray();
         $maximal = array_merge($minimal, $this->spoofOptionalInputs());
-        return PartnerSalesHistoryFilterData::from($maximal);
+        return FilterData::from($maximal);
     }
 
     protected function spoofRequiredInputs(): array

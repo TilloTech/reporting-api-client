@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace Tillo\ReportingApiClient\Interfaces;
 
-interface FilterData
+interface FilterDataInterface
 {
 
 }

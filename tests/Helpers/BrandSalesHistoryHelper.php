@@ -4,14 +4,14 @@ declare(strict_types=1);
 namespace Tillo\ReportingApiClient\Tests\Helpers;
 
 use Faker\Provider\Uuid;
-use Tillo\ReportingApiClient\Data\Filters\BrandSalesHistoryFilterData;
 use Tillo\ReportingApiClient\Data\Formatting\FormattingData;
-use Tillo\ReportingApiClient\Data\ReportingJobRequestData;
+use Tillo\ReportingApiClient\Data\Requests\ReportingJobRequestData;
 use Tillo\ReportingApiClient\Enums\DeliveryMethod;
 use Tillo\ReportingApiClient\Enums\DiscountType;
 use Tillo\ReportingApiClient\Enums\FinancialRelationship;
 use Tillo\ReportingApiClient\Enums\TransactionType;
-use Tillo\ReportingApiClient\Interfaces\FilterData;
+use Tillo\ReportingApiClient\Interfaces\FilterDataInterface;
+use Tillo\ReportingApiClient\Reports\BrandSalesHistory\FilterData;
 
 class BrandSalesHistoryHelper extends ReportingJobHelper
 {
@@ -34,7 +34,7 @@ class BrandSalesHistoryHelper extends ReportingJobHelper
             ]),
             'file_extension' => 'csv',
             'request_id' => $this->uuid,
-            'requester_id' => self::MH_REQUESTER_ID
+            'requester_id' => self::TEST_DOUBLE_MH_REQUESTER_ID
         ]);
     }
 
@@ -49,14 +49,14 @@ class BrandSalesHistoryHelper extends ReportingJobHelper
             ]),
             'file_extension' => 'csv',
             'request_id' => $this->uuid,
-            'requester_id' => self::MH_REQUESTER_ID
+            'requester_id' => self::TEST_DOUBLE_MH_REQUESTER_ID
         ]);
     }
 
     protected function spoofFiltersMinimal(string $startDay = self::REPRESENTATIVE_DAY,
-                                           string $endDay = self::REPRESENTATIVE_DAY): FilterData
+                                           string $endDay = self::REPRESENTATIVE_DAY): FilterDataInterface
     {
-        return BrandSalesHistoryFilterData::from(array_merge(
+        return FilterData::from(array_merge(
             $this->spoofRequiredInputs(),
             $this->filtersDateTimeRange($startDay, $endDay)
         ));
@@ -70,11 +70,11 @@ class BrandSalesHistoryHelper extends ReportingJobHelper
         ];
     }
 
-    protected function spoofFiltersMaximal(): FilterData
+    protected function spoofFiltersMaximal(): FilterDataInterface
     {
         $minimal = $this->spoofFiltersMinimal()->toArray();
         $maximal = array_merge($minimal, $this->spoofOptionalInputs());
-        return BrandSalesHistoryFilterData::from($maximal);
+        return FilterData::from($maximal);
     }
 
     protected function spoofOptionalInputs(): array

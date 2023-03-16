@@ -7,11 +7,11 @@ namespace Tillo\ReportingApiClient\Tests\Unit\Data;
 use Orchestra\Testbench\TestCase;
 use Spatie\LaravelData\LaravelDataServiceProvider;
 use Tillo\ReportingApiClient\Tests\Helpers\ConfiguresData;
-use Tillo\ReportingApiClient\Tests\Helpers\ProvidesRequestHelpers;
+use Tillo\ReportingApiClient\Tests\Helpers\ProvidesReportRequestHelpers;
 
 class ReportingJobHelperTest extends TestCase
 {
-    use ProvidesRequestHelpers, ConfiguresData;
+    use ProvidesReportRequestHelpers, ConfiguresData;
 
     protected function getPackageProviders($app): array
     {

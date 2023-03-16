@@ -1,15 +1,15 @@
 <?php
 declare(strict_types=1);
 
-namespace Tillo\ReportingApiClient\Tests\Unit\Data;
+namespace Tillo\ReportingApiClient\Tests\Unit\Data\Responses;
 
 use Orchestra\Testbench\TestCase;
 use Spatie\LaravelData\LaravelDataServiceProvider;
-use Tillo\ReportingApiClient\Tests\Helpers\ProvidesRequestHelpers;
+use Tillo\ReportingApiClient\Tests\Helpers\ProvidesReportRequestHelpers;
 
 class ReportingJobResponseDataTest extends TestCase
 {
-    use ProvidesRequestHelpers;
+    use ProvidesReportRequestHelpers;
 
     protected function getPackageProviders($app): array
     {

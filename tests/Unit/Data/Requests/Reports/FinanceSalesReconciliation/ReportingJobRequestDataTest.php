@@ -1,18 +1,17 @@
 <?php
 declare(strict_types=1);
 
-namespace Tillo\ReportingApiClient\Tests\Unit\Data;
+namespace Tillo\ReportingApiClient\Tests\Unit\Data\Requests\Reports\FinanceSalesReconciliation;
 
 use Orchestra\Testbench\TestCase;
 use Spatie\LaravelData\LaravelDataServiceProvider;
 use Tillo\ReportingApiClient\Tests\Helpers\ConfiguresData;
 use Tillo\ReportingApiClient\Tests\Helpers\FinanceSalesReconciliationHelper;
-use Tillo\ReportingApiClient\Tests\Helpers\ProvidesRequestHelpers;
 use Tillo\ReportingApiClient\Tests\Helpers\ReportingJobHelper;
 
 class ReportingJobRequestDataTest extends TestCase
 {
-    use ProvidesRequestHelpers, ConfiguresData;
+    use ConfiguresData;
 
     protected function getPackageProviders($app): array
     {
@@ -29,7 +28,7 @@ class ReportingJobRequestDataTest extends TestCase
     /**
      * @test
      */
-    public function finance_sales_reconciliation_request_minimal_transforms_to_primitive_values()
+    public function request_minimal_transforms_to_primitive_values()
     {
         // given
         $helper = new FinanceSalesReconciliationHelper();
@@ -39,8 +38,8 @@ class ReportingJobRequestDataTest extends TestCase
             'report_name' => $helper->reportName->value,
             'file_extension' => 'csv',
             'filters' => [
-                'start_datetime' => "$day 00:00:00",
-                'end_datetime' => "$day 23:59:59",
+                'start_datetime' => "$day 00:00:00.000000",
+                'end_datetime' => "$day 23:59:59.999999",
                 'agency' => null,
                 'brand' => null,
                 'brand_company' => null,
@@ -66,7 +65,7 @@ class ReportingJobRequestDataTest extends TestCase
                     'has_tags' => false
                 ],
             ],
-            'requester_id' => ReportingJobHelper::MH_REQUESTER_ID
+            'requester_id' => ReportingJobHelper::TEST_DOUBLE_MH_REQUESTER_ID
         ];
         $request = $helper->spoofRequestMinimal();
 
@@ -80,7 +79,7 @@ class ReportingJobRequestDataTest extends TestCase
     /**
      * @test
      */
-    public function finance_sales_reconciliation_request_maximal_transforms_to_primitive_values()
+    public function request_maximal_transforms_to_primitive_values()
     {
         // given
         $helper = new FinanceSalesReconciliationHelper();
@@ -90,8 +89,8 @@ class ReportingJobRequestDataTest extends TestCase
             'report_name' => $helper->reportName->value,
             'file_extension' => 'csv',
             'filters' => [
-                'start_datetime' => "$day 00:00:00",
-                'end_datetime' => "$day 23:59:59",
+                'start_datetime' => "$day 00:00:00.000000",
+                'end_datetime' => "$day 23:59:59.999999",
                 'agency' => 'agency',
                 'brand' => 'brand',
                 'brand_company' => 'brand_company',
@@ -124,7 +123,7 @@ class ReportingJobRequestDataTest extends TestCase
                     'has_tags' => true
                 ],
             ],
-            'requester_id' => ReportingJobHelper::MH_REQUESTER_ID
+            'requester_id' => ReportingJobHelper::TEST_DOUBLE_MH_REQUESTER_ID
         ];
         $request = $helper->spoofRequestMaximal();
 

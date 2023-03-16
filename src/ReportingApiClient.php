@@ -3,14 +3,16 @@ declare(strict_types=1);
 
 namespace Tillo\ReportingApiClient;
 
-use Illuminate\Http\Client\Response;
 use Illuminate\Http\Client\RequestException;
+use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Http;
 use Throwable;
-use Tillo\ReportingApiClient\Data\ReportingJobRequestData;
-use Tillo\ReportingApiClient\Data\ReportingJobResponseData;
-use Tillo\ReportingApiClient\Data\ReportUrlResponseData;
+use Tillo\ReportingApiClient\Data\RequestedReportData;
+use Tillo\ReportingApiClient\Data\Requests\ReportingJobRequestData;
+use Tillo\ReportingApiClient\Data\Responses\ListRequestedReportsResponseData;
+use Tillo\ReportingApiClient\Data\Responses\ReportingJobResponseData;
+use Tillo\ReportingApiClient\Data\Responses\ReportUrlResponseData;
 
 /**
  * Must be connected to Tillo vpn to use this client
@@ -73,6 +75,30 @@ class ReportingApiClient
 
         try {
             return ReportUrlResponseData::from($response->json())->url;
+        } catch (Throwable $previousException) {
+            throw ReportingApiClientException::buildException(
+                ReportingApiClient::RESPONSE_ERROR_CODE,
+                $endpoint,
+                null,
+                $previousException,
+                $response->body()
+            );
+        }
+    }
+
+    /**
+     * @throws ReportingApiClientException
+     */
+    public function listRequestedReports(string $userId, string $startDateTime, string $endDateTime): ListRequestedReportsResponseData
+    {
+        $endpoint = "/api/users/{$userId}/jobs";
+        $response = $this->getRequest($endpoint, [
+            'start_datetime' => $startDateTime,
+            'end_datetime' => $endDateTime
+        ]);
+
+        try {
+            return ListRequestedReportsResponseData::from($response->json());
         } catch (Throwable $previousException) {
             throw ReportingApiClientException::buildException(
                 ReportingApiClient::RESPONSE_ERROR_CODE,

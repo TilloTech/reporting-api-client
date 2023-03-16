@@ -4,12 +4,12 @@ declare(strict_types=1);
 namespace Tillo\ReportingApiClient\Tests\Helpers;
 
 use Faker\Provider\Uuid;
-use Tillo\ReportingApiClient\Data\Filters\BrandTransferHistoryFilterData;
 use Tillo\ReportingApiClient\Data\Formatting\FormattingData;
-use Tillo\ReportingApiClient\Data\ReportingJobRequestData;
+use Tillo\ReportingApiClient\Data\Requests\ReportingJobRequestData;
 use Tillo\ReportingApiClient\Enums\FinancialRelationship;
 use Tillo\ReportingApiClient\Enums\SaleStatus;
-use Tillo\ReportingApiClient\Interfaces\FilterData;
+use Tillo\ReportingApiClient\Interfaces\FilterDataInterface;
+use Tillo\ReportingApiClient\Reports\BrandTransferHistory\FilterData;
 
 class BrandTransferHistoryHelper extends ReportingJobHelper
 {
@@ -32,7 +32,7 @@ class BrandTransferHistoryHelper extends ReportingJobHelper
             ]),
             'file_extension' => 'csv',
             'request_id' => $this->uuid,
-            'requester_id' => self::MH_REQUESTER_ID
+            'requester_id' => self::TEST_DOUBLE_MH_REQUESTER_ID
         ]);
     }
 
@@ -47,14 +47,14 @@ class BrandTransferHistoryHelper extends ReportingJobHelper
             ]),
             'file_extension' => 'csv',
             'request_id' => $this->uuid,
-            'requester_id' => self::MH_REQUESTER_ID
+            'requester_id' => self::TEST_DOUBLE_MH_REQUESTER_ID
         ]);
     }
 
     public function spoofFiltersMinimal(string $startDay = self::REPRESENTATIVE_DAY,
-                                        string $endDay = self::REPRESENTATIVE_DAY): FilterData
+                                        string $endDay = self::REPRESENTATIVE_DAY): FilterDataInterface
     {
-        return BrandTransferHistoryFilterData::from(array_merge(
+        return FilterData::from(array_merge(
             $this->spoofRequiredInputs(),
             $this->filtersDateTimeRange($startDay, $endDay)
         ));
@@ -68,9 +68,9 @@ class BrandTransferHistoryHelper extends ReportingJobHelper
         ];
     }
 
-    public function spoofFiltersMaximal(): FilterData
+    public function spoofFiltersMaximal(): FilterDataInterface
     {
-        return BrandTransferHistoryFilterData::from(array_merge(
+        return FilterData::from(array_merge(
             $this->spoofFiltersMinimal()->toArray(),
             $this->spoofOptionalInputs()
         ));
