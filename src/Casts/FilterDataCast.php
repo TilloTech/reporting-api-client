@@ -7,7 +7,7 @@ namespace Tillo\ReportingApiClient\Casts;
 use Spatie\LaravelData\Casts\Cast;
 use Spatie\LaravelData\Support\DataProperty;
 use Tillo\ReportingApiClient\Interfaces\FilterDataInterface;
-use Tillo\ReportingApiClient\Reports\FinanceSalesReconciliation\FilterData;
+use Tillo\ReportingApiClient\Data\Reports\FinanceSalesReconciliation\FilterData;
 
 class FilterDataCast implements Cast
 {

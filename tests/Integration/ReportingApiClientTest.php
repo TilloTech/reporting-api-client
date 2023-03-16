@@ -87,7 +87,7 @@ class ReportingApiClientTest extends TestCase
         ]);
         // code: gen-1 = unknown error
         $jobHelper = new $helperClass($this->dataName());
-        $requestData = $jobHelper->spoofRequestMinimal();
+        $requestData = $jobHelper->spoofJobRequestMinimal();
         $expectedMessageStartsWith = ReportingApiClientException::prepareMessage(
             $requestData->request_id,
             '/api/jobs',
@@ -128,7 +128,7 @@ class ReportingApiClientTest extends TestCase
         ]);
         // code: gen-2 = invalid arguments
         $jobHelper = new $helperClass($this->dataName());
-        $requestData = $jobHelper->spoofRequestMaximal();
+        $requestData = $jobHelper->spoofJobRequestMaximal();
 
         $expectedMessageStartsWith = ReportingApiClientException::prepareMessage(
             $requestData->request_id,
@@ -197,7 +197,7 @@ class ReportingApiClientTest extends TestCase
     public function request_report_with_maximal_payload(string $helperClass): void
     {
         $jobHelper = new $helperClass($this->dataName());
-        $requestData = $jobHelper->spoofRequestMaximal();
+        $requestData = $jobHelper->spoofJobRequestMaximal();
 
         $responseData = $this->client->requestReport($requestData);
         $this->assertInstanceOf(ReportingJobResponseData::class, $responseData, $this->dataName());
@@ -211,7 +211,7 @@ class ReportingApiClientTest extends TestCase
     public function request_report_with_minimal_payload(string $helperClass): void
     {
         $jobHelper = new $helperClass($this->dataName());
-        $requestData = $jobHelper->spoofRequestMinimal();
+        $requestData = $jobHelper->spoofJobRequestMinimal();
         $responseData = $this->client->requestReport($requestData);
         $this->assertInstanceOf(ReportingJobResponseData::class, $responseData);
     }
@@ -225,7 +225,7 @@ class ReportingApiClientTest extends TestCase
     {
         $jobHelper = new $helperClass($this->dataName());
         $day = Carbon::today()->toDateString();
-        $requestData = $jobHelper->spoofRequestMinimal($day, $day);
+        $requestData = $jobHelper->spoofJobRequestMinimal($day, $day);
         $responseData = $this->client->requestReport($requestData);
         $this->assertInstanceOf(ReportingJobResponseData::class, $responseData);
     }
@@ -239,7 +239,7 @@ class ReportingApiClientTest extends TestCase
     {
         $jobHelper = new $helperClass($this->dataName());
         $day = Carbon::yesterday()->toDateString();
-        $requestData = $jobHelper->spoofRequestMinimal($day, $day);
+        $requestData = $jobHelper->spoofJobRequestMinimal($day, $day);
         $responseData = $this->client->requestReport($requestData);
         $this->assertInstanceOf(ReportingJobResponseData::class, $responseData);
     }
@@ -254,7 +254,7 @@ class ReportingApiClientTest extends TestCase
         $jobHelper = new $helperClass($this->dataName());
         $yesterday = Carbon::yesterday()->toDateString();
         $today = Carbon::today()->toDateString();
-        $requestData = $jobHelper->spoofRequestMinimal($yesterday, $today);
+        $requestData = $jobHelper->spoofJobRequestMinimal($yesterday, $today);
 
         $responseData = $this->client->requestReport($requestData);
         $this->assertInstanceOf(ReportingJobResponseData::class, $responseData);

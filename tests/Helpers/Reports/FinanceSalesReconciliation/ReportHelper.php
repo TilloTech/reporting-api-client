@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Tillo\ReportingApiClient\Tests\Helpers;
+namespace Tillo\ReportingApiClient\Tests\Helpers\Reports\FinanceSalesReconciliation;
 
 use Faker\Provider\Uuid;
 use Tillo\ReportingApiClient\Data\Formatting\FormattingData;
@@ -10,9 +10,10 @@ use Tillo\ReportingApiClient\Enums\FinancialRelationship;
 use Tillo\ReportingApiClient\Enums\SaleStatus;
 use Tillo\ReportingApiClient\Enums\TransactionType;
 use Tillo\ReportingApiClient\Interfaces\FilterDataInterface;
-use Tillo\ReportingApiClient\Reports\FinanceSalesReconciliation\FilterData;
+use Tillo\ReportingApiClient\Data\Reports\FinanceSalesReconciliation\FilterData;
+use Tillo\ReportingApiClient\Tests\Helpers\ReportingJobHelper;
 
-class FinanceSalesReconciliationHelper extends ReportingJobHelper
+class ReportHelper extends ReportingJobHelper
 {
     public string $uuid;
 
@@ -22,11 +23,11 @@ class FinanceSalesReconciliationHelper extends ReportingJobHelper
         parent::__construct('finance-sales-reconciliation');
     }
 
-    public function spoofRequestMinimal(): ReportingJobRequestData
+    public function spoofJobRequestMinimal(): ReportingJobRequestData
     {
         return ReportingJobRequestData::from([
             'report_name' => $this->reportName,
-            'filters' => $this->spoofFiltersMinimal(),
+            'filters' => $this->spoofJobFiltersMinimal(),
             'formatting' => FormattingData::from([
                 'localisation' => $this->localisation(),
                 'column_flags' => $this->columnFlagsOff()
@@ -37,11 +38,11 @@ class FinanceSalesReconciliationHelper extends ReportingJobHelper
         ]);
     }
 
-    public function spoofRequestMaximal(): ReportingJobRequestData
+    public function spoofJobRequestMaximal(): ReportingJobRequestData
     {
         return ReportingJobRequestData::from([
             'report_name' => $this->reportName,
-            'filters' => $this->spoofFiltersMaximal(),
+            'filters' => $this->spoofJobFiltersMaximal(),
             'formatting' => FormattingData::from([
                 'localisation' => $this->localisation(),
                 'column_flags' => $this->columnFlagsOn()
@@ -52,16 +53,16 @@ class FinanceSalesReconciliationHelper extends ReportingJobHelper
         ]);
     }
 
-    public function spoofFiltersMinimal(string $startDay = self::TEST_DOUBLE_REPRESENTATIVE_DAY,
+    public function spoofJobFiltersMinimal(string $startDay = self::TEST_DOUBLE_REPRESENTATIVE_DAY,
                                            string $endDay = self::TEST_DOUBLE_REPRESENTATIVE_DAY): FilterDataInterface
     {
         return FilterData::from(array_merge(
-            $this->spoofRequiredInputs(),
-            $this->filtersDateTimeRange($startDay, $endDay)
+            $this->spoofRequiredProperties(),
+            $this->spoofDateTimeRangeProperties($startDay, $endDay)
         ));
     }
 
-    protected function spoofRequiredInputs(): array
+    protected function spoofRequiredProperties(): array
     {
         return [];
     }
@@ -72,15 +73,15 @@ class FinanceSalesReconciliationHelper extends ReportingJobHelper
      *
      * @return FilterDataInterface
      */
-    public function spoofFiltersMaximal(): FilterDataInterface
+    public function spoofJobFiltersMaximal(): FilterDataInterface
     {
         return FilterData::from(array_merge(
-            $this->spoofFiltersMinimal()->toArray(),
-            $this->spoofOptionalInputs(),
+            $this->spoofJobFiltersMinimal()->toArray(),
+            $this->spoofOptionalProperties(),
         ));
     }
 
-    protected function spoofOptionalInputs(): array
+    protected function spoofOptionalProperties(): array
     {
         return [
             'agency' => 'agency',

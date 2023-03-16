@@ -6,8 +6,8 @@ namespace Tillo\ReportingApiClient\Tests\Unit\Data\Requests\Reports\FinanceSales
 use Orchestra\Testbench\TestCase;
 use Spatie\LaravelData\LaravelDataServiceProvider;
 use Tillo\ReportingApiClient\Tests\Helpers\ConfiguresData;
-use Tillo\ReportingApiClient\Tests\Helpers\FinanceSalesReconciliationHelper;
 use Tillo\ReportingApiClient\Tests\Helpers\ReportingJobHelper;
+use Tillo\ReportingApiClient\Tests\Helpers\Reports\FinanceSalesReconciliation\ReportHelper;
 
 class ReportingJobRequestDataTest extends TestCase
 {
@@ -31,7 +31,7 @@ class ReportingJobRequestDataTest extends TestCase
     public function request_minimal_transforms_to_primitive_values()
     {
         // given
-        $helper = new FinanceSalesReconciliationHelper();
+        $helper = new ReportHelper();
         $day = ReportingJobHelper::TEST_DOUBLE_REPRESENTATIVE_DAY;
         $expectedPrimitiveValues = [
             'request_id' => $helper->uuid,
@@ -67,7 +67,7 @@ class ReportingJobRequestDataTest extends TestCase
             ],
             'requester_id' => ReportingJobHelper::TEST_DOUBLE_MH_REQUESTER_ID
         ];
-        $request = $helper->spoofRequestMinimal();
+        $request = $helper->spoofJobRequestMinimal();
 
         //when
         $actual = $request->toArray();
@@ -82,7 +82,7 @@ class ReportingJobRequestDataTest extends TestCase
     public function request_maximal_transforms_to_primitive_values()
     {
         // given
-        $helper = new FinanceSalesReconciliationHelper();
+        $helper = new ReportHelper();
         $day = ReportingJobHelper::TEST_DOUBLE_REPRESENTATIVE_DAY;
         $expectedPrimitiveValues = [
             'request_id' => $helper->uuid,
@@ -125,7 +125,7 @@ class ReportingJobRequestDataTest extends TestCase
             ],
             'requester_id' => ReportingJobHelper::TEST_DOUBLE_MH_REQUESTER_ID
         ];
-        $request = $helper->spoofRequestMaximal();
+        $request = $helper->spoofJobRequestMaximal();
 
         //when
         $actual = $request->toArray();

@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Tillo\ReportingApiClient\Tests\Helpers;
+namespace Tillo\ReportingApiClient\Tests\Helpers\Reports\PartnerSalesHistory;
 
 use Faker\Provider\Uuid;
 use Tillo\ReportingApiClient\Data\Formatting\FormattingData;
@@ -11,9 +11,10 @@ use Tillo\ReportingApiClient\Enums\DiscountType;
 use Tillo\ReportingApiClient\Enums\FinancialRelationship;
 use Tillo\ReportingApiClient\Enums\TransactionType;
 use Tillo\ReportingApiClient\Interfaces\FilterDataInterface;
-use Tillo\ReportingApiClient\Reports\PartnerSalesHistory\FilterData;
+use Tillo\ReportingApiClient\Data\Reports\PartnerSalesHistory\FilterData;
+use Tillo\ReportingApiClient\Tests\Helpers\ReportingJobHelper;
 
-class PartnerSalesHistoryHelper extends ReportingJobHelper
+class ReportHelper extends ReportingJobHelper
 {
     public string $uuid;
 
@@ -23,11 +24,11 @@ class PartnerSalesHistoryHelper extends ReportingJobHelper
         parent::__construct($reportName);
     }
 
-    public function spoofRequestMinimal(): ReportingJobRequestData
+    public function spoofJobRequestMinimal(): ReportingJobRequestData
     {
         return ReportingJobRequestData::from([
             'report_name' => $this->reportName,
-            'filters' => $this->spoofFiltersMinimal(),
+            'filters' => $this->spoofJobFiltersMinimal(),
             'formatting' => FormattingData::from([
                 'localisation' => $this->localisation(),
                 'column_flags' => $this->columnFlagsOff()
@@ -38,11 +39,11 @@ class PartnerSalesHistoryHelper extends ReportingJobHelper
         ]);
     }
 
-    public function spoofRequestMaximal(): ReportingJobRequestData
+    public function spoofJobRequestMaximal(): ReportingJobRequestData
     {
         return ReportingJobRequestData::from([
             'report_name' => $this->reportName,
-            'filters' => $this->spoofFiltersMaximal(),
+            'filters' => $this->spoofJobFiltersMaximal(),
             'formatting' => FormattingData::from([
                 'localisation' => $this->localisation(),
                 'column_flags' => $this->columnFlagsOn()
@@ -53,23 +54,23 @@ class PartnerSalesHistoryHelper extends ReportingJobHelper
         ]);
     }
 
-    public function spoofFiltersMinimal(string $startDay = self::TEST_DOUBLE_REPRESENTATIVE_DAY,
-                                        string $endDay = self::TEST_DOUBLE_REPRESENTATIVE_DAY): FilterDataInterface
+    public function spoofJobFiltersMinimal(string $startDay = self::TEST_DOUBLE_REPRESENTATIVE_DAY,
+                                           string $endDay = self::TEST_DOUBLE_REPRESENTATIVE_DAY): FilterDataInterface
     {
         return FilterData::from(array_merge(
-            $this->spoofRequiredInputs(),
-            $this->filtersDateTimeRange($startDay, $endDay)
+            $this->spoofRequiredProperties(),
+            $this->spoofDateTimeRangeProperties($startDay, $endDay)
         ));
     }
 
-    public function spoofFiltersMaximal(): FilterDataInterface
+    public function spoofJobFiltersMaximal(): FilterDataInterface
     {
-        $minimal = $this->spoofFiltersMinimal()->toArray();
-        $maximal = array_merge($minimal, $this->spoofOptionalInputs());
+        $minimal = $this->spoofJobFiltersMinimal()->toArray();
+        $maximal = array_merge($minimal, $this->spoofOptionalProperties());
         return FilterData::from($maximal);
     }
 
-    protected function spoofRequiredInputs(): array
+    protected function spoofRequiredProperties(): array
     {
         return [
             'partner_id' => 1,
@@ -77,7 +78,7 @@ class PartnerSalesHistoryHelper extends ReportingJobHelper
         ];
     }
 
-    protected function spoofOptionalInputs(): array
+    protected function spoofOptionalProperties(): array
     {
         return [
             'brand' => 'brand',

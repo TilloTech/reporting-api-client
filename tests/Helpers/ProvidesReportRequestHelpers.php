@@ -5,11 +5,14 @@ declare(strict_types=1);
 namespace Tillo\ReportingApiClient\Tests\Helpers;
 
 use Tillo\ReportingApiClient\Enums\ReportName;
+use Tillo\ReportingApiClient\Tests\Helpers\Reports\BrandSalesHistory\ReportHelper as BrandSalesHistoryHelper;
+use Tillo\ReportingApiClient\Tests\Helpers\Reports\FinanceSalesReconciliation\ReportHelper as FinanceSalesReconciliationHelper;
+use Tillo\ReportingApiClient\Tests\Helpers\Reports\PartnerSalesHistory\ReportHelper as PartnerSalesHistoryHelper;
 
 trait ProvidesReportRequestHelpers
 {
     /**
-     * Integrated means api supports and we have clients using it (ie core!)
+     * Integrated means api supports, and we have clients using it (ie core!)
      * @return array[]
      */
     public function integratedReportRequestHelperProvider(): array
@@ -22,7 +25,7 @@ trait ProvidesReportRequestHelpers
     }
 
     /**
-     * Integrated means api supports and we have clients using it (ie core!)
+     * Integrated means api supports, and we have clients using it (ie core!)
      * @return array[]
      */
     public function managementHubIntegratedReportRequestHelperProvider(): array
@@ -34,7 +37,7 @@ trait ProvidesReportRequestHelpers
     }
 
     /**
-     * Integrated means api supports and we have clients using it (ie core!)
+     * Integrated means api supports, and we have clients using it (ie core!)
      * @return array[]
      */
     public function brandHubIntegratedReportRequestHelperProvider(): array
@@ -47,7 +50,7 @@ trait ProvidesReportRequestHelpers
     }
 
     /**
-     * Integrated means api supports and we have clients using it (ie core!)
+     * Integrated means api supports, and we have clients using it (ie core!)
      * @return array[]
      */
     public function partnerHubIntegratedReportRequestHelperProvider(): array
@@ -107,7 +110,7 @@ trait ProvidesReportRequestHelpers
                 ReportName::finance_sales_reconciliation()->value,
                 ReportName::finance_in_flight_sales_transactions()->value
             ]],
-            'brand' => [ReportingJobHelper::TEST_DOUBLE_BH_REQUESTER_ID, 0, [
+            'brand' => [ReportingJobHelper::TEST_DOUBLE_BH_BRAND_REQUESTER_ID, 0, [
                 ReportName::agency_sales_history()->value,
                 ReportName::brand_company_sales_history()->value,
                 ReportName::brand_sales_history()->value

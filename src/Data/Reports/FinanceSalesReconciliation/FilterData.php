@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Tillo\ReportingApiClient\Reports\FinanceSalesReconciliation;
+namespace Tillo\ReportingApiClient\Data\Reports\FinanceSalesReconciliation;
 
 use DateTime;
 use Spatie\LaravelData\Attributes\WithTransformer;

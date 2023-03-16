@@ -6,7 +6,7 @@ use Orchestra\Testbench\TestCase;
 use Tillo\ReportingApiClient\Interfaces\FilterDataInterface;
 use Tillo\ReportingApiClient\Tests\Helpers\DummyFilterDataFactory;
 
-class FilterDataFactoryTest  extends TestCase
+class FilterDataFactoryTest extends TestCase
 {
     /**
      * @test

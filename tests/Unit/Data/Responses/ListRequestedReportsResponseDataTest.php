@@ -9,8 +9,8 @@ use Tillo\ReportingApiClient\Data\Responses\ListRequestedReportsResponseData;
 use Tillo\ReportingApiClient\Enums\ReportName;
 use Tillo\ReportingApiClient\Enums\ReportStatus;
 use Tillo\ReportingApiClient\Tests\Helpers\ConfiguresData;
-use Tillo\ReportingApiClient\Tests\Helpers\FinanceSalesReconciliationHelper;
 use Tillo\ReportingApiClient\Tests\Helpers\ProvidesReportRequestHelpers;
+use Tillo\ReportingApiClient\Tests\Helpers\Reports\FinanceSalesReconciliation\ReportHelper;
 
 class ListRequestedReportsResponseDataTest extends TestCase
 {
@@ -39,7 +39,7 @@ class ListRequestedReportsResponseDataTest extends TestCase
     public function all_response_fields_are_type_checked()
     {
         $this->expectNotToPerformAssertions();
-        $financeSalesReconciliationHelper = $financeInFlightSalesTransactionsHelper =  new FinanceSalesReconciliationHelper();
+        $financeSalesReconciliationHelper = $financeInFlightSalesTransactionsHelper =  new ReportHelper();
         ListRequestedReportsResponseData::from([
             'error' => null,
             'jobs' => [
@@ -49,7 +49,7 @@ class ListRequestedReportsResponseDataTest extends TestCase
                     'status' => ReportStatus::completed()->value,
                     'file_extension' => 'csv',
                     'created' => '2023-03-01 01:02:03',
-                    'filters' => $financeSalesReconciliationHelper->spoofFiltersMinimal(),
+                    'filters' => $financeSalesReconciliationHelper->spoofJobFiltersMinimal(),
                     'scheduled_job_id' => null,
                 ],
                 [
@@ -58,7 +58,7 @@ class ListRequestedReportsResponseDataTest extends TestCase
                     'status' => ReportStatus::processing()->value,
                     'file_extension' => 'CSV',
                     'created' => '2023-03-01 01:02:03',
-                    'filters' => $financeInFlightSalesTransactionsHelper->spoofFiltersMaximal(),
+                    'filters' => $financeInFlightSalesTransactionsHelper->spoofJobFiltersMaximal(),
                     'scheduled_job_id' => null,
                 ]
             ],

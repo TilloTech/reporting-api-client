@@ -18,7 +18,7 @@ abstract class ReportingJobHelper
 
     // a user id for each hub
     const TEST_DOUBLE_MH_REQUESTER_ID = '357';
-    const TEST_DOUBLE_BH_REQUESTER_ID = '387';
+    const TEST_DOUBLE_BH_BRAND_REQUESTER_ID = '387';
 
     const TEST_DOUBLE_START_DATE_TIME_FOR_LIST_REQUESTED_REPORTS = '2023-03-06 00:00:00.000000';
     const TEST_DOUBLE_END_DATE_TIME_FOR_LIST_REQUESTED_REPORTS = '2023-03-06 23:00:00.999999';
@@ -30,20 +30,20 @@ abstract class ReportingJobHelper
         $this->reportName = ReportName::from($reportName);
     }
 
-    abstract public function spoofRequestMinimal(): ReportingJobRequestData;
-    abstract public function spoofRequestMaximal(): ReportingJobRequestData;
+    abstract public function spoofJobRequestMinimal(): ReportingJobRequestData;
+    abstract public function spoofJobRequestMaximal(): ReportingJobRequestData;
 
-    abstract protected function spoofFiltersMinimal(): FilterDataInterface;
-    abstract protected function spoofFiltersMaximal(): FilterDataInterface;
+    abstract public function spoofJobFiltersMinimal(): FilterDataInterface;
+    abstract public function spoofJobFiltersMaximal(): FilterDataInterface;
 
-    abstract protected function spoofRequiredInputs(): array;
-    abstract protected function spoofOptionalInputs(): array;
+    abstract protected function spoofRequiredProperties(): array;
+    abstract protected function spoofOptionalProperties(): array;
 
     #[ArrayShape([
         'start_datetime' => "string",
         'end_datetime' => "string"
     ])]
-    public function filtersDateTimeRange(
+    public function spoofDateTimeRangeProperties(
         string $startDay = self::TEST_DOUBLE_REPRESENTATIVE_DAY,
         string $endDay = self::TEST_DOUBLE_REPRESENTATIVE_DAY
     ): array

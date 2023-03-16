@@ -32,7 +32,7 @@ class ReportingJobHelperTest extends TestCase
     {
         $jobHelper = new $helperClass($this->dataName());
         // helper instantiates all nested Dtos
-        $jobHelper->spoofRequestMinimal();
+        $jobHelper->spoofJobRequestMinimal();
         $this->addToAssertionCount(1);
     }
 
@@ -44,7 +44,7 @@ class ReportingJobHelperTest extends TestCase
     {
         $jobHelper = new $helperClass($this->dataName());
         // helper instantiates all nested Dtos
-        $jobHelper->spoofRequestMaximal();
+        $jobHelper->spoofJobRequestMaximal();
         $this->addToAssertionCount(1);
     }
 
@@ -55,13 +55,13 @@ class ReportingJobHelperTest extends TestCase
     public function filter_dates_are_formatted_on_output(string $helperClass)
     {
         $jobHelper = new $helperClass($this->dataName());
-        $outputs = $jobHelper->spoofRequestMinimal()->toArray();
+        $outputs = $jobHelper->spoofJobRequestMinimal()->toArray();
         $this->assertEquals(
-            $jobHelper->filtersDateTimeRange()['start_datetime'],
+            $jobHelper->spoofDateTimeRangeProperties()['start_datetime'],
             $outputs['filters']['start_datetime']
         );
         $this->assertEquals(
-            $jobHelper->filtersDateTimeRange()['end_datetime'],
+            $jobHelper->spoofDateTimeRangeProperties()['end_datetime'],
             $outputs['filters']['end_datetime']
         );
     }

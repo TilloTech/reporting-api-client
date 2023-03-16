@@ -1,0 +1,128 @@
+<?php
+declare(strict_types=1);
+
+namespace Tillo\ReportingApiClient\Tests\Unit\Data\Requests\Reports\BrandSalesHistory;
+
+use Orchestra\Testbench\TestCase;
+use Spatie\LaravelData\LaravelDataServiceProvider;
+use Tillo\ReportingApiClient\Enums\ReportName;
+use Tillo\ReportingApiClient\Tests\Helpers\ConfiguresData;
+use Tillo\ReportingApiClient\Tests\Helpers\ReportingJobHelper;
+use Tillo\ReportingApiClient\Tests\Helpers\Reports\BrandSalesHistory\ReportHelper;
+
+class ReportingJobRequestDataTest extends TestCase
+{
+    use ConfiguresData;
+
+    protected function getPackageProviders($app): array
+    {
+        return [
+            LaravelDataServiceProvider::class,
+        ];
+    }
+
+    protected function defineEnvironment($app): void
+    {
+        $this->configureData($app);
+    }
+
+    /**
+     * @test
+     */
+    public function request_minimal_transforms_to_primitive_values()
+    {
+        // given
+        $reportName = ReportName::brand_sales_history()->value;
+        $helper = new ReportHelper($reportName);
+        $day = ReportingJobHelper::TEST_DOUBLE_REPRESENTATIVE_DAY;
+        $expectedPrimitiveValues = [
+            'request_id' => $helper->uuid,
+            'report_name' => $helper->reportName->value,
+            'file_extension' => 'csv',
+            'filters' => [
+                'start_datetime' => "$day 00:00:00.000000",
+                'end_datetime' => "$day 23:59:59.999999",
+                'currency' => "GBP",
+                'brand_id' => "1",
+                'partner' => null,
+                'is_flash_sale' => null,
+                'financial_relationships' => null,
+                'transaction_types' => null,
+            ],
+            'formatting' => [
+                'localisation' => [
+                    'timezone' => 'Europe/London',
+                    'date_format' => 'Y/m/d',
+                    'number_format' => ',.'
+                ],
+                'column_flags' => [
+                    'has_commercial_role' => false,
+                    'has_sectors' => false,
+                    'has_tags' => false
+                ],
+            ],
+            'requester_id' => ReportingJobHelper::TEST_DOUBLE_MH_REQUESTER_ID
+        ];
+        $request = $helper->spoofJobRequestMinimal();
+
+        //when
+        $actual = $request->toArray();
+
+        // then
+        $this->assertEquals($expectedPrimitiveValues, $actual);
+    }
+
+    /**
+     * @test
+     */
+    public function request_maximal_transforms_to_primitive_values()
+    {
+        // given
+        $reportName = ReportName::brand_sales_history()->value;
+        $helper = new ReportHelper($reportName);
+        $day = ReportingJobHelper::TEST_DOUBLE_REPRESENTATIVE_DAY;
+        $expectedPrimitiveValues = [
+            'request_id' => $helper->uuid,
+            'report_name' => $helper->reportName->value,
+            'file_extension' => 'csv',
+            'filters' => [
+                'start_datetime' => "$day 00:00:00.000000",
+                'end_datetime' => "$day 23:59:59.999999",
+                'currency' => "GBP",
+                'brand_id' => "1",
+                'partner' => 'partner',
+                'is_flash_sale' => true,
+                'financial_relationships' => [
+                    'reward-cloud-monies-on-account',
+                    'reward-cloud-credit'
+                ],
+                'transaction_types' => [
+                    'digital_issuance',
+                    'cancelled_digital_issuance',
+                    'digital_cash_out'
+                ]
+            ],
+            'formatting' => [
+                'localisation' => [
+                    'timezone' => 'Europe/London',
+                    'date_format' => 'Y/m/d',
+                    'number_format' => ',.'
+                ],
+                'column_flags' => [
+                    'has_commercial_role' => true,
+                    'has_sectors' => true,
+                    'has_tags' => true
+                ],
+            ],
+            'requester_id' => ReportingJobHelper::TEST_DOUBLE_MH_REQUESTER_ID
+        ];
+        $request = $helper->spoofJobRequestMaximal();
+
+        //when
+        $actual = $request->toArray();
+
+        // then
+        $this->assertEquals($expectedPrimitiveValues, $actual);
+    }
+
+}
