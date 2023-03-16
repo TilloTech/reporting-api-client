@@ -55,7 +55,7 @@ class ReportingApiClientTest extends TestCase
      * @test
      * @group integration
      */
-    public function check_reporting_service_health(): void
+    public function check_health(): void
     {
         try {
             $this->client->checkHealth();
@@ -66,12 +66,12 @@ class ReportingApiClientTest extends TestCase
     }
 
     /**
-     * error with code gen-1
+     * Unhappy path throws ReportingApiException, and includes the previous originating exception
      * @test
      * @dataProvider integratedRequestHelperProvider
      * @group integration
      */
-    public function gen_1_unknown_error_is_wrapped_in_reporting_api_exception(string $helperClass): void
+    public function request_report_throws_code_gen_1_on_unknown_error(string $helperClass): void
     {
         // given
         // fake a sample response
@@ -107,12 +107,12 @@ class ReportingApiClientTest extends TestCase
     }
 
     /**
-     * error with code gen-2
+     * Unhappy path throws ReportingApiException, and includes the previous originating exception
      * @test
      * @dataProvider integratedRequestHelperProvider
      * @group integration
      */
-    public function gen_2_invalid_arguments_response_error_is_wrapped_in_reporting_api_exception(string $helperClass): void
+    public function request_report_throws_code_gen_2_on_invalid_arguments(string $helperClass): void
     {
         // given
         // fake a sample response
@@ -149,11 +149,11 @@ class ReportingApiClientTest extends TestCase
     }
 
     /**
-     * error with code gen-3
+     * Unhappy path throws ReportingApiException, and includes the previous originating exception
      * @test
      * @group integration
      */
-    public function gen_3_invalid_arguments_response_error_is_wrapped_in_reporting_api_exception(): void
+    public function request_report_url_throws_code_gen_3_on_response_error(): void
     {
         // given
         // fake a sample response
@@ -194,7 +194,7 @@ class ReportingApiClientTest extends TestCase
      * @dataProvider integratedRequestHelperProvider
      * @group integration
      */
-    public function maximal_job_request_data_returns_job_response_data(string $helperClass): void
+    public function request_report_with_maximal_payload(string $helperClass): void
     {
         $jobHelper = new $helperClass($this->dataName());
         $requestData = $jobHelper->spoofRequestMaximal();
@@ -208,7 +208,7 @@ class ReportingApiClientTest extends TestCase
      * @dataProvider integratedRequestHelperProvider
      * @group integration
      */
-    public function minimal_job_request_data_returns_job_response_data(string $helperClass): void
+    public function request_report_with_minimal_payload(string $helperClass): void
     {
         $jobHelper = new $helperClass($this->dataName());
         $requestData = $jobHelper->spoofRequestMinimal();
@@ -221,7 +221,7 @@ class ReportingApiClientTest extends TestCase
      * @dataProvider integratedRequestHelperProvider
      * @group integration
      */
-    public function today_job_request_data_returns_job_response_data(string $helperClass): void
+    public function request_report_with_date_range_today(string $helperClass): void
     {
         $jobHelper = new $helperClass($this->dataName());
         $day = Carbon::today()->toDateString();
@@ -235,7 +235,7 @@ class ReportingApiClientTest extends TestCase
      * @dataProvider integratedRequestHelperProvider
      * @group integration
      */
-    public function yesterday_job_request_data_returns_job_response_data(string $helperClass): void
+    public function request_report_with_date_range_yesterday(string $helperClass): void
     {
         $jobHelper = new $helperClass($this->dataName());
         $day = Carbon::yesterday()->toDateString();
@@ -249,7 +249,7 @@ class ReportingApiClientTest extends TestCase
      * @dataProvider integratedRequestHelperProvider
      * @group integration
      */
-    public function yesterday_today_job_request_data_returns_job_response_data(string $helperClass): void
+    public function request_report_with_date_range_from_yesterday_to_today(string $helperClass): void
     {
         $jobHelper = new $helperClass($this->dataName());
         $yesterday = Carbon::yesterday()->toDateString();
@@ -264,7 +264,7 @@ class ReportingApiClientTest extends TestCase
      * @test
      * @group integration
      */
-    public function request_report_url_returns_report_url(): void
+    public function request_report_url(): void
     {
         // given
         $job_id = '159'; // picked a random completed report in dev db
@@ -275,10 +275,11 @@ class ReportingApiClientTest extends TestCase
     }
 
     /**
+     * Hits endpoint and asserts that appropriate DTOs are returned
      * @test
      * @group integration
      */
-    public function list_requested_reports_returns_requester_report_jobs_response_data(): void
+    public function list_requested_reports(): void
     {
         // given
         $requester_id = ReportingJobHelper::TEST_DOUBLE_MH_REQUESTER_ID;
