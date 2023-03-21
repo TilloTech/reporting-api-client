@@ -6,6 +6,7 @@ namespace Tillo\ReportingApiClient\Tests\Helpers;
 use JetBrains\PhpStorm\ArrayShape;
 use Tillo\ReportingApiClient\Data\Formatting\ColumnFlagsData;
 use Tillo\ReportingApiClient\Data\Formatting\LocalisationData;
+use Tillo\ReportingApiClient\Data\Reports\BrandSalesHistory\BaseFilterData;
 use Tillo\ReportingApiClient\Data\Requests\ReportingJobRequestData;
 use Tillo\ReportingApiClient\Data\Responses\ReportingJobResponseData;
 use Tillo\ReportingApiClient\Enums\ReportName;
@@ -13,10 +14,8 @@ use Tillo\ReportingApiClient\Interfaces\FilterDataInterface;
 
 abstract class ReportingJobHelper
 {
-    // dev environment has both analytics data and core data for this day
-    public const TEST_DOUBLE_REPRESENTATIVE_DAY = '2022-08-08';
 
-    // a user id for each hub
+    // user ids and date ranges for each hub
 
     // mh-finance
     public const TEST_DOUBLE_MH_FINANCE_REQUESTER_ID = '666666';
@@ -37,6 +36,11 @@ abstract class ReportingJobHelper
     public const TEST_DOUBLE_BH_BRAND_REQUESTER_ID = '777777';
     public const TEST_DOUBLE_BH_BRAND_START_DATE_TIME = '2023-03-17 00:00:00.000000';
     public const TEST_DOUBLE_BH_BRAND_END_DATE_TIME = '2023-03-17 23:00:00.999999';
+
+    // ph-partner
+    public const TEST_DOUBLE_PH_PARTNER_REQUESTER_ID = '555555';
+    public const TEST_DOUBLE_PH_PARTNER_START_DATE_TIME = '2023-03-17 00:00:00.000000';
+    public const TEST_DOUBLE_PH_PARTNER_END_DATE_TIME = '2023-03-17 23:00:00.999999';
 
     public ReportName $reportName;
 
@@ -59,13 +63,13 @@ abstract class ReportingJobHelper
         'end_datetime' => "string"
     ])]
     public function spoofDateTimeRangeProperties(
-        string $startDay = self::TEST_DOUBLE_REPRESENTATIVE_DAY,
-        string $endDay = self::TEST_DOUBLE_REPRESENTATIVE_DAY
+        string $startDateTime = self::TEST_DOUBLE_MH_FINANCE_START_DATE_TIME,
+        string $endDateTime = self::TEST_DOUBLE_MH_FINANCE_END_DATE_TIME
     ): array
     {
         return [
-            'start_datetime' => "$startDay 00:00:00.000000",
-            'end_datetime' => "$endDay 23:59:59.999999"
+            'start_datetime' => BaseFilterData::normalizedDateTime($startDateTime),
+            'end_datetime' => BaseFilterData::normalizedDateTime($endDateTime)
         ];
     }
 

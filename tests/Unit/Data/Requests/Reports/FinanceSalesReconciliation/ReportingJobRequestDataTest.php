@@ -32,14 +32,13 @@ class ReportingJobRequestDataTest extends TestCase
     {
         // given
         $helper = new ReportHelper();
-        $day = ReportingJobHelper::TEST_DOUBLE_REPRESENTATIVE_DAY;
         $expectedPrimitiveValues = [
             'request_id' => $helper->uuid,
             'report_name' => $helper->reportName->value,
             'file_extension' => 'csv',
             'filters' => [
-                'start_datetime' => "$day 00:00:00.000000",
-                'end_datetime' => "$day 23:59:59.999999",
+                'start_datetime' => ReportingJobHelper::TEST_DOUBLE_MH_FINANCE_START_DATE_TIME,
+                'end_datetime' => ReportingJobHelper::TEST_DOUBLE_MH_FINANCE_END_DATE_TIME,
                 'agency' => null,
                 'brand' => null,
                 'brand_company' => null,
@@ -83,14 +82,13 @@ class ReportingJobRequestDataTest extends TestCase
     {
         // given
         $helper = new ReportHelper();
-        $day = ReportingJobHelper::TEST_DOUBLE_REPRESENTATIVE_DAY;
         $expectedPrimitiveValues = [
             'request_id' => $helper->uuid,
             'report_name' => $helper->reportName->value,
             'file_extension' => 'csv',
             'filters' => [
-                'start_datetime' => "$day 00:00:00.000000",
-                'end_datetime' => "$day 23:59:59.999999",
+                'start_datetime' => ReportingJobHelper::TEST_DOUBLE_MH_FINANCE_START_DATE_TIME,
+                'end_datetime' => ReportingJobHelper::TEST_DOUBLE_MH_FINANCE_END_DATE_TIME,
                 'agency' => 'agency',
                 'brand' => 'brand',
                 'brand_company' => 'brand_company',

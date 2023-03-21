@@ -52,12 +52,13 @@ class ReportHelper extends ReportingJobHelper
         ]);
     }
 
-    public function spoofJobFiltersMinimal(string $startDay = self::TEST_DOUBLE_REPRESENTATIVE_DAY,
-                                           string $endDay = self::TEST_DOUBLE_REPRESENTATIVE_DAY): FilterDataInterface
-    {
+    public function spoofJobFiltersMinimal(
+       string $startDateTime = self::TEST_DOUBLE_BH_BRAND_START_DATE_TIME,
+       string $endDateTime = self::TEST_DOUBLE_BH_BRAND_END_DATE_TIME
+    ): FilterDataInterface {
         return FilterData::from(array_merge(
             $this->spoofRequiredProperties(),
-            $this->spoofDateTimeRangeProperties($startDay, $endDay)
+            $this->spoofDateTimeRangeProperties($startDateTime, $endDateTime)
         ));
     }
 

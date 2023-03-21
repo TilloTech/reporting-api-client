@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace Tillo\ReportingApiClient\Tests\Helpers\Reports\BrandSalesHistory;
 
+use Carbon\Carbon;
 use Exception;
 use Faker\Provider\Uuid;
 use Tillo\ReportingApiClient\Data\Formatting\FormattingData;
@@ -68,19 +69,30 @@ class ReportHelper extends ReportingJobHelper
         ]);
     }
 
-    public function spoofJobFiltersMinimal(string $startDay = self::TEST_DOUBLE_REPRESENTATIVE_DAY,
-                                           string $endDay = self::TEST_DOUBLE_REPRESENTATIVE_DAY): FilterDataInterface
-    {
-        $class = match ($this->reportName->value) {
-            ReportName::agency_sales_history()->value,
-            ReportName::brand_company_sales_history()->value => BrandCompanyFilterData::class,
-            ReportName::brand_sales_history()->value => BrandFilterData::class,
-            default => throw new Exception("Unexpected match value: {$this->reportName->value}"),
-        };
+    public function spoofJobFiltersMinimal(): FilterDataInterface {
+        switch ($this->reportName->value) {
+            case ReportName::agency_sales_history()->value :
+                $class = BrandCompanyFilterData::class;
+                $startDateTime =self::TEST_DOUBLE_BH_AGENCY_START_DATE_TIME;
+                $endDateTime = self::TEST_DOUBLE_BH_AGENCY_END_DATE_TIME;
+                break;
+            case ReportName::brand_company_sales_history()->value:
+                $class = BrandCompanyFilterData::class;
+                $startDateTime =self::TEST_DOUBLE_BH_BRAND_COMPANY_START_DATE_TIME;
+                $endDateTime = self::TEST_DOUBLE_BH_BRAND_COMPANY_END_DATE_TIME;
+                break;
+            case  ReportName::brand_sales_history()->value:
+                $class  = BrandFilterData::class;
+                $startDateTime =self::TEST_DOUBLE_BH_BRAND_START_DATE_TIME;
+                $endDateTime = self::TEST_DOUBLE_BH_BRAND_END_DATE_TIME;
+                break;
+            default:
+                throw new Exception("Unexpected match value: {$this->reportName->value}");
+        }
         /** @noinspection PhpUndefinedMethodInspection */
         return $class::from(array_merge(
             $this->spoofRequiredProperties(),
-            $this->spoofDateTimeRangeProperties($startDay, $endDay)
+            $this->spoofDateTimeRangeProperties($startDateTime, $endDateTime)
         ));
     }
 

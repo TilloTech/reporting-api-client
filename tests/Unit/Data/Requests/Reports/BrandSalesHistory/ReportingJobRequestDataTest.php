@@ -30,19 +30,22 @@ class ReportingJobRequestDataTest extends TestCase
      * @test
      * @dataProvider brandSalesHistoryProvider
      */
-    public function spoof_job_request_minimal_casts_and_transforms(string $ownerKey, string $userId)
-    {
+    public function spoof_job_request_minimal_casts_and_transforms(
+        string $ownerKey,
+        string $userId,
+        string $startDateTime,
+        string $endDateTime
+    ) {
         // given
         $reportName = $this->dataName();
         $helper = new ReportHelper($reportName);
-        $day = ReportingJobHelper::TEST_DOUBLE_REPRESENTATIVE_DAY;
         $expectedPrimitiveValues = [
             'request_id' => $helper->uuid,
             'report_name' => $helper->reportName->value,
             'file_extension' => 'csv',
             'filters' => [
-                'start_datetime' => "$day 00:00:00.000000",
-                'end_datetime' => "$day 23:59:59.999999",
+                'start_datetime' => $startDateTime,
+                'end_datetime' => $endDateTime,
                 'currency' => "GBP",
                 $ownerKey => "1",
                 'partner' => null,
@@ -77,19 +80,22 @@ class ReportingJobRequestDataTest extends TestCase
      * @test
      * @dataProvider brandSalesHistoryProvider
      */
-    public function spoof_job_request_maximal_casts_and_transforms(string $ownerKey, string $userId)
-    {
+    public function spoof_job_request_maximal_casts_and_transforms(
+        string $ownerKey,
+        string $userId,
+        string $startDateTime,
+        string $endDateTime
+    ) {
         // given
         $reportName = $this->dataName();
         $helper = new ReportHelper($reportName);
-        $day = ReportingJobHelper::TEST_DOUBLE_REPRESENTATIVE_DAY;
         $expectedPrimitiveValues = [
             'request_id' => $helper->uuid,
             'report_name' => $helper->reportName->value,
             'file_extension' => 'csv',
             'filters' => [
-                'start_datetime' => "$day 00:00:00.000000",
-                'end_datetime' => "$day 23:59:59.999999",
+                'start_datetime' => $startDateTime,
+                'end_datetime' => $endDateTime,
                 'currency' => "GBP",
                 $ownerKey => "1",
                 'partner' => 'partner',
@@ -133,9 +139,24 @@ class ReportingJobRequestDataTest extends TestCase
     public function brandSalesHistoryProvider(): array
     {
         return [
-            ReportName::agency_sales_history()->value => ['brand_company_id', ReportingJobHelper::TEST_DOUBLE_BH_AGENCY_REQUESTER_ID],
-            ReportName::brand_company_sales_history()->value => ['brand_company_id', ReportingJobHelper::TEST_DOUBLE_BH_BRAND_COMPANY_REQUESTER_ID],
-            ReportName::brand_sales_history()->value => ['brand_id', ReportingJobHelper::TEST_DOUBLE_BH_BRAND_REQUESTER_ID],
+            ReportName::agency_sales_history()->value => [
+                'brand_company_id',
+                ReportingJobHelper::TEST_DOUBLE_BH_AGENCY_REQUESTER_ID,
+                ReportingJobHelper::TEST_DOUBLE_BH_AGENCY_START_DATE_TIME,
+                ReportingJobHelper::TEST_DOUBLE_BH_AGENCY_END_DATE_TIME,
+            ],
+            ReportName::brand_company_sales_history()->value => [
+                'brand_company_id',
+                ReportingJobHelper::TEST_DOUBLE_BH_BRAND_COMPANY_REQUESTER_ID,
+                ReportingJobHelper::TEST_DOUBLE_BH_BRAND_COMPANY_START_DATE_TIME,
+                ReportingJobHelper::TEST_DOUBLE_BH_BRAND_COMPANY_END_DATE_TIME,
+            ],
+            ReportName::brand_sales_history()->value => [
+                'brand_id',
+                ReportingJobHelper::TEST_DOUBLE_BH_BRAND_REQUESTER_ID,
+                ReportingJobHelper::TEST_DOUBLE_BH_BRAND_START_DATE_TIME,
+                ReportingJobHelper::TEST_DOUBLE_BH_BRAND_END_DATE_TIME,
+            ],
         ];
     }
 }

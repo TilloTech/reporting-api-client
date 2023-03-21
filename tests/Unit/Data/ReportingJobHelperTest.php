@@ -58,11 +58,13 @@ class ReportingJobHelperTest extends TestCase
         $outputs = $jobHelper->spoofJobRequestMinimal()->toArray();
         $this->assertEquals(
             $jobHelper->spoofDateTimeRangeProperties()['start_datetime'],
-            $outputs['filters']['start_datetime']
+            $outputs['filters']['start_datetime'],
+            $this->dataName()
         );
         $this->assertEquals(
             $jobHelper->spoofDateTimeRangeProperties()['end_datetime'],
-            $outputs['filters']['end_datetime']
+            $outputs['filters']['end_datetime'],
+            $this->dataName()
         );
     }
 }

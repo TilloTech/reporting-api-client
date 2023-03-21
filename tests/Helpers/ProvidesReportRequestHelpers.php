@@ -68,7 +68,6 @@ trait ProvidesReportRequestHelpers
         );
     }
 
-
     /**
      * @return array[]
      */
