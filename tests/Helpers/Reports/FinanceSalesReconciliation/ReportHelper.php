@@ -34,7 +34,7 @@ class ReportHelper extends ReportingJobHelper
             ]),
             'file_extension' => 'csv',
             'request_id' => $this->uuid,
-            'requester_id' => self::TEST_DOUBLE_MH_REQUESTER_ID
+            'requester_id' => self::TEST_DOUBLE_MH_FINANCE_REQUESTER_ID
         ]);
     }
 
@@ -49,7 +49,7 @@ class ReportHelper extends ReportingJobHelper
             ]),
             'file_extension' => 'csv',
             'request_id' => $this->uuid,
-            'requester_id' => self::TEST_DOUBLE_MH_REQUESTER_ID
+            'requester_id' => self::TEST_DOUBLE_MH_FINANCE_REQUESTER_ID
         ]);
     }
 

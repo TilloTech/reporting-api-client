@@ -14,14 +14,29 @@ use Tillo\ReportingApiClient\Interfaces\FilterDataInterface;
 abstract class ReportingJobHelper
 {
     // dev environment has both analytics data and core data for this day
-    const TEST_DOUBLE_REPRESENTATIVE_DAY = '2022-08-08';
+    public const TEST_DOUBLE_REPRESENTATIVE_DAY = '2022-08-08';
 
     // a user id for each hub
-    const TEST_DOUBLE_MH_REQUESTER_ID = '357';
-    const TEST_DOUBLE_BH_BRAND_REQUESTER_ID = '387';
 
-    const TEST_DOUBLE_START_DATE_TIME_FOR_LIST_REQUESTED_REPORTS = '2023-03-06 00:00:00.000000';
-    const TEST_DOUBLE_END_DATE_TIME_FOR_LIST_REQUESTED_REPORTS = '2023-03-06 23:00:00.999999';
+    // mh-finance
+    public const TEST_DOUBLE_MH_FINANCE_REQUESTER_ID = '666666';
+    public const TEST_DOUBLE_MH_FINANCE_START_DATE_TIME = '2023-03-17 00:00:00.000000';
+    public const TEST_DOUBLE_MH_FINANCE_END_DATE_TIME = '2023-03-17 23:00:00.999999';
+
+    // bh-agency
+    public const TEST_DOUBLE_BH_AGENCY_REQUESTER_ID = '999999';
+    public const TEST_DOUBLE_BH_AGENCY_START_DATE_TIME = '2023-03-17 00:00:00.000000';
+    public const TEST_DOUBLE_BH_AGENCY_END_DATE_TIME = '2023-03-17 23:00:00.999999';
+
+    // bh-brand-company
+    public const TEST_DOUBLE_BH_BRAND_COMPANY_REQUESTER_ID = '888888';
+    public const TEST_DOUBLE_BH_BRAND_COMPANY_START_DATE_TIME = '2023-03-17 00:00:00.000000';
+    public const TEST_DOUBLE_BH_BRAND_COMPANY_END_DATE_TIME = '2023-03-17 23:00:00.999999';
+
+    // bh-brand
+    public const TEST_DOUBLE_BH_BRAND_REQUESTER_ID = '777777';
+    public const TEST_DOUBLE_BH_BRAND_START_DATE_TIME = '2023-03-17 00:00:00.000000';
+    public const TEST_DOUBLE_BH_BRAND_END_DATE_TIME = '2023-03-17 23:00:00.999999';
 
     public ReportName $reportName;
 
@@ -87,5 +102,33 @@ abstract class ReportingJobHelper
                 'error' => null,
                 'job_id' => 1,
         ]);
+    }
+
+    public static function testDoubles(): array
+    {
+        return [
+            'management-hub' => [
+                [
+                    'requester_id' => '387',
+                    'range' => ['2023-03-06 00:00:00.000000', '2023-03-06 23:00:00.999999'],
+                    'reportNames' => [
+                        ReportName::finance_sales_reconciliation()->value,
+                        ReportName::finance_in_flight_sales_transactions()->value
+                    ]
+                ],
+            ],
+            'brand-hub' => [
+                [
+                    'requester_id' => '387',
+                    'range' => ['2023-03-06 00:00:00.000000', '2023-03-06 23:00:00.999999'],
+                    'reportNames' => [
+                        ReportName::finance_sales_reconciliation()->value,
+                        ReportName::finance_in_flight_sales_transactions()->value
+                    ]
+
+                ]
+
+            ],
+        ];
     }
 }

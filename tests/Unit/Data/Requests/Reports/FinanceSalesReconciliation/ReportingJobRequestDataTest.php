@@ -28,7 +28,7 @@ class ReportingJobRequestDataTest extends TestCase
     /**
      * @test
      */
-    public function request_minimal_transforms_to_primitive_values()
+    public function spoof_job_request_minimal_casts_and_transforms()
     {
         // given
         $helper = new ReportHelper();
@@ -65,7 +65,7 @@ class ReportingJobRequestDataTest extends TestCase
                     'has_tags' => false
                 ],
             ],
-            'requester_id' => ReportingJobHelper::TEST_DOUBLE_MH_REQUESTER_ID
+            'requester_id' => ReportingJobHelper::TEST_DOUBLE_MH_FINANCE_REQUESTER_ID
         ];
         $request = $helper->spoofJobRequestMinimal();
 
@@ -79,7 +79,7 @@ class ReportingJobRequestDataTest extends TestCase
     /**
      * @test
      */
-    public function request_maximal_transforms_to_primitive_values()
+    public function spoof_job_request_maximal_casts_and_transforms()
     {
         // given
         $helper = new ReportHelper();
@@ -123,7 +123,7 @@ class ReportingJobRequestDataTest extends TestCase
                     'has_tags' => true
                 ],
             ],
-            'requester_id' => ReportingJobHelper::TEST_DOUBLE_MH_REQUESTER_ID
+            'requester_id' => ReportingJobHelper::TEST_DOUBLE_MH_FINANCE_REQUESTER_ID
         ];
         $request = $helper->spoofJobRequestMaximal();
 

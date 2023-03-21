@@ -17,6 +17,7 @@ use Tillo\ReportingApiClient\Tests\Helpers\ReportingJobHelper;
 
 class ReportHelper extends ReportingJobHelper
 {
+
     public string $uuid;
 
     public function __construct(string $reportName)
@@ -27,6 +28,12 @@ class ReportHelper extends ReportingJobHelper
 
     public function spoofJobRequestMinimal(): ReportingJobRequestData
     {
+        $requester_id = match ($this->reportName->value) {
+            ReportName::agency_sales_history()->value => self::TEST_DOUBLE_BH_AGENCY_REQUESTER_ID,
+            ReportName::brand_company_sales_history()->value => self::TEST_DOUBLE_BH_BRAND_COMPANY_REQUESTER_ID,
+            ReportName::brand_sales_history()->value => self::TEST_DOUBLE_BH_BRAND_REQUESTER_ID,
+            default => throw new Exception("Unexpected match value: {$this->reportName->value}"),
+        };
         return ReportingJobRequestData::from([
             'report_name' => $this->reportName,
             'filters' => $this->spoofJobFiltersMinimal(),
@@ -36,12 +43,18 @@ class ReportHelper extends ReportingJobHelper
             ]),
             'file_extension' => 'csv',
             'request_id' => $this->uuid,
-            'requester_id' => self::TEST_DOUBLE_MH_REQUESTER_ID
+            'requester_id' => $requester_id
         ]);
     }
 
     public function spoofJobRequestMaximal(): ReportingJobRequestData
     {
+        $requester_id = match ($this->reportName->value) {
+            ReportName::agency_sales_history()->value => self::TEST_DOUBLE_BH_AGENCY_REQUESTER_ID,
+            ReportName::brand_company_sales_history()->value => self::TEST_DOUBLE_BH_BRAND_COMPANY_REQUESTER_ID,
+            ReportName::brand_sales_history()->value => self::TEST_DOUBLE_BH_BRAND_REQUESTER_ID,
+            default => throw new Exception("Unexpected match value: {$this->reportName->value}"),
+        };
         return ReportingJobRequestData::from([
             'report_name' => $this->reportName,
             'filters' => $this->spoofJobFiltersMaximal(),
@@ -51,7 +64,7 @@ class ReportHelper extends ReportingJobHelper
             ]),
             'file_extension' => 'csv',
             'request_id' => $this->uuid,
-            'requester_id' => self::TEST_DOUBLE_MH_REQUESTER_ID
+            'requester_id' => $requester_id
         ]);
     }
 

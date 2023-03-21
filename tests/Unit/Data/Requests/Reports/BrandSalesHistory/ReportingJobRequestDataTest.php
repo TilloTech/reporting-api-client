@@ -28,11 +28,12 @@ class ReportingJobRequestDataTest extends TestCase
 
     /**
      * @test
+     * @dataProvider brandSalesHistoryProvider
      */
-    public function request_minimal_transforms_to_primitive_values()
+    public function spoof_job_request_minimal_casts_and_transforms(string $ownerKey, string $userId)
     {
         // given
-        $reportName = ReportName::brand_sales_history()->value;
+        $reportName = $this->dataName();
         $helper = new ReportHelper($reportName);
         $day = ReportingJobHelper::TEST_DOUBLE_REPRESENTATIVE_DAY;
         $expectedPrimitiveValues = [
@@ -43,7 +44,7 @@ class ReportingJobRequestDataTest extends TestCase
                 'start_datetime' => "$day 00:00:00.000000",
                 'end_datetime' => "$day 23:59:59.999999",
                 'currency' => "GBP",
-                'brand_id' => "1",
+                $ownerKey => "1",
                 'partner' => null,
                 'is_flash_sale' => null,
                 'financial_relationships' => null,
@@ -61,7 +62,7 @@ class ReportingJobRequestDataTest extends TestCase
                     'has_tags' => false
                 ],
             ],
-            'requester_id' => ReportingJobHelper::TEST_DOUBLE_MH_REQUESTER_ID
+            'requester_id' => $userId
         ];
         $request = $helper->spoofJobRequestMinimal();
 
@@ -69,16 +70,17 @@ class ReportingJobRequestDataTest extends TestCase
         $actual = $request->toArray();
 
         // then
-        $this->assertEquals($expectedPrimitiveValues, $actual);
+           $this->assertEquals($expectedPrimitiveValues, $actual);
     }
 
     /**
      * @test
+     * @dataProvider brandSalesHistoryProvider
      */
-    public function request_maximal_transforms_to_primitive_values()
+    public function spoof_job_request_maximal_casts_and_transforms(string $ownerKey, string $userId)
     {
         // given
-        $reportName = ReportName::brand_sales_history()->value;
+        $reportName = $this->dataName();
         $helper = new ReportHelper($reportName);
         $day = ReportingJobHelper::TEST_DOUBLE_REPRESENTATIVE_DAY;
         $expectedPrimitiveValues = [
@@ -89,7 +91,7 @@ class ReportingJobRequestDataTest extends TestCase
                 'start_datetime' => "$day 00:00:00.000000",
                 'end_datetime' => "$day 23:59:59.999999",
                 'currency' => "GBP",
-                'brand_id' => "1",
+                $ownerKey => "1",
                 'partner' => 'partner',
                 'is_flash_sale' => true,
                 'financial_relationships' => [
@@ -114,7 +116,7 @@ class ReportingJobRequestDataTest extends TestCase
                     'has_tags' => true
                 ],
             ],
-            'requester_id' => ReportingJobHelper::TEST_DOUBLE_MH_REQUESTER_ID
+            'requester_id' => $userId
         ];
         $request = $helper->spoofJobRequestMaximal();
 
@@ -125,4 +127,15 @@ class ReportingJobRequestDataTest extends TestCase
         $this->assertEquals($expectedPrimitiveValues, $actual);
     }
 
+    /**
+     *  returns filter owner attribute, requester user id
+     */
+    public function brandSalesHistoryProvider(): array
+    {
+        return [
+            ReportName::agency_sales_history()->value => ['brand_company_id', ReportingJobHelper::TEST_DOUBLE_BH_AGENCY_REQUESTER_ID],
+            ReportName::brand_company_sales_history()->value => ['brand_company_id', ReportingJobHelper::TEST_DOUBLE_BH_BRAND_COMPANY_REQUESTER_ID],
+            ReportName::brand_sales_history()->value => ['brand_id', ReportingJobHelper::TEST_DOUBLE_BH_BRAND_REQUESTER_ID],
+        ];
+    }
 }

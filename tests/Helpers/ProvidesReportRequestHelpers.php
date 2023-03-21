@@ -106,15 +106,39 @@ trait ProvidesReportRequestHelpers
     public function hubUserProvider(): array
     {
         return [
-            'management' => [ReportingJobHelper::TEST_DOUBLE_MH_REQUESTER_ID, 2, [
-                ReportName::finance_sales_reconciliation()->value,
-                ReportName::finance_in_flight_sales_transactions()->value
-            ]],
-            'brand' => [ReportingJobHelper::TEST_DOUBLE_BH_BRAND_REQUESTER_ID, 0, [
-                ReportName::agency_sales_history()->value,
-                ReportName::brand_company_sales_history()->value,
-                ReportName::brand_sales_history()->value
-            ]],
+            'mh-finance' => [
+                ReportingJobHelper::TEST_DOUBLE_MH_FINANCE_REQUESTER_ID,
+                ReportingJobHelper::TEST_DOUBLE_MH_FINANCE_START_DATE_TIME,
+                ReportingJobHelper::TEST_DOUBLE_MH_FINANCE_END_DATE_TIME,
+                [
+                    ReportName::finance_sales_reconciliation()->value,
+                    ReportName::finance_in_flight_sales_transactions()->value
+                ]
+            ],
+            'bh-agency' => [
+                ReportingJobHelper::TEST_DOUBLE_BH_AGENCY_REQUESTER_ID,
+                ReportingJobHelper::TEST_DOUBLE_BH_AGENCY_START_DATE_TIME,
+                ReportingJobHelper::TEST_DOUBLE_BH_AGENCY_END_DATE_TIME,
+                [
+                    ReportName::agency_sales_history()->value,
+                ]
+            ],
+            'bh-brand-company' => [
+                ReportingJobHelper::TEST_DOUBLE_BH_BRAND_COMPANY_REQUESTER_ID,
+                ReportingJobHelper::TEST_DOUBLE_BH_BRAND_COMPANY_START_DATE_TIME,
+                ReportingJobHelper::TEST_DOUBLE_BH_BRAND_COMPANY_END_DATE_TIME,
+                [
+                    ReportName::brand_company_sales_history()->value,
+                ]
+            ],
+            'bh-brand' => [
+                ReportingJobHelper::TEST_DOUBLE_BH_BRAND_REQUESTER_ID,
+                ReportingJobHelper::TEST_DOUBLE_BH_BRAND_START_DATE_TIME,
+                ReportingJobHelper::TEST_DOUBLE_BH_BRAND_END_DATE_TIME,
+                [
+                    ReportName::brand_sales_history()->value
+                ]
+            ],
         ];
     }
 }

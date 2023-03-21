@@ -16,7 +16,6 @@ use Tillo\ReportingApiClient\ReportingApiClientException;
 use Tillo\ReportingApiClient\ReportingApiClientServiceProvider;
 use Tillo\ReportingApiClient\Tests\Helpers\ConfiguresData;
 use Tillo\ReportingApiClient\Tests\Helpers\ProvidesReportRequestHelpers;
-use Tillo\ReportingApiClient\Tests\Helpers\ReportingJobHelper;
 
 /**
  * @covers \Tillo\ReportingApiClient\ReportingApiClient
@@ -24,7 +23,8 @@ use Tillo\ReportingApiClient\Tests\Helpers\ReportingJobHelper;
  */
 class ReportingApiClientTest extends TestCase
 {
-    use ProvidesReportRequestHelpers, ConfiguresData;
+    use ConfiguresData;
+    use ProvidesReportRequestHelpers;
 
     protected ReportingApiClient $client;
 
@@ -282,19 +282,20 @@ class ReportingApiClientTest extends TestCase
      */
     public function list_requested_reports(
         string $requester_id,
-        int $expectedTestDoublesCount,
+        string $startDateTime,
+        string $endDateTime,
         array $expectedReportNames
     ): void
     {
         // given
-        $startDateTime = ReportingJobHelper::TEST_DOUBLE_START_DATE_TIME_FOR_LIST_REQUESTED_REPORTS;
-        $endDateTime = ReportingJobHelper::TEST_DOUBLE_END_DATE_TIME_FOR_LIST_REQUESTED_REPORTS;
+        // provided data
+
         // when
         $responseData = $this->client->listRequestedReports($requester_id, $startDateTime, $endDateTime);
         // then
         $this->assertInstanceOf(ListRequestedReportsResponseData::class, $responseData);
-
-        $this->assertCount($expectedTestDoublesCount, $responseData->jobs);
+        // 2 reports each - 1 with minimal and 1 with maximal filters
+        $this->assertCount(2 * count($expectedReportNames), $responseData->jobs);
         foreach ($responseData->jobs as $job) {
             $this->assertInstanceOf(RequestedReportData::class, $job);
             $this->assertContains($job->report_name->value, $expectedReportNames);

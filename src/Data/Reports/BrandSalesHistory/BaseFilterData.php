@@ -3,7 +3,9 @@ declare(strict_types=1);
 
 namespace Tillo\ReportingApiClient\Data\Reports\BrandSalesHistory;
 
+use Carbon\Carbon;
 use DateTime;
+use Illuminate\Support\Facades\Config;
 use Spatie\LaravelData\Attributes\WithTransformer;
 use Spatie\LaravelData\Data;
 use Tillo\ReportingApiClient\Transformers\EnumArrayTransformer;
@@ -29,5 +31,32 @@ abstract class BaseFilterData extends Data implements FilterDataInterface
         public array|null                 $transaction_types,
     )
     {
+    }
+
+    public static function from($payload): static
+    {
+        if (is_array($payload)){
+            foreach (['start_datetime', 'end_datetime'] as $key){
+                $payload[$key] = self::normalizedDateTime($payload[$key]);
+            }
+        }
+        return parent::from($payload);
+    }
+
+    /**
+     * Dates can be returned from api with or without microtime ie either
+     *      Y-m-d H:i:s
+     *  or
+     *      Y-m-d H:i:s.u
+     * This method normalizes either to the package date format
+     *
+     * @param string $rawDateTime
+     * @return string
+     */
+    public static function normalizedDateTime(string $rawDateTime): string
+    {
+        $format = Config::get('data.date_format');
+        $date = Carbon::parse($rawDateTime);
+        return $date->format($format);
     }
 }
