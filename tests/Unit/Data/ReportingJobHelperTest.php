@@ -51,21 +51,34 @@ class ReportingJobHelperTest extends TestCase
 
     /**
      * @test
-     * @dataProvider reportRequestHelperProvider
+     * @dataProvider hubUserProvider
      */
-    public function filter_dates_are_formatted_on_output(string $helperClass)
-    {
-        $jobHelper = new $helperClass($this->dataName());
-        $outputs = $jobHelper->spoofJobRequestMinimal()->toArray();
-        $this->assertEquals(
-            $jobHelper->spoofDateTimeRangeProperties()['start_datetime'],
-            $outputs['filters']['start_datetime'],
-            $this->dataName()
-        );
-        $this->assertEquals(
-            $jobHelper->spoofDateTimeRangeProperties()['end_datetime'],
-            $outputs['filters']['end_datetime'],
-            $this->dataName()
-        );
+    public function filter_dates_transform_to_correct_format_on_output(
+        string $requester_id,
+        string $startDateTime,
+        string $endDateTime,
+        array $reportNames,
+        string $helperClass
+    ) {
+        foreach ($reportNames as $reportName) {
+            $jobHelper = new $helperClass($reportName);
+            $outputs = $jobHelper->spoofJobRequestMinimal()->toArray();
+            $this->assertEquals(
+                $jobHelper->spoofDateTimeRangeProperties(
+                    $startDateTime,
+                    $endDateTime
+                )['start_datetime'],
+                $outputs['filters']['start_datetime'],
+                "{$this->dataName()}:$reportName:$helperClass"
+            );
+            $this->assertEquals(
+                $jobHelper->spoofDateTimeRangeProperties(
+                    $startDateTime,
+                    $endDateTime
+                )['end_datetime'],
+                $outputs['filters']['end_datetime'],
+                "{$this->dataName()}:$reportName:$helperClass"
+            );
+        }
     }
 }

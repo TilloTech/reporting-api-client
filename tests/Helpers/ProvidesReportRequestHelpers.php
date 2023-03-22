@@ -112,7 +112,8 @@ trait ProvidesReportRequestHelpers
                 [
                     ReportName::finance_sales_reconciliation()->value,
                     ReportName::finance_in_flight_sales_transactions()->value
-                ]
+                ],
+                FinanceSalesReconciliationHelper::class,
             ],
             'bh-agency' => [
                 ReportingJobHelper::TEST_DOUBLE_BH_AGENCY_REQUESTER_ID,
@@ -120,7 +121,8 @@ trait ProvidesReportRequestHelpers
                 ReportingJobHelper::TEST_DOUBLE_BH_AGENCY_END_DATE_TIME,
                 [
                     ReportName::agency_sales_history()->value,
-                ]
+                ],
+                BrandSalesHistoryHelper::class
             ],
             'bh-brand-company' => [
                 ReportingJobHelper::TEST_DOUBLE_BH_BRAND_COMPANY_REQUESTER_ID,
@@ -128,7 +130,8 @@ trait ProvidesReportRequestHelpers
                 ReportingJobHelper::TEST_DOUBLE_BH_BRAND_COMPANY_END_DATE_TIME,
                 [
                     ReportName::brand_company_sales_history()->value,
-                ]
+                ],
+                BrandSalesHistoryHelper::class
             ],
             'bh-brand' => [
                 ReportingJobHelper::TEST_DOUBLE_BH_BRAND_REQUESTER_ID,
@@ -136,7 +139,8 @@ trait ProvidesReportRequestHelpers
                 ReportingJobHelper::TEST_DOUBLE_BH_BRAND_END_DATE_TIME,
                 [
                     ReportName::brand_sales_history()->value
-                ]
+                ],
+                BrandSalesHistoryHelper::class
             ],
         ];
     }

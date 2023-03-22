@@ -19,8 +19,8 @@ abstract class ReportingJobHelper
 
     // mh-finance
     public const TEST_DOUBLE_MH_FINANCE_REQUESTER_ID = '666666';
-    public const TEST_DOUBLE_MH_FINANCE_START_DATE_TIME = '2023-03-17 00:00:00.000000';
-    public const TEST_DOUBLE_MH_FINANCE_END_DATE_TIME = '2023-03-17 23:59:59.999999';
+    public const TEST_DOUBLE_MH_FINANCE_START_DATE_TIME = '2023-03-22 15:49:00.000000';
+    public const TEST_DOUBLE_MH_FINANCE_END_DATE_TIME = '2023-03-22 15:56:59.999999';
 
     // bh-agency
     public const TEST_DOUBLE_BH_AGENCY_REQUESTER_ID = '999999';
