@@ -20,27 +20,27 @@ abstract class ReportingJobHelper
     // mh-finance
     public const TEST_DOUBLE_MH_FINANCE_REQUESTER_ID = '666666';
     public const TEST_DOUBLE_MH_FINANCE_START_DATE_TIME = '2023-03-17 00:00:00.000000';
-    public const TEST_DOUBLE_MH_FINANCE_END_DATE_TIME = '2023-03-17 23:00:00.999999';
+    public const TEST_DOUBLE_MH_FINANCE_END_DATE_TIME = '2023-03-17 23:59:59.999999';
 
     // bh-agency
     public const TEST_DOUBLE_BH_AGENCY_REQUESTER_ID = '999999';
     public const TEST_DOUBLE_BH_AGENCY_START_DATE_TIME = '2023-03-17 00:00:00.000000';
-    public const TEST_DOUBLE_BH_AGENCY_END_DATE_TIME = '2023-03-17 23:00:00.999999';
+    public const TEST_DOUBLE_BH_AGENCY_END_DATE_TIME = '2023-03-17 23:59:59.999999';
 
     // bh-brand-company
     public const TEST_DOUBLE_BH_BRAND_COMPANY_REQUESTER_ID = '888888';
     public const TEST_DOUBLE_BH_BRAND_COMPANY_START_DATE_TIME = '2023-03-17 00:00:00.000000';
-    public const TEST_DOUBLE_BH_BRAND_COMPANY_END_DATE_TIME = '2023-03-17 23:00:00.999999';
+    public const TEST_DOUBLE_BH_BRAND_COMPANY_END_DATE_TIME = '2023-03-17 23:59:59.999999';
 
     // bh-brand
     public const TEST_DOUBLE_BH_BRAND_REQUESTER_ID = '777777';
     public const TEST_DOUBLE_BH_BRAND_START_DATE_TIME = '2023-03-17 00:00:00.000000';
-    public const TEST_DOUBLE_BH_BRAND_END_DATE_TIME = '2023-03-17 23:00:00.999999';
+    public const TEST_DOUBLE_BH_BRAND_END_DATE_TIME = '2023-03-17 23:59:59.999999';
 
     // ph-partner
     public const TEST_DOUBLE_PH_PARTNER_REQUESTER_ID = '555555';
     public const TEST_DOUBLE_PH_PARTNER_START_DATE_TIME = '2023-03-17 00:00:00.000000';
-    public const TEST_DOUBLE_PH_PARTNER_END_DATE_TIME = '2023-03-17 23:00:00.999999';
+    public const TEST_DOUBLE_PH_PARTNER_END_DATE_TIME = '2023-03-17 23:59:59.999999';
 
     public ReportName $reportName;
 
@@ -129,9 +129,7 @@ abstract class ReportingJobHelper
                         ReportName::finance_sales_reconciliation()->value,
                         ReportName::finance_in_flight_sales_transactions()->value
                     ]
-
                 ]
-
             ],
         ];
     }

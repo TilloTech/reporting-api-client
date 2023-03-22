@@ -5,7 +5,6 @@ namespace Tillo\ReportingApiClient\Data\Responses;
 
 use Spatie\LaravelData\Data;
 use Spatie\LaravelData\DataCollection;
-use Tillo\ReportingApiClient\Data\Reports\BrandSalesHistory\BaseFilterData;
 use Tillo\ReportingApiClient\Data\Reports\BrandSalesHistory\BrandCompanyFilterData;
 use Tillo\ReportingApiClient\Data\Reports\BrandSalesHistory\BrandFilterData;
 use Tillo\ReportingApiClient\Data\Reports\FinanceSalesReconciliation\FilterData;

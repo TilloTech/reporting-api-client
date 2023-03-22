@@ -284,9 +284,8 @@ class ReportingApiClientTest extends TestCase
         string $requester_id,
         string $startDateTime,
         string $endDateTime,
-        array $expectedReportNames
-    ): void
-    {
+        array  $expectedReportNames
+    ): void {
         // given
         // provided data
 
@@ -295,7 +294,12 @@ class ReportingApiClientTest extends TestCase
         // then
         $this->assertInstanceOf(ListRequestedReportsResponseData::class, $responseData);
         // 2 reports each - 1 with minimal and 1 with maximal filters
-        $this->assertCount(2 * count($expectedReportNames), $responseData->jobs);
+        foreach ($expectedReportNames as $expectedReportName) {
+            $actualCount = $responseData->jobs
+                ->toCollection()
+                ->filter(fn($job) => $job->report_name->value == $expectedReportName);
+            $this->assertCount(2, $actualCount, "$expectedReportName:$requester_id:$startDateTime:$endDateTime");
+        }
         foreach ($responseData->jobs as $job) {
             $this->assertInstanceOf(RequestedReportData::class, $job);
             $this->assertContains($job->report_name->value, $expectedReportNames);

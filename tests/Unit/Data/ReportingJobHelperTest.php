@@ -10,7 +10,8 @@ use Tillo\ReportingApiClient\Tests\Helpers\ProvidesReportRequestHelpers;
 
 class ReportingJobHelperTest extends TestCase
 {
-    use ProvidesReportRequestHelpers, ConfiguresData;
+    use ConfiguresData;
+    use ProvidesReportRequestHelpers;
 
     protected function getPackageProviders($app): array
     {

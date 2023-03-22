@@ -4,8 +4,10 @@ declare(strict_types=1);
 namespace Tillo\ReportingApiClient\Data\Reports\FinanceSalesReconciliation;
 
 use DateTime;
+use Spatie\LaravelData\Attributes\WithCast;
 use Spatie\LaravelData\Attributes\WithTransformer;
 use Spatie\LaravelData\Data;
+use Tillo\ReportingApiClient\Casts\SaleStatusCast;
 use Tillo\ReportingApiClient\Transformers\EnumArrayTransformer;
 use Tillo\ReportingApiClient\Enums\FinancialRelationship;
 use Tillo\ReportingApiClient\Enums\SaleStatus;
@@ -30,6 +32,7 @@ class FilterData extends Data implements FilterDataInterface
         /* @var  FinancialRelationship[]|null $financial_relationships type-safety NOT automatically enforced */
         public array|null                 $financial_relationships,
         public string|null                $search_field,
+        #[WithCast(SaleStatusCast::class)]
         public SaleStatus|null            $status,
         #[WithTransformer(EnumArrayTransformer::class)]
         /* @var  TransactionType[]|null $transaction_types type-safety NOT automatically enforced */
