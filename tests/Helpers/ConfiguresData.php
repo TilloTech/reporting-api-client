@@ -21,7 +21,7 @@ trait ConfiguresData
      */
     protected function configureData(Application $app): void
     {
-        $app->config->set("data.date_format", 'Y-m-d H:i:s.u');
+        $app->config->set("data.date_format", 'Y-m-d H:i:s');
         $enumClass = Enum::class;
         $app->config->set("data.casts.$enumClass", EnumCast::class);
         $app->config->set("data.transformers.$enumClass", EnumTransformer::class);

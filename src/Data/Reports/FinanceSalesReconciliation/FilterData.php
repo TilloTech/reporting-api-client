@@ -6,15 +6,14 @@ namespace Tillo\ReportingApiClient\Data\Reports\FinanceSalesReconciliation;
 use DateTime;
 use Spatie\LaravelData\Attributes\WithCast;
 use Spatie\LaravelData\Attributes\WithTransformer;
-use Spatie\LaravelData\Data;
 use Tillo\ReportingApiClient\Casts\SaleStatusCast;
+use Tillo\ReportingApiClient\Data\Reports\RangedFilterData;
 use Tillo\ReportingApiClient\Transformers\EnumArrayTransformer;
 use Tillo\ReportingApiClient\Enums\FinancialRelationship;
 use Tillo\ReportingApiClient\Enums\SaleStatus;
 use Tillo\ReportingApiClient\Enums\TransactionType;
-use Tillo\ReportingApiClient\Interfaces\FilterDataInterface;
 
-class FilterData extends Data implements FilterDataInterface
+class FilterData extends RangedFilterData
 {
     public function __construct(
         public DateTime                   $start_datetime,
@@ -37,7 +36,6 @@ class FilterData extends Data implements FilterDataInterface
         #[WithTransformer(EnumArrayTransformer::class)]
         /* @var  TransactionType[]|null $transaction_types type-safety NOT automatically enforced */
         public array|null                 $transaction_types,
-    )
-    {
+    ) {
     }
 }

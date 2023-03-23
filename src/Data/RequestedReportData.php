@@ -26,7 +26,6 @@ class RequestedReportData extends Data
         public ReportStatus        $status,
         #[In(['csv', 'xls', 'xlsx'])]
         public string              $file_extension,
-        #[WithCast(DateTimeInterfaceCast::class, format: 'Y-m-d H:i:s')]
         public DateTime            $created,
         public FilterDataInterface $filters,
         public ?string             $scheduled_job_id

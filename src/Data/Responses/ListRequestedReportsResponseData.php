@@ -28,7 +28,7 @@ class ListRequestedReportsResponseData extends Data
         }
         $jobsData = $payload['jobs'];
         $requestedReportData = [];
-        foreach ($jobsData as $index => $job){
+        foreach ($jobsData as $job){
              $job['filters'] = match ($job['report_name']){
                  ReportName::agency_sales_history()->value,
                  ReportName::brand_company_sales_history()->value => BrandCompanyFilterData::from($job['filters']),

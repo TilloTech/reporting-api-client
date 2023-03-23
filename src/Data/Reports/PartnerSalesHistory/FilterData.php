@@ -6,15 +6,14 @@ namespace Tillo\ReportingApiClient\Data\Reports\PartnerSalesHistory;
 use DateTime;
 use Spatie\LaravelData\Attributes\Validation\In;
 use Spatie\LaravelData\Attributes\WithTransformer;
-use Spatie\LaravelData\Data;
+use Tillo\ReportingApiClient\Data\Reports\RangedFilterData;
 use Tillo\ReportingApiClient\Transformers\EnumArrayTransformer;
 use Tillo\ReportingApiClient\Enums\DeliveryMethod;
 use Tillo\ReportingApiClient\Enums\DiscountType;
 use Tillo\ReportingApiClient\Enums\FinancialRelationship;
 use Tillo\ReportingApiClient\Enums\TransactionType;
-use Tillo\ReportingApiClient\Interfaces\FilterDataInterface;
 
-class FilterData extends Data implements FilterDataInterface
+class FilterData extends RangedFilterData
 {
     public function __construct(
         public DateTime                   $start_datetime,
@@ -37,7 +36,6 @@ class FilterData extends Data implements FilterDataInterface
         public string|null                $order_by,
         #[In(['ASC', 'DESC'])]
         public string|null                $order_direction
-    )
-    {
+    ) {
     }
 }
