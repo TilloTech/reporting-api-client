@@ -19,6 +19,9 @@ abstract class ReportingJobHelper
 
     // mh-finance
     public const TEST_DOUBLE_MH_FINANCE_REQUESTER_ID = '666666';
+
+    // note:    this date range is deliberately small to pluck just 2 of each finance report
+    //          from a busy day in the test doubles db
     public const TEST_DOUBLE_MH_FINANCE_START_DATE_TIME = '2023-03-22 15:49:00.000000';
     public const TEST_DOUBLE_MH_FINANCE_END_DATE_TIME = '2023-03-22 15:56:59.999999';
 
@@ -106,31 +109,5 @@ abstract class ReportingJobHelper
                 'error' => null,
                 'job_id' => 1,
         ]);
-    }
-
-    public static function testDoubles(): array
-    {
-        return [
-            'management-hub' => [
-                [
-                    'requester_id' => '387',
-                    'range' => ['2023-03-06 00:00:00.000000', '2023-03-06 23:00:00.999999'],
-                    'reportNames' => [
-                        ReportName::finance_sales_reconciliation()->value,
-                        ReportName::finance_in_flight_sales_transactions()->value
-                    ]
-                ],
-            ],
-            'brand-hub' => [
-                [
-                    'requester_id' => '387',
-                    'range' => ['2023-03-06 00:00:00.000000', '2023-03-06 23:00:00.999999'],
-                    'reportNames' => [
-                        ReportName::finance_sales_reconciliation()->value,
-                        ReportName::finance_in_flight_sales_transactions()->value
-                    ]
-                ]
-            ],
-        ];
     }
 }

@@ -68,9 +68,6 @@ trait ProvidesReportRequestHelpers
         );
     }
 
-    /**
-     * @return array[]
-     */
     public function managementHubReportRequestHelperProvider(): array
     {
         return [
@@ -79,9 +76,6 @@ trait ProvidesReportRequestHelpers
         ];
     }
 
-    /**
-     * @return array[]
-     */
     public function brandHubReportRequestHelperProvider(): array
     {
         return [
@@ -91,9 +85,6 @@ trait ProvidesReportRequestHelpers
         ];
     }
 
-    /**
-     * @return array[]
-     */
     public function partnerHubReportRequestHelperProvider(): array
     {
         return [
@@ -102,7 +93,7 @@ trait ProvidesReportRequestHelpers
         ];
     }
 
-    public function hubUserProvider(): array
+    public function hubUserReportRequestHelperProvider(): array
     {
         return [
             'mh-finance' => [

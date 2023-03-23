@@ -6,11 +6,9 @@ use Orchestra\Testbench\TestCase;
 use Spatie\LaravelData\LaravelDataServiceProvider;
 use Throwable;
 use Tillo\ReportingApiClient\Data\RequestedReportData;
-use Tillo\ReportingApiClient\Enums\ReportName;
 use Tillo\ReportingApiClient\Enums\ReportStatus;
 use Tillo\ReportingApiClient\Tests\Helpers\ConfiguresData;
 use Tillo\ReportingApiClient\Tests\Helpers\ProvidesReportRequestHelpers;
-use Tillo\ReportingApiClient\Tests\Helpers\Reports\BrandSalesHistory\ReportHelper as BrandSalesHistoryHelper;
 
 class RequestedReportDataTest extends TestCase
 {
@@ -29,12 +27,6 @@ class RequestedReportDataTest extends TestCase
         $this->configureData($app);
     }
 
-    public function provide(): array
-    {
-        return [
-            ReportName::brand_sales_history()->value => [BrandSalesHistoryHelper::class]
-        ];
-    }
     /**
      * @test
      * @dataProvider reportRequestHelperProvider

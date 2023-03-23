@@ -278,7 +278,7 @@ class ReportingApiClientTest extends TestCase
      * Hits endpoint and asserts that appropriate DTOs are returned
      * @test
      * @group integration
-     * @dataProvider hubUserProvider
+     * @dataProvider hubUserReportRequestHelperProvider
      */
     public function list_requested_reports(
         string $requester_id,

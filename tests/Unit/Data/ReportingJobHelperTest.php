@@ -51,7 +51,7 @@ class ReportingJobHelperTest extends TestCase
 
     /**
      * @test
-     * @dataProvider hubUserProvider
+     * @dataProvider hubUserReportRequestHelperProvider
      */
     public function filter_dates_transform_to_correct_format_on_output(
         string $requester_id,

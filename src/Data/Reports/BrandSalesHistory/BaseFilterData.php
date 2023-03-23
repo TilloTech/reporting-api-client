@@ -29,8 +29,7 @@ abstract class BaseFilterData extends Data implements FilterDataInterface
         #[WithTransformer(EnumArrayTransformer::class)]
         /* @var  TransactionType[]|null $transaction_types type-safety NOT automatically enforced */
         public array|null                 $transaction_types,
-    )
-    {
+    ) {
     }
 
     public static function from($payload): static
@@ -44,7 +43,7 @@ abstract class BaseFilterData extends Data implements FilterDataInterface
     }
 
     /**
-     * Dates can be returned from api with or without microtime ie either
+     * DateTimes can be returned from api with or without microtime ie either
      *      Y-m-d H:i:s
      *  or
      *      Y-m-d H:i:s.u
