@@ -12,6 +12,6 @@ class ReportStatusCast implements Cast
 {
     public function cast(DataProperty $property, mixed $value): ReportStatus
     {
-        return ReportStatus::from($value);
+        return ReportStatus::from(strtolower($value));
     }
 }

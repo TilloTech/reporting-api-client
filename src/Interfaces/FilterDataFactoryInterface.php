@@ -5,5 +5,5 @@ namespace Tillo\ReportingApiClient\Interfaces;
 
 interface FilterDataFactoryInterface
 {
-    public function toFilterData(): FilterData;
+    public function toFilterData(): FilterDataInterface;
 }

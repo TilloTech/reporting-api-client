@@ -9,7 +9,6 @@ use Spatie\LaravelData\Attributes\Validation\In;
 use Spatie\LaravelData\Attributes\WithCast;
 use Spatie\LaravelData\Casts\DateTimeInterfaceCast;
 use Spatie\LaravelData\Data;
-use Tillo\ReportingApiClient\Casts\FilterDataCast;
 use Tillo\ReportingApiClient\Casts\ReportNameCast;
 use Tillo\ReportingApiClient\Casts\ReportStatusCast;
 use Tillo\ReportingApiClient\Enums\ReportName;
@@ -27,9 +26,7 @@ class RequestedReportData extends Data
         public ReportStatus        $status,
         #[In(['csv', 'xls', 'xlsx'])]
         public string              $file_extension,
-        #[WithCast(DateTimeInterfaceCast::class, format: 'Y-m-d H:i:s')]
         public DateTime            $created,
-        #[WithCast(FilterDataCast::class)]
         public FilterDataInterface $filters,
         public ?string             $scheduled_job_id
     )

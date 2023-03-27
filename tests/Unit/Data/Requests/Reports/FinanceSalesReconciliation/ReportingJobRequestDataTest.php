@@ -6,8 +6,8 @@ namespace Tillo\ReportingApiClient\Tests\Unit\Data\Requests\Reports\FinanceSales
 use Orchestra\Testbench\TestCase;
 use Spatie\LaravelData\LaravelDataServiceProvider;
 use Tillo\ReportingApiClient\Tests\Helpers\ConfiguresData;
-use Tillo\ReportingApiClient\Tests\Helpers\FinanceSalesReconciliationHelper;
 use Tillo\ReportingApiClient\Tests\Helpers\ReportingJobHelper;
+use Tillo\ReportingApiClient\Tests\Helpers\Reports\FinanceSalesReconciliation\ReportHelper;
 
 class ReportingJobRequestDataTest extends TestCase
 {
@@ -28,18 +28,17 @@ class ReportingJobRequestDataTest extends TestCase
     /**
      * @test
      */
-    public function request_minimal_transforms_to_primitive_values()
+    public function spoof_job_request_minimal_casts_and_transforms()
     {
         // given
-        $helper = new FinanceSalesReconciliationHelper();
-        $day = ReportingJobHelper::REPRESENTATIVE_DAY;
+        $helper = new ReportHelper();
         $expectedPrimitiveValues = [
             'request_id' => $helper->uuid,
             'report_name' => $helper->reportName->value,
             'file_extension' => 'csv',
             'filters' => [
-                'start_datetime' => "$day 00:00:00.000000",
-                'end_datetime' => "$day 23:59:59.999999",
+                'start_datetime' => ReportingJobHelper::TEST_DOUBLE_MH_FINANCE_START_DATE_TIME,
+                'end_datetime' => ReportingJobHelper::TEST_DOUBLE_MH_FINANCE_END_DATE_TIME,
                 'agency' => null,
                 'brand' => null,
                 'brand_company' => null,
@@ -65,9 +64,9 @@ class ReportingJobRequestDataTest extends TestCase
                     'has_tags' => false
                 ],
             ],
-            'requester_id' => ReportingJobHelper::TEST_DOUBLE_MH_REQUESTER_ID
+            'requester_id' => ReportingJobHelper::TEST_DOUBLE_MH_FINANCE_REQUESTER_ID
         ];
-        $request = $helper->spoofRequestMinimal();
+        $request = $helper->spoofJobRequestMinimal();
 
         //when
         $actual = $request->toArray();
@@ -79,18 +78,17 @@ class ReportingJobRequestDataTest extends TestCase
     /**
      * @test
      */
-    public function request_maximal_transforms_to_primitive_values()
+    public function spoof_job_request_maximal_casts_and_transforms()
     {
         // given
-        $helper = new FinanceSalesReconciliationHelper();
-        $day = ReportingJobHelper::REPRESENTATIVE_DAY;
+        $helper = new ReportHelper();
         $expectedPrimitiveValues = [
             'request_id' => $helper->uuid,
             'report_name' => $helper->reportName->value,
             'file_extension' => 'csv',
             'filters' => [
-                'start_datetime' => "$day 00:00:00.000000",
-                'end_datetime' => "$day 23:59:59.999999",
+                'start_datetime' => ReportingJobHelper::TEST_DOUBLE_MH_FINANCE_START_DATE_TIME,
+                'end_datetime' => ReportingJobHelper::TEST_DOUBLE_MH_FINANCE_END_DATE_TIME,
                 'agency' => 'agency',
                 'brand' => 'brand',
                 'brand_company' => 'brand_company',
@@ -123,9 +121,9 @@ class ReportingJobRequestDataTest extends TestCase
                     'has_tags' => true
                 ],
             ],
-            'requester_id' => ReportingJobHelper::TEST_DOUBLE_MH_REQUESTER_ID
+            'requester_id' => ReportingJobHelper::TEST_DOUBLE_MH_FINANCE_REQUESTER_ID
         ];
-        $request = $helper->spoofRequestMaximal();
+        $request = $helper->spoofJobRequestMaximal();
 
         //when
         $actual = $request->toArray();

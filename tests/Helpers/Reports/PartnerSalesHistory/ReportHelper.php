@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Tillo\ReportingApiClient\Tests\Helpers;
+namespace Tillo\ReportingApiClient\Tests\Helpers\Reports\PartnerSalesHistory;
 
 use Faker\Provider\Uuid;
 use Tillo\ReportingApiClient\Data\Formatting\FormattingData;
@@ -11,9 +11,10 @@ use Tillo\ReportingApiClient\Enums\DiscountType;
 use Tillo\ReportingApiClient\Enums\FinancialRelationship;
 use Tillo\ReportingApiClient\Enums\TransactionType;
 use Tillo\ReportingApiClient\Interfaces\FilterDataInterface;
-use Tillo\ReportingApiClient\Reports\BrandSalesHistory\FilterData;
+use Tillo\ReportingApiClient\Data\Reports\PartnerSalesHistory\FilterData;
+use Tillo\ReportingApiClient\Tests\Helpers\ReportingJobHelper;
 
-class BrandSalesHistoryHelper extends ReportingJobHelper
+class ReportHelper extends ReportingJobHelper
 {
     public string $uuid;
 
@@ -23,61 +24,62 @@ class BrandSalesHistoryHelper extends ReportingJobHelper
         parent::__construct($reportName);
     }
 
-    public function spoofRequestMinimal(): ReportingJobRequestData
+    public function spoofJobRequestMinimal(): ReportingJobRequestData
     {
         return ReportingJobRequestData::from([
             'report_name' => $this->reportName,
-            'filters' => $this->spoofFiltersMinimal(),
+            'filters' => $this->spoofJobFiltersMinimal(),
             'formatting' => FormattingData::from([
                 'localisation' => $this->localisation(),
                 'column_flags' => $this->columnFlagsOff()
             ]),
             'file_extension' => 'csv',
             'request_id' => $this->uuid,
-            'requester_id' => self::TEST_DOUBLE_MH_REQUESTER_ID
+            'requester_id' => self::TEST_DOUBLE_MH_FINANCE_REQUESTER_ID
         ]);
     }
 
-    public function spoofRequestMaximal(): ReportingJobRequestData
+    public function spoofJobRequestMaximal(): ReportingJobRequestData
     {
         return ReportingJobRequestData::from([
             'report_name' => $this->reportName,
-            'filters' => $this->spoofFiltersMaximal(),
+            'filters' => $this->spoofJobFiltersMaximal(),
             'formatting' => FormattingData::from([
                 'localisation' => $this->localisation(),
                 'column_flags' => $this->columnFlagsOn()
             ]),
             'file_extension' => 'csv',
             'request_id' => $this->uuid,
-            'requester_id' => self::TEST_DOUBLE_MH_REQUESTER_ID
+            'requester_id' => self::TEST_DOUBLE_MH_FINANCE_REQUESTER_ID
         ]);
     }
 
-    protected function spoofFiltersMinimal(string $startDay = self::REPRESENTATIVE_DAY,
-                                           string $endDay = self::REPRESENTATIVE_DAY): FilterDataInterface
-    {
+    public function spoofJobFiltersMinimal(
+        string $startDateTime = self::TEST_DOUBLE_PH_PARTNER_START_DATE_TIME,
+        string $endDateTime = self::TEST_DOUBLE_PH_PARTNER_END_DATE_TIME
+    ): FilterDataInterface {
         return FilterData::from(array_merge(
-            $this->spoofRequiredInputs(),
-            $this->filtersDateTimeRange($startDay, $endDay)
+            $this->spoofRequiredProperties(),
+            $this->spoofDateTimeRangeProperties($startDateTime, $endDateTime)
         ));
     }
 
-    protected function spoofRequiredInputs(): array
+    public function spoofJobFiltersMaximal(): FilterDataInterface
+    {
+        $minimal = $this->spoofJobFiltersMinimal()->toArray();
+        $maximal = array_merge($minimal, $this->spoofOptionalProperties());
+        return FilterData::from($maximal);
+    }
+
+    protected function spoofRequiredProperties(): array
     {
         return [
-            'brand_company_id' => 1,
+            'partner_id' => 1,
             'currency' => 'GBP',
         ];
     }
 
-    protected function spoofFiltersMaximal(): FilterDataInterface
-    {
-        $minimal = $this->spoofFiltersMinimal()->toArray();
-        $maximal = array_merge($minimal, $this->spoofOptionalInputs());
-        return FilterData::from($maximal);
-    }
-
-    protected function spoofOptionalInputs(): array
+    protected function spoofOptionalProperties(): array
     {
         return [
             'brand' => 'brand',

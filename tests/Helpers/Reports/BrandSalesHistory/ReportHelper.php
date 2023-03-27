@@ -1,0 +1,144 @@
+<?php
+declare(strict_types=1);
+
+namespace Tillo\ReportingApiClient\Tests\Helpers\Reports\BrandSalesHistory;
+
+use Carbon\Carbon;
+use Exception;
+use Faker\Provider\Uuid;
+use Tillo\ReportingApiClient\Data\Formatting\FormattingData;
+use Tillo\ReportingApiClient\Data\Requests\ReportingJobRequestData;
+use Tillo\ReportingApiClient\Enums\FinancialRelationship;
+use Tillo\ReportingApiClient\Enums\ReportName;
+use Tillo\ReportingApiClient\Enums\TransactionType;
+use Tillo\ReportingApiClient\Interfaces\FilterDataInterface;
+use Tillo\ReportingApiClient\Data\Reports\BrandSalesHistory\BrandCompanyFilterData;
+use Tillo\ReportingApiClient\Data\Reports\BrandSalesHistory\BrandFilterData;
+use Tillo\ReportingApiClient\Tests\Helpers\ReportingJobHelper;
+
+class ReportHelper extends ReportingJobHelper
+{
+
+    public string $uuid;
+
+    public function __construct(string $reportName)
+    {
+        $this->uuid = Uuid::uuid();
+        parent::__construct($reportName);
+    }
+
+    public function spoofJobRequestMinimal(): ReportingJobRequestData
+    {
+        $requester_id = match ($this->reportName->value) {
+            ReportName::agency_sales_history()->value => self::TEST_DOUBLE_BH_AGENCY_REQUESTER_ID,
+            ReportName::brand_company_sales_history()->value => self::TEST_DOUBLE_BH_BRAND_COMPANY_REQUESTER_ID,
+            ReportName::brand_sales_history()->value => self::TEST_DOUBLE_BH_BRAND_REQUESTER_ID,
+            default => throw new Exception("Unexpected match value: {$this->reportName->value}"),
+        };
+        return ReportingJobRequestData::from([
+            'report_name' => $this->reportName,
+            'filters' => $this->spoofJobFiltersMinimal(),
+            'formatting' => FormattingData::from([
+                'localisation' => $this->localisation(),
+                'column_flags' => $this->columnFlagsOff()
+            ]),
+            'file_extension' => 'csv',
+            'request_id' => $this->uuid,
+            'requester_id' => $requester_id
+        ]);
+    }
+
+    public function spoofJobRequestMaximal(): ReportingJobRequestData
+    {
+        $requester_id = match ($this->reportName->value) {
+            ReportName::agency_sales_history()->value => self::TEST_DOUBLE_BH_AGENCY_REQUESTER_ID,
+            ReportName::brand_company_sales_history()->value => self::TEST_DOUBLE_BH_BRAND_COMPANY_REQUESTER_ID,
+            ReportName::brand_sales_history()->value => self::TEST_DOUBLE_BH_BRAND_REQUESTER_ID,
+            default => throw new Exception("Unexpected match value: {$this->reportName->value}"),
+        };
+        return ReportingJobRequestData::from([
+            'report_name' => $this->reportName,
+            'filters' => $this->spoofJobFiltersMaximal(),
+            'formatting' => FormattingData::from([
+                'localisation' => $this->localisation(),
+                'column_flags' => $this->columnFlagsOn()
+            ]),
+            'file_extension' => 'csv',
+            'request_id' => $this->uuid,
+            'requester_id' => $requester_id
+        ]);
+    }
+
+    public function spoofJobFiltersMinimal(): FilterDataInterface {
+        switch ($this->reportName->value) {
+            case ReportName::agency_sales_history()->value :
+                $class = BrandCompanyFilterData::class;
+                $startDateTime =self::TEST_DOUBLE_BH_AGENCY_START_DATE_TIME;
+                $endDateTime = self::TEST_DOUBLE_BH_AGENCY_END_DATE_TIME;
+                break;
+            case ReportName::brand_company_sales_history()->value:
+                $class = BrandCompanyFilterData::class;
+                $startDateTime =self::TEST_DOUBLE_BH_BRAND_COMPANY_START_DATE_TIME;
+                $endDateTime = self::TEST_DOUBLE_BH_BRAND_COMPANY_END_DATE_TIME;
+                break;
+            case  ReportName::brand_sales_history()->value:
+                $class  = BrandFilterData::class;
+                $startDateTime =self::TEST_DOUBLE_BH_BRAND_START_DATE_TIME;
+                $endDateTime = self::TEST_DOUBLE_BH_BRAND_END_DATE_TIME;
+                break;
+            default:
+                throw new Exception("Unexpected match value: {$this->reportName->value}");
+        }
+        /** @noinspection PhpUndefinedMethodInspection */
+        return $class::from(array_merge(
+            $this->spoofRequiredProperties(),
+            $this->spoofDateTimeRangeProperties($startDateTime, $endDateTime)
+        ));
+    }
+
+    protected function spoofRequiredProperties(): array
+    {
+        $defaults = [
+            'currency' => 'GBP',
+        ];
+        $key = match ($this->reportName->value) {
+            ReportName::agency_sales_history()->value,
+            ReportName::brand_company_sales_history()->value => 'brand_company_id',
+            ReportName::brand_sales_history()->value => 'brand_id',
+            default => throw new Exception("Unexpected match value: {$this->reportName->value}"),
+        };
+        $defaults[$key] = 1;
+        return $defaults;
+    }
+
+    public function spoofJobFiltersMaximal(): FilterDataInterface
+    {
+        $minimal = $this->spoofJobFiltersMinimal()->toArray();
+        $maximal = array_merge($minimal, $this->spoofOptionalProperties());
+        $class = match ($this->reportName->value) {
+            ReportName::agency_sales_history()->value,
+            ReportName::brand_company_sales_history()->value => BrandCompanyFilterData::class,
+            ReportName::brand_sales_history()->value => BrandFilterData::class,
+            default => throw new Exception("Unexpected match value: $this->reportName"),
+        };
+        /** @noinspection PhpUndefinedMethodInspection */
+        return $class::from($maximal);
+    }
+
+    protected function spoofOptionalProperties(): array
+    {
+        return [
+            'partner' => 'partner',
+            'is_flash_sale' => true,
+            'financial_relationships' => [
+                FinancialRelationship::reward_cloud_monies_on_account(),
+                FinancialRelationship::reward_cloud_credit()
+            ],
+            'transaction_types' => [
+                TransactionType::digital_issuance(),
+                TransactionType::cancelled_digital_issuance(),
+                TransactionType::digital_cash_out()
+            ],
+        ];
+    }
+}

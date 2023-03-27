@@ -16,7 +16,6 @@ use Tillo\ReportingApiClient\ReportingApiClientException;
 use Tillo\ReportingApiClient\ReportingApiClientServiceProvider;
 use Tillo\ReportingApiClient\Tests\Helpers\ConfiguresData;
 use Tillo\ReportingApiClient\Tests\Helpers\ProvidesReportRequestHelpers;
-use Tillo\ReportingApiClient\Tests\Helpers\ReportingJobHelper;
 
 /**
  * @covers \Tillo\ReportingApiClient\ReportingApiClient
@@ -24,7 +23,8 @@ use Tillo\ReportingApiClient\Tests\Helpers\ReportingJobHelper;
  */
 class ReportingApiClientTest extends TestCase
 {
-    use ProvidesReportRequestHelpers, ConfiguresData;
+    use ConfiguresData;
+    use ProvidesReportRequestHelpers;
 
     protected ReportingApiClient $client;
 
@@ -68,7 +68,7 @@ class ReportingApiClientTest extends TestCase
     /**
      * Unhappy path throws ReportingApiException, and includes the previous originating exception
      * @test
-     * @dataProvider integratedRequestHelperProvider
+     * @dataProvider integratedReportRequestHelperProvider
      * @group integration
      */
     public function request_report_throws_code_gen_1_on_unknown_error(string $helperClass): void
@@ -87,7 +87,7 @@ class ReportingApiClientTest extends TestCase
         ]);
         // code: gen-1 = unknown error
         $jobHelper = new $helperClass($this->dataName());
-        $requestData = $jobHelper->spoofRequestMinimal();
+        $requestData = $jobHelper->spoofJobRequestMinimal();
         $expectedMessageStartsWith = ReportingApiClientException::prepareMessage(
             $requestData->request_id,
             '/api/jobs',
@@ -109,7 +109,7 @@ class ReportingApiClientTest extends TestCase
     /**
      * Unhappy path throws ReportingApiException, and includes the previous originating exception
      * @test
-     * @dataProvider integratedRequestHelperProvider
+     * @dataProvider integratedReportRequestHelperProvider
      * @group integration
      */
     public function request_report_throws_code_gen_2_on_invalid_arguments(string $helperClass): void
@@ -128,7 +128,7 @@ class ReportingApiClientTest extends TestCase
         ]);
         // code: gen-2 = invalid arguments
         $jobHelper = new $helperClass($this->dataName());
-        $requestData = $jobHelper->spoofRequestMaximal();
+        $requestData = $jobHelper->spoofJobRequestMaximal();
 
         $expectedMessageStartsWith = ReportingApiClientException::prepareMessage(
             $requestData->request_id,
@@ -191,62 +191,62 @@ class ReportingApiClientTest extends TestCase
 
     /**
      * @test
-     * @dataProvider integratedRequestHelperProvider
+     * @dataProvider integratedReportRequestHelperProvider
      * @group integration
      */
     public function request_report_with_maximal_payload(string $helperClass): void
     {
         $jobHelper = new $helperClass($this->dataName());
-        $requestData = $jobHelper->spoofRequestMaximal();
+        $requestData = $jobHelper->spoofJobRequestMaximal();
 
         $responseData = $this->client->requestReport($requestData);
-        $this->assertInstanceOf(ReportingJobResponseData::class, $responseData);
+        $this->assertInstanceOf(ReportingJobResponseData::class, $responseData, $this->dataName());
     }
 
     /**
      * @test
-     * @dataProvider integratedRequestHelperProvider
+     * @dataProvider integratedReportRequestHelperProvider
      * @group integration
      */
     public function request_report_with_minimal_payload(string $helperClass): void
     {
         $jobHelper = new $helperClass($this->dataName());
-        $requestData = $jobHelper->spoofRequestMinimal();
+        $requestData = $jobHelper->spoofJobRequestMinimal();
         $responseData = $this->client->requestReport($requestData);
         $this->assertInstanceOf(ReportingJobResponseData::class, $responseData);
     }
 
     /**
      * @test
-     * @dataProvider integratedRequestHelperProvider
+     * @dataProvider integratedReportRequestHelperProvider
      * @group integration
      */
     public function request_report_with_date_range_today(string $helperClass): void
     {
         $jobHelper = new $helperClass($this->dataName());
         $day = Carbon::today()->toDateString();
-        $requestData = $jobHelper->spoofRequestMinimal($day, $day);
+        $requestData = $jobHelper->spoofJobRequestMinimal($day, $day);
         $responseData = $this->client->requestReport($requestData);
         $this->assertInstanceOf(ReportingJobResponseData::class, $responseData);
     }
 
     /**
      * @test
-     * @dataProvider integratedRequestHelperProvider
+     * @dataProvider integratedReportRequestHelperProvider
      * @group integration
      */
     public function request_report_with_date_range_yesterday(string $helperClass): void
     {
         $jobHelper = new $helperClass($this->dataName());
         $day = Carbon::yesterday()->toDateString();
-        $requestData = $jobHelper->spoofRequestMinimal($day, $day);
+        $requestData = $jobHelper->spoofJobRequestMinimal($day, $day);
         $responseData = $this->client->requestReport($requestData);
         $this->assertInstanceOf(ReportingJobResponseData::class, $responseData);
     }
 
     /**
      * @test
-     * @dataProvider integratedRequestHelperProvider
+     * @dataProvider integratedReportRequestHelperProvider
      * @group integration
      */
     public function request_report_with_date_range_from_yesterday_to_today(string $helperClass): void
@@ -254,7 +254,7 @@ class ReportingApiClientTest extends TestCase
         $jobHelper = new $helperClass($this->dataName());
         $yesterday = Carbon::yesterday()->toDateString();
         $today = Carbon::today()->toDateString();
-        $requestData = $jobHelper->spoofRequestMinimal($yesterday, $today);
+        $requestData = $jobHelper->spoofJobRequestMinimal($yesterday, $today);
 
         $responseData = $this->client->requestReport($requestData);
         $this->assertInstanceOf(ReportingJobResponseData::class, $responseData);
@@ -278,19 +278,32 @@ class ReportingApiClientTest extends TestCase
      * Hits endpoint and asserts that appropriate DTOs are returned
      * @test
      * @group integration
+     * @dataProvider hubUserReportRequestHelperProvider
      */
-    public function list_requested_reports(): void
-    {
+    public function list_requested_reports(
+        string $requester_id,
+        string $startDateTime,
+        string $endDateTime,
+        array  $expectedReportNames
+    ): void {
         // given
-        $requester_id = ReportingJobHelper::TEST_DOUBLE_MH_REQUESTER_ID;
-        $startDateTime = ReportingJobHelper::TEST_DOUBLE_START_DATE_TIME_FOR_LIST_REQUESTED_REPORTS;
-        $endDateTime = ReportingJobHelper::TEST_DOUBLE_END_DATE_TIME_FOR_LIST_REQUESTED_REPORTS;
+        // provided data
+
         // when
         $responseData = $this->client->listRequestedReports($requester_id, $startDateTime, $endDateTime);
         // then
         $this->assertInstanceOf(ListRequestedReportsResponseData::class, $responseData);
-        $this->assertCount(2, $responseData->jobs);
-        $this->assertInstanceOf(RequestedReportData::class, $responseData->jobs->toCollection()->first());
+        // 2 reports each - 1 with minimal and 1 with maximal filters
+        foreach ($expectedReportNames as $expectedReportName) {
+            $actualCount = $responseData->jobs
+                ->toCollection()
+                ->filter(fn($job) => $job->report_name->value == $expectedReportName);
+            $this->assertCount(2, $actualCount, "$expectedReportName:$requester_id:$startDateTime:$endDateTime");
+        }
+        foreach ($responseData->jobs as $job) {
+            $this->assertInstanceOf(RequestedReportData::class, $job);
+            $this->assertContains($job->report_name->value, $expectedReportNames);
+        }
     }
 
 }

@@ -20,7 +20,7 @@ class ReportingJobResponseDataTest extends TestCase
 
     /**
      * @test
-     * @dataProvider requestHelperProvider
+     * @dataProvider reportRequestHelperProvider
      */
      public function all_response_fields_are_type_checked(string $helperClass)
      {

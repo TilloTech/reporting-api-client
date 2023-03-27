@@ -26,9 +26,9 @@ class ReportingApiClientException extends Exception
 
     public static function prepareMessage(?string $requestId, string $endpoint, ?string $responseBody): string
     {
-        $message = "Request {$requestId} failed to reporting-api endpoint {$endpoint}.";
+        $message = "Request $requestId failed to reporting-api endpoint $endpoint.";
         return is_null($responseBody)
             ? $message
-            : "{$message}\n{$responseBody}\n";
+            : "$message\n$responseBody\n";
     }
 }

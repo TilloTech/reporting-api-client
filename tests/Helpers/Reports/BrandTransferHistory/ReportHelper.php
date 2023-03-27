@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Tillo\ReportingApiClient\Tests\Helpers;
+namespace Tillo\ReportingApiClient\Tests\Helpers\Reports\BrandTransferHistory;
 
 use Faker\Provider\Uuid;
 use Tillo\ReportingApiClient\Data\Formatting\FormattingData;
@@ -9,9 +9,10 @@ use Tillo\ReportingApiClient\Data\Requests\ReportingJobRequestData;
 use Tillo\ReportingApiClient\Enums\FinancialRelationship;
 use Tillo\ReportingApiClient\Enums\SaleStatus;
 use Tillo\ReportingApiClient\Interfaces\FilterDataInterface;
-use Tillo\ReportingApiClient\Reports\BrandTransferHistory\FilterData;
+use Tillo\ReportingApiClient\Data\Reports\BrandTransferHistory\FilterData;
+use Tillo\ReportingApiClient\Tests\Helpers\ReportingJobHelper;
 
-class BrandTransferHistoryHelper extends ReportingJobHelper
+class ReportHelper extends ReportingJobHelper
 {
     public string $uuid;
 
@@ -21,46 +22,47 @@ class BrandTransferHistoryHelper extends ReportingJobHelper
         parent::__construct($reportName);
     }
 
-    public function spoofRequestMinimal(): ReportingJobRequestData
+    public function spoofJobRequestMinimal(): ReportingJobRequestData
     {
         return ReportingJobRequestData::from([
             'report_name' => $this->reportName,
-            'filters' => $this->spoofFiltersMinimal(),
+            'filters' => $this->spoofJobFiltersMinimal(),
             'formatting' => FormattingData::from([
                 'localisation' => $this->localisation(),
                 'column_flags' => $this->columnFlagsOff()
             ]),
             'file_extension' => 'csv',
             'request_id' => $this->uuid,
-            'requester_id' => self::TEST_DOUBLE_MH_REQUESTER_ID
+            'requester_id' => self::TEST_DOUBLE_MH_FINANCE_REQUESTER_ID
         ]);
     }
 
-    public function spoofRequestMaximal(): ReportingJobRequestData
+    public function spoofJobRequestMaximal(): ReportingJobRequestData
     {
         return ReportingJobRequestData::from([
             'report_name' => $this->reportName,
-            'filters' => $this->spoofFiltersMaximal(),
+            'filters' => $this->spoofJobFiltersMaximal(),
             'formatting' => FormattingData::from([
                 'localisation' => $this->localisation(),
                 'column_flags' => $this->columnFlagsOn()
             ]),
             'file_extension' => 'csv',
             'request_id' => $this->uuid,
-            'requester_id' => self::TEST_DOUBLE_MH_REQUESTER_ID
+            'requester_id' => self::TEST_DOUBLE_MH_FINANCE_REQUESTER_ID
         ]);
     }
 
-    public function spoofFiltersMinimal(string $startDay = self::REPRESENTATIVE_DAY,
-                                        string $endDay = self::REPRESENTATIVE_DAY): FilterDataInterface
-    {
+    public function spoofJobFiltersMinimal(
+       string $startDateTime = self::TEST_DOUBLE_BH_BRAND_START_DATE_TIME,
+       string $endDateTime = self::TEST_DOUBLE_BH_BRAND_END_DATE_TIME
+    ): FilterDataInterface {
         return FilterData::from(array_merge(
-            $this->spoofRequiredInputs(),
-            $this->filtersDateTimeRange($startDay, $endDay)
+            $this->spoofRequiredProperties(),
+            $this->spoofDateTimeRangeProperties($startDateTime, $endDateTime)
         ));
     }
 
-    protected function spoofRequiredInputs(): array
+    protected function spoofRequiredProperties(): array
     {
         return [
             'brand_or_brand_company_id' => 1,
@@ -68,15 +70,15 @@ class BrandTransferHistoryHelper extends ReportingJobHelper
         ];
     }
 
-    public function spoofFiltersMaximal(): FilterDataInterface
+    public function spoofJobFiltersMaximal(): FilterDataInterface
     {
         return FilterData::from(array_merge(
-            $this->spoofFiltersMinimal()->toArray(),
-            $this->spoofOptionalInputs()
+            $this->spoofJobFiltersMinimal()->toArray(),
+            $this->spoofOptionalProperties()
         ));
     }
 
-    protected function spoofOptionalInputs(): array
+    protected function spoofOptionalProperties(): array
     {
         return [
             'partner' => 'partner',

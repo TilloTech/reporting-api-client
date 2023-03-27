@@ -8,7 +8,6 @@ use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Http;
 use Throwable;
-use Tillo\ReportingApiClient\Data\RequestedReportData;
 use Tillo\ReportingApiClient\Data\Requests\ReportingJobRequestData;
 use Tillo\ReportingApiClient\Data\Responses\ListRequestedReportsResponseData;
 use Tillo\ReportingApiClient\Data\Responses\ReportingJobResponseData;
@@ -20,8 +19,8 @@ use Tillo\ReportingApiClient\Data\Responses\ReportUrlResponseData;
 class ReportingApiClient
 {
 
-    const PRE_RESPONSE_ERROR_CODE = 1;
-    const RESPONSE_ERROR_CODE     = 2;
+    public const PRE_RESPONSE_ERROR_CODE = 1;
+    public const RESPONSE_ERROR_CODE     = 2;
 
     public function __construct(
         public string $baseUrl,
@@ -70,7 +69,7 @@ class ReportingApiClient
      */
     public function requestReportUrl(string $jobId): string
     {
-        $endpoint = "/api/jobs/{$jobId}/url";
+        $endpoint = "/api/jobs/$jobId/url";
         $response = $this->getRequest($endpoint);
 
         try {
@@ -91,7 +90,7 @@ class ReportingApiClient
      */
     public function listRequestedReports(string $userId, string $startDateTime, string $endDateTime): ListRequestedReportsResponseData
     {
-        $endpoint = "/api/users/{$userId}/jobs";
+        $endpoint = "/api/users/$userId/jobs";
         $response = $this->getRequest($endpoint, [
             'start_datetime' => $startDateTime,
             'end_datetime' => $endDateTime
