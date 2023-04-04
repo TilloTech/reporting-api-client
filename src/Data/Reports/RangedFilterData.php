@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Config;
 use Spatie\LaravelData\Data;
 use Tillo\ReportingApiClient\Interfaces\FilterDataInterface;
 
-abstract class RangedFilterData extends Data  implements FilterDataInterface
+abstract class RangedFilterData extends Data implements FilterDataInterface
 {
 
     public static function from($payload): static
