@@ -71,10 +71,10 @@ class ListRequestedReportsResponseDataTest extends TestCase
             [
                 'job_id' => 1,
                 'report_name' => ReportName::finance_sales_reconciliation()->value,
-                'status' => ReportStatus::completed()->value,
+                'status' => ReportStatus::processing()->value,
                 'file_extension' => 'csv',
                 'created' => '2023-03-01 01:02:03',
-                'filters' => $financeSalesReconciliationHelper->spoofJobFiltersMinimal(),
+                'filters' => $financeSalesReconciliationHelper->spoofJobFiltersMaximal(),
                 'scheduled_job_id' => null,
             ],
             [
