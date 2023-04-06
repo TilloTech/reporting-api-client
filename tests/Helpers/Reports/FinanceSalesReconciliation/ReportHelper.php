@@ -11,16 +11,16 @@ use Tillo\ReportingApiClient\Enums\SaleStatus;
 use Tillo\ReportingApiClient\Enums\TransactionType;
 use Tillo\ReportingApiClient\Interfaces\FilterDataInterface;
 use Tillo\ReportingApiClient\Data\Reports\FinanceSalesReconciliation\FilterData;
-use Tillo\ReportingApiClient\Tests\Helpers\ReportingJobHelper;
+use Tillo\ReportingApiClient\Tests\Helpers\AbstractReportHelper;
 
-class ReportHelper extends ReportingJobHelper
+class ReportHelper extends AbstractReportHelper
 {
     public string $uuid;
 
-    public function __construct()
+    public function __construct(string $reportName)
     {
         $this->uuid = Uuid::uuid();
-        parent::__construct('finance-sales-reconciliation');
+        parent::__construct($reportName);
     }
 
     public function spoofJobRequestMinimal(): ReportingJobRequestData

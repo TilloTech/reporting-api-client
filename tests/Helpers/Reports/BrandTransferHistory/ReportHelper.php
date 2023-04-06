@@ -10,9 +10,9 @@ use Tillo\ReportingApiClient\Enums\FinancialRelationship;
 use Tillo\ReportingApiClient\Enums\SaleStatus;
 use Tillo\ReportingApiClient\Interfaces\FilterDataInterface;
 use Tillo\ReportingApiClient\Data\Reports\BrandTransferHistory\FilterData;
-use Tillo\ReportingApiClient\Tests\Helpers\ReportingJobHelper;
+use Tillo\ReportingApiClient\Tests\Helpers\AbstractReportHelper;
 
-class ReportHelper extends ReportingJobHelper
+class ReportHelper extends AbstractReportHelper
 {
     public string $uuid;
 

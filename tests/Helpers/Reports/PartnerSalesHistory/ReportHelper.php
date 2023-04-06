@@ -12,9 +12,9 @@ use Tillo\ReportingApiClient\Enums\FinancialRelationship;
 use Tillo\ReportingApiClient\Enums\TransactionType;
 use Tillo\ReportingApiClient\Interfaces\FilterDataInterface;
 use Tillo\ReportingApiClient\Data\Reports\PartnerSalesHistory\FilterData;
-use Tillo\ReportingApiClient\Tests\Helpers\ReportingJobHelper;
+use Tillo\ReportingApiClient\Tests\Helpers\AbstractReportHelper;
 
-class ReportHelper extends ReportingJobHelper
+class ReportHelper extends AbstractReportHelper
 {
     public string $uuid;
 

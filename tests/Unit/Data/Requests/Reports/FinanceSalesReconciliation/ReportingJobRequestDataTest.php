@@ -5,13 +5,16 @@ namespace Tillo\ReportingApiClient\Tests\Unit\Data\Requests\Reports\FinanceSales
 
 use Orchestra\Testbench\TestCase;
 use Spatie\LaravelData\LaravelDataServiceProvider;
+use Tillo\ReportingApiClient\Enums\ReportName;
 use Tillo\ReportingApiClient\Tests\Helpers\ConfiguresData;
-use Tillo\ReportingApiClient\Tests\Helpers\ReportingJobHelper;
+use Tillo\ReportingApiClient\Tests\Helpers\ProvidesReportRequestHelpers;
+use Tillo\ReportingApiClient\Tests\Helpers\AbstractReportHelper;
 use Tillo\ReportingApiClient\Tests\Helpers\Reports\FinanceSalesReconciliation\ReportHelper;
 
 class ReportingJobRequestDataTest extends TestCase
 {
     use ConfiguresData;
+    use ProvidesReportRequestHelpers;
 
     protected function getPackageProviders($app): array
     {
@@ -27,18 +30,20 @@ class ReportingJobRequestDataTest extends TestCase
 
     /**
      * @test
+     * @dataProvider financeSalesProvider
      */
     public function spoof_job_request_minimal_casts_and_transforms()
     {
         // given
-        $helper = new ReportHelper();
+        $reportName = $this->dataName();
+        $helper = new ReportHelper($reportName);
         $expectedPrimitiveValues = [
             'request_id' => $helper->uuid,
             'report_name' => $helper->reportName->value,
             'file_extension' => 'csv',
             'filters' => [
-                'start_datetime' => ReportingJobHelper::TEST_DOUBLE_MH_FINANCE_START_DATE_TIME,
-                'end_datetime' => ReportingJobHelper::TEST_DOUBLE_MH_FINANCE_END_DATE_TIME,
+                'start_datetime' => AbstractReportHelper::TEST_DOUBLE_MH_FINANCE_START_DATE_TIME,
+                'end_datetime' => AbstractReportHelper::TEST_DOUBLE_MH_FINANCE_END_DATE_TIME,
                 'agency' => null,
                 'brand' => null,
                 'brand_company' => null,
@@ -64,7 +69,7 @@ class ReportingJobRequestDataTest extends TestCase
                     'has_tags' => false
                 ],
             ],
-            'requester_id' => ReportingJobHelper::TEST_DOUBLE_MH_FINANCE_REQUESTER_ID
+            'requester_id' => AbstractReportHelper::TEST_DOUBLE_MH_FINANCE_REQUESTER_ID
         ];
         $request = $helper->spoofJobRequestMinimal();
 
@@ -77,18 +82,20 @@ class ReportingJobRequestDataTest extends TestCase
 
     /**
      * @test
+     * @dataProvider financeSalesProvider
      */
     public function spoof_job_request_maximal_casts_and_transforms()
     {
         // given
-        $helper = new ReportHelper();
+        $reportName = $this->dataName();
+        $helper = new ReportHelper($reportName);
         $expectedPrimitiveValues = [
             'request_id' => $helper->uuid,
             'report_name' => $helper->reportName->value,
             'file_extension' => 'csv',
             'filters' => [
-                'start_datetime' => ReportingJobHelper::TEST_DOUBLE_MH_FINANCE_START_DATE_TIME,
-                'end_datetime' => ReportingJobHelper::TEST_DOUBLE_MH_FINANCE_END_DATE_TIME,
+                'start_datetime' => AbstractReportHelper::TEST_DOUBLE_MH_FINANCE_START_DATE_TIME,
+                'end_datetime' => AbstractReportHelper::TEST_DOUBLE_MH_FINANCE_END_DATE_TIME,
                 'agency' => 'agency',
                 'brand' => 'brand',
                 'brand_company' => 'brand_company',
@@ -121,7 +128,7 @@ class ReportingJobRequestDataTest extends TestCase
                     'has_tags' => true
                 ],
             ],
-            'requester_id' => ReportingJobHelper::TEST_DOUBLE_MH_FINANCE_REQUESTER_ID
+            'requester_id' => AbstractReportHelper::TEST_DOUBLE_MH_FINANCE_REQUESTER_ID
         ];
         $request = $helper->spoofJobRequestMaximal();
 
@@ -132,4 +139,11 @@ class ReportingJobRequestDataTest extends TestCase
         $this->assertEquals($expectedPrimitiveValues, $actual);
     }
 
+    public function financeSalesProvider(): array
+    {
+        return [
+            ReportName::finance_sales_reconciliation()->value => [],
+            ReportName::finance_in_flight_sales_transactions()->value => [],
+        ];
+    }
 }

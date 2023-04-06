@@ -4,7 +4,6 @@ namespace Tillo\ReportingApiClient\Tests\Unit\Data;
 
 use Orchestra\Testbench\TestCase;
 use Spatie\LaravelData\LaravelDataServiceProvider;
-use Throwable;
 use Tillo\ReportingApiClient\Data\RequestedReportData;
 use Tillo\ReportingApiClient\Enums\ReportStatus;
 use Tillo\ReportingApiClient\Tests\Helpers\ConfiguresData;
@@ -29,7 +28,7 @@ class RequestedReportDataTest extends TestCase
 
     /**
      * @test
-     * @dataProvider reportRequestHelperProvider
+     * @dataProvider integratedReportRequestHelperProvider
      */
     public function hydrates_from_list_requested_reports_response(string $helperClass)
     {
@@ -44,12 +43,8 @@ class RequestedReportDataTest extends TestCase
             'filters' => $helper->spoofJobFiltersMaximal(),
             'scheduled_job_id' => null
         ];
-        try {
-            RequestedReportData::from($listRequestedReportsResponse);
-            $this->addToAssertionCount(1);
-        } catch (Throwable) {
-            $this->fail();
-        }
+        RequestedReportData::from($listRequestedReportsResponse);
+        $this->addToAssertionCount(1);
     }
 
 }

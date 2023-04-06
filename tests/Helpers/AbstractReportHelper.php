@@ -6,14 +6,14 @@ namespace Tillo\ReportingApiClient\Tests\Helpers;
 use JetBrains\PhpStorm\ArrayShape;
 use Tillo\ReportingApiClient\Data\Formatting\ColumnFlagsData;
 use Tillo\ReportingApiClient\Data\Formatting\LocalisationData;
-use Tillo\ReportingApiClient\Data\Reports\BrandSalesHistory\BaseFilterData;
 use Tillo\ReportingApiClient\Data\Reports\RangedFilterData;
 use Tillo\ReportingApiClient\Data\Requests\ReportingJobRequestData;
 use Tillo\ReportingApiClient\Data\Responses\ReportingJobResponseData;
 use Tillo\ReportingApiClient\Enums\ReportName;
+use Tillo\ReportingApiClient\Enums\ReportStatus;
 use Tillo\ReportingApiClient\Interfaces\FilterDataInterface;
 
-abstract class ReportingJobHelper
+abstract class AbstractReportHelper
 {
 
     // user ids and date ranges for each hub
@@ -104,11 +104,30 @@ abstract class ReportingJobHelper
         ]);
     }
 
-    public function jobResponse(): ReportingJobResponseData
+    /**
+     * This spoofs response dto for a client having requested a reporting job
+     */
+    public function spoofRequestedJobResponse(): ReportingJobResponseData
     {
         return ReportingJobResponseData::from([
                 'error' => null,
                 'job_id' => 1,
         ]);
+    }
+
+    /**
+     * This spoofs response data for an item in list-requested-reports response
+     */
+    public function spoofListRequestedJobArrayElement(int $jobId): array
+    {
+        return [
+            'job_id' => $jobId,
+            'report_name' => $this->reportName->value,
+            'status' => ReportStatus::processing()->value,
+            'file_extension' => 'csv',
+            'created' => '2023-03-01 01:02:03',
+            'filters' => $this->spoofJobFiltersMaximal(),
+            'scheduled_job_id' => null,
+        ];
     }
 }

@@ -10,6 +10,9 @@ use Spatie\LaravelData\Attributes\WithCast;
 use Spatie\LaravelData\Data;
 use Tillo\ReportingApiClient\Casts\ReportNameCast;
 use Tillo\ReportingApiClient\Casts\ReportStatusCast;
+use Tillo\ReportingApiClient\Data\Reports\BrandSalesHistory\BrandCompanyFilterData;
+use Tillo\ReportingApiClient\Data\Reports\BrandSalesHistory\BrandFilterData;
+use Tillo\ReportingApiClient\Data\Reports\FinanceSalesReconciliation\FilterData as FinanceFilterData;
 use Tillo\ReportingApiClient\Enums\ReportName;
 use Tillo\ReportingApiClient\Enums\ReportStatus;
 use Tillo\ReportingApiClient\Interfaces\FilterDataInterface;
@@ -18,7 +21,7 @@ class RequestedReportData extends Data
 {
     public function __construct(
         #[Filled]
-        public string              $job_id,
+        public int                 $job_id,
 
         #[WithCast(ReportNameCast::class)]
         public ReportName          $report_name,
@@ -33,5 +36,18 @@ class RequestedReportData extends Data
         public FilterDataInterface $filters,
         public ?string             $scheduled_job_id
     ) {
+    }
+
+    public static function from($payload): static
+    {
+        $job = $payload;
+        $job['filters'] = match ($job['report_name']){
+            ReportName::agency_sales_history()->value,
+            ReportName::brand_company_sales_history()->value => BrandCompanyFilterData::from($job['filters']),
+            ReportName::brand_sales_history()->value => BrandFilterData::from($job['filters']),
+            ReportName::finance_sales_reconciliation()->value,
+            ReportName::finance_in_flight_sales_transactions()->value => FinanceFilterData::from($job['filters']),
+        };
+        return parent::from($job);
     }
 }

@@ -27,7 +27,7 @@ class ReportingJobResponseDataTest extends TestCase
          $this->expectNotToPerformAssertions();
          // helper instantiates response
          $jobHelper = new $helperClass($this->dataName());
-         $jobHelper->jobResponse();
+         $jobHelper->spoofRequestedJobResponse();
      }
 
 }
