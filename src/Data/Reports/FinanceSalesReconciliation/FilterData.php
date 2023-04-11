@@ -5,10 +5,8 @@ namespace Tillo\ReportingApiClient\Data\Reports\FinanceSalesReconciliation;
 
 use DateTime;
 use Spatie\LaravelData\Attributes\WithCast;
-use Spatie\LaravelData\Attributes\WithTransformer;
 use Tillo\ReportingApiClient\Casts\SaleStatusCast;
 use Tillo\ReportingApiClient\Data\Reports\RangedFilterData;
-use Tillo\ReportingApiClient\Transformers\EnumArrayTransformer;
 use Tillo\ReportingApiClient\Enums\FinancialRelationship;
 use Tillo\ReportingApiClient\Enums\SaleStatus;
 use Tillo\ReportingApiClient\Enums\TransactionType;
@@ -27,13 +25,15 @@ class FilterData extends RangedFilterData
         public float|null                 $minimum_face_value,
         public string|null                $partner,
         public string|null                $processor,
-        #[WithTransformer(EnumArrayTransformer::class)]
+
         /* @var  FinancialRelationship[]|null $financial_relationships type-safety NOT automatically enforced */
         public array|null                 $financial_relationships,
+
         public string|null                $search_field,
+
         #[WithCast(SaleStatusCast::class)]
         public SaleStatus|null            $status,
-        #[WithTransformer(EnumArrayTransformer::class)]
+
         /* @var  TransactionType[]|null $transaction_types type-safety NOT automatically enforced */
         public array|null                 $transaction_types,
     ) {

@@ -17,8 +17,7 @@ class ListRequestedReportsResponseData extends Data
         public ?string $error,
         /** @var RequestedReportData[]] */
         public DataCollection $jobs
-    )
-    {
+    ) {
     }
 
     public static function from($payload): static
