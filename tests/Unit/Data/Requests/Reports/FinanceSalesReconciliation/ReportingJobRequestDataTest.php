@@ -32,10 +32,9 @@ class ReportingJobRequestDataTest extends TestCase
      * @test
      * @dataProvider financeSalesProvider
      */
-    public function spoof_job_request_minimal_casts_and_transforms()
+    public function spoof_job_request_minimal_casts_and_transforms(string $reportName)
     {
         // given
-        $reportName = $this->dataName();
         $helper = new ReportHelper($reportName);
         $expectedPrimitiveValues = [
             'request_id' => $helper->uuid,
@@ -84,10 +83,9 @@ class ReportingJobRequestDataTest extends TestCase
      * @test
      * @dataProvider financeSalesProvider
      */
-    public function spoof_job_request_maximal_casts_and_transforms()
+    public function spoof_job_request_maximal_casts_and_transforms(string $reportName)
     {
         // given
-        $reportName = $this->dataName();
         $helper = new ReportHelper($reportName);
         $expectedPrimitiveValues = [
             'request_id' => $helper->uuid,
@@ -142,8 +140,8 @@ class ReportingJobRequestDataTest extends TestCase
     public function financeSalesProvider(): array
     {
         return [
-            ReportName::finance_sales_reconciliation()->value => [],
-            ReportName::finance_in_flight_sales_transactions()->value => [],
+            [ReportName::finance_sales_reconciliation()->value],
+            [ReportName::finance_in_flight_sales_transactions()->value],
         ];
     }
 }
