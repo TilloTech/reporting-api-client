@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace Tillo\ReportingApiClient\Tests\Helpers;
 
+use Faker\Provider\Uuid;
 use JetBrains\PhpStorm\ArrayShape;
 use Tillo\ReportingApiClient\Data\Formatting\ColumnFlagsData;
 use Tillo\ReportingApiClient\Data\Formatting\LocalisationData;
@@ -47,10 +48,12 @@ abstract class AbstractReportHelper
     public const TEST_DOUBLE_PH_PARTNER_END_DATE_TIME = '2023-03-17 23:59:59';
 
     public ReportName $reportName;
+    public string $uuid;
 
     public function __construct(string $reportName)
     {
         $this->reportName = ReportName::from($reportName);
+        $this->uuid = Uuid::uuid();
     }
 
     abstract public function spoofJobRequestMinimal(): ReportingJobRequestData;

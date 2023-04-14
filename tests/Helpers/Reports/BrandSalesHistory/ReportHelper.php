@@ -4,7 +4,6 @@ declare(strict_types=1);
 namespace Tillo\ReportingApiClient\Tests\Helpers\Reports\BrandSalesHistory;
 
 use Exception;
-use Faker\Provider\Uuid;
 use Tillo\ReportingApiClient\Data\Formatting\FormattingData;
 use Tillo\ReportingApiClient\Data\Requests\ReportingJobRequestData;
 use Tillo\ReportingApiClient\Enums\FinancialRelationship;
@@ -17,14 +16,6 @@ use Tillo\ReportingApiClient\Tests\Helpers\AbstractReportHelper;
 
 class ReportHelper extends AbstractReportHelper
 {
-    public string $uuid;
-
-    public function __construct(string $reportName)
-    {
-        $this->uuid = Uuid::uuid();
-        parent::__construct($reportName);
-    }
-
     public function spoofJobRequestMinimal(): ReportingJobRequestData
     {
         $requester_id = match ($this->reportName->value) {
