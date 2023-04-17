@@ -3,7 +3,6 @@ declare(strict_types=1);
 
 namespace Tillo\ReportingApiClient\Tests\Helpers\Reports\PartnerSalesHistory;
 
-use Faker\Provider\Uuid;
 use Tillo\ReportingApiClient\Data\Formatting\FormattingData;
 use Tillo\ReportingApiClient\Data\Requests\ReportingJobRequestData;
 use Tillo\ReportingApiClient\Enums\DeliveryMethod;
@@ -12,18 +11,10 @@ use Tillo\ReportingApiClient\Enums\FinancialRelationship;
 use Tillo\ReportingApiClient\Enums\TransactionType;
 use Tillo\ReportingApiClient\Interfaces\FilterDataInterface;
 use Tillo\ReportingApiClient\Data\Reports\PartnerSalesHistory\FilterData;
-use Tillo\ReportingApiClient\Tests\Helpers\ReportingJobHelper;
+use Tillo\ReportingApiClient\Tests\Helpers\AbstractReportHelper;
 
-class ReportHelper extends ReportingJobHelper
+class ReportHelper extends AbstractReportHelper
 {
-    public string $uuid;
-
-    public function __construct(string $reportName)
-    {
-        $this->uuid = Uuid::uuid();
-        parent::__construct($reportName);
-    }
-
     public function spoofJobRequestMinimal(): ReportingJobRequestData
     {
         return ReportingJobRequestData::from([

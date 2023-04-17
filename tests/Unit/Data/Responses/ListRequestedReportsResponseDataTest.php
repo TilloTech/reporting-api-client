@@ -7,7 +7,6 @@ use Orchestra\Testbench\TestCase;
 use Spatie\LaravelData\LaravelDataServiceProvider;
 use Tillo\ReportingApiClient\Data\Responses\ListRequestedReportsResponseData;
 use Tillo\ReportingApiClient\Enums\ReportName;
-use Tillo\ReportingApiClient\Enums\ReportStatus;
 use Tillo\ReportingApiClient\Tests\Helpers\ConfiguresData;
 use Tillo\ReportingApiClient\Tests\Helpers\ProvidesReportRequestHelpers;
 use Tillo\ReportingApiClient\Tests\Helpers\Reports\BrandSalesHistory\ReportHelper as BrandReportHelper;
@@ -63,56 +62,17 @@ class ListRequestedReportsResponseDataTest extends TestCase
 
     protected function spoofJobsForEachReport(): array
     {
-        $financeSalesReconciliationHelper =  new FinanceReportHelper();
+        $financeSalesReconciliationHelper =  new FinanceReportHelper(ReportName::finance_sales_reconciliation()->value);
+        $financeInFlightSalesTransactionsHelper =  new FinanceReportHelper(ReportName::finance_in_flight_sales_transactions()->value);
         $agencySalesHistoryHelper = new BrandReportHelper(ReportName::agency_sales_history()->value);
         $brandCompanySalesHistoryHelper = new BrandReportHelper(ReportName::brand_company_sales_history()->value);
         $brandSalesHistoryHelper = new BrandReportHelper(ReportName::brand_sales_history()->value);
         return [
-            [
-                'job_id' => 1,
-                'report_name' => ReportName::finance_sales_reconciliation()->value,
-                'status' => ReportStatus::processing()->value,
-                'file_extension' => 'csv',
-                'created' => '2023-03-01 01:02:03',
-                'filters' => $financeSalesReconciliationHelper->spoofJobFiltersMaximal(),
-                'scheduled_job_id' => null,
-            ],
-            [
-                'job_id' => 2,
-                'report_name' => ReportName::finance_in_flight_sales_transactions()->value,
-                'status' => ReportStatus::processing()->value,
-                'file_extension' => 'CSV',
-                'created' => '2023-03-01 01:02:03',
-                'filters' => $financeSalesReconciliationHelper->spoofJobFiltersMaximal(),
-                'scheduled_job_id' => null,
-            ],
-            [
-                'job_id' => 3,
-                'report_name' => ReportName::agency_sales_history()->value,
-                'status' => ReportStatus::processing()->value,
-                'file_extension' => 'CSV',
-                'created' => '2023-03-01 01:02:03',
-                'filters' => $agencySalesHistoryHelper->spoofJobFiltersMaximal(),
-                'scheduled_job_id' => null,
-            ],
-            [
-                'job_id' => 4,
-                'report_name' => ReportName::brand_company_sales_history()->value,
-                'status' => ReportStatus::processing()->value,
-                'file_extension' => 'CSV',
-                'created' => '2023-03-01 01:02:03',
-                'filters' => $brandCompanySalesHistoryHelper->spoofJobFiltersMaximal(),
-                'scheduled_job_id' => null,
-            ],
-            [
-                'job_id' => 5,
-                'report_name' => ReportName::brand_sales_history()->value,
-                'status' => ReportStatus::processing()->value,
-                'file_extension' => 'CSV',
-                'created' => '2023-03-01 01:02:03',
-                'filters' => $brandSalesHistoryHelper->spoofJobFiltersMaximal(),
-                'scheduled_job_id' => null,
-            ],
+            $financeSalesReconciliationHelper->spoofListRequestedJobArrayElement(1),
+            $financeInFlightSalesTransactionsHelper->spoofListRequestedJobArrayElement(2),
+            $agencySalesHistoryHelper->spoofListRequestedJobArrayElement(3),
+            $brandCompanySalesHistoryHelper->spoofListRequestedJobArrayElement(4),
+            $brandSalesHistoryHelper->spoofListRequestedJobArrayElement(5)
         ];
     }
 }
