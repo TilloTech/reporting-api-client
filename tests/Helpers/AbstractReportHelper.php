@@ -121,7 +121,7 @@ abstract class AbstractReportHelper
     /**
      * This spoofs response data for an item in list-requested-reports response
      */
-    public function spoofListRequestedJobArrayElement(int $jobId): array
+    public function spoofListRequestedJobArrayElement(int $jobId, bool $maximalFilters = true): array
     {
         return [
             'job_id' => $jobId,
@@ -129,7 +129,7 @@ abstract class AbstractReportHelper
             'status' => ReportStatus::processing()->value,
             'file_extension' => 'csv',
             'created' => '2023-03-01 01:02:03',
-            'filters' => $this->spoofJobFiltersMaximal(),
+            'filters' => $maximalFilters ? $this->spoofJobFiltersMaximal() : $this->spoofJobFiltersMinimal(),
             'scheduled_job_id' => null,
         ];
     }
