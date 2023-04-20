@@ -68,11 +68,18 @@ class ListRequestedReportsResponseDataTest extends TestCase
         $brandCompanySalesHistoryHelper = new BrandReportHelper(ReportName::brand_company_sales_history()->value);
         $brandSalesHistoryHelper = new BrandReportHelper(ReportName::brand_sales_history()->value);
         return [
+            // maximal
             $financeSalesReconciliationHelper->spoofListRequestedJobArrayElement(1),
             $financeInFlightSalesTransactionsHelper->spoofListRequestedJobArrayElement(2),
             $agencySalesHistoryHelper->spoofListRequestedJobArrayElement(3),
             $brandCompanySalesHistoryHelper->spoofListRequestedJobArrayElement(4),
-            $brandSalesHistoryHelper->spoofListRequestedJobArrayElement(5)
+            $brandSalesHistoryHelper->spoofListRequestedJobArrayElement(5),
+            // minimal
+            $financeSalesReconciliationHelper->spoofListRequestedJobArrayElement(6, false),
+            $financeInFlightSalesTransactionsHelper->spoofListRequestedJobArrayElement(7, false),
+            $agencySalesHistoryHelper->spoofListRequestedJobArrayElement(8, false),
+            $brandCompanySalesHistoryHelper->spoofListRequestedJobArrayElement(9, false),
+            $brandSalesHistoryHelper->spoofListRequestedJobArrayElement(10, false)
         ];
     }
 }
