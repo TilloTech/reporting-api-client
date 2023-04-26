@@ -29,9 +29,9 @@ class ReportingJobHelperTest extends TestCase
      * @test
      * @dataProvider reportRequestHelperProvider
      */
-    public function all_request_required_fields_are_present(string $helperClass)
+    public function all_request_required_fields_are_present(string $helperClass, string $reportName)
     {
-        $jobHelper = new $helperClass($this->dataName());
+        $jobHelper = new $helperClass($reportName);
         // helper instantiates all nested Dtos
         $jobHelper->spoofJobRequestMinimal();
         $this->addToAssertionCount(1);

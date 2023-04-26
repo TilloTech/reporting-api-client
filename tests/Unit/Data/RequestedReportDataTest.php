@@ -30,9 +30,8 @@ class RequestedReportDataTest extends TestCase
      * @test
      * @dataProvider integratedReportRequestHelperProvider
      */
-    public function hydrates_from_list_requested_reports_response(string $helperClass)
+    public function hydrates_from_list_requested_reports_response(string $helperClass, string $reportName)
     {
-        $reportName = $this->dataName();
         $helper = new $helperClass($reportName);
         $listRequestedReportsResponse = [
             'job_id' => 1,
