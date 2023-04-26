@@ -18,6 +18,9 @@ use Spatie\Enum\Enum;
  * @method static self balance_check()
  * @method static self digital_cash_out()
  * @method static self physical_cash_out()
+ * @method static self link_balance_reduction()
+ * @method static self partner_breakage_allocation()
+ * @method static self tillo_breakage_allocation()
  */
 class TransactionType extends Enum
 {

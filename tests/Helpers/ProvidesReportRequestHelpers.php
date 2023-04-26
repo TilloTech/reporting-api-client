@@ -31,8 +31,14 @@ trait ProvidesReportRequestHelpers
     public function managementHubIntegratedReportRequestHelperProvider(): array
     {
         return [
-            ReportName::finance_sales_reconciliation()->value => [FinanceSalesReconciliationHelper::class],
-            ReportName::finance_in_flight_sales_transactions()->value => [FinanceSalesReconciliationHelper::class],
+            ReportName::finance_sales_reconciliation()->value => [
+                FinanceSalesReconciliationHelper::class,
+                ReportName::finance_sales_reconciliation()->value
+            ],
+            ReportName::finance_in_flight_sales_transactions()->value => [
+                FinanceSalesReconciliationHelper::class,
+                ReportName::finance_in_flight_sales_transactions()->value
+            ],
         ];
     }
 
@@ -43,9 +49,18 @@ trait ProvidesReportRequestHelpers
     public function brandHubIntegratedReportRequestHelperProvider(): array
     {
         return [
-            ReportName::agency_sales_history()->value => [BrandSalesHistoryHelper::class],
-            ReportName::brand_company_sales_history()->value => [BrandSalesHistoryHelper::class],
-            ReportName::brand_sales_history()->value => [BrandSalesHistoryHelper::class],
+            ReportName::agency_sales_history()->value => [
+                BrandSalesHistoryHelper::class,
+                ReportName::agency_sales_history()->value
+            ],
+            ReportName::brand_company_sales_history()->value => [
+                BrandSalesHistoryHelper::class,
+                ReportName::brand_company_sales_history()->value
+            ],
+            ReportName::brand_sales_history()->value => [
+                BrandSalesHistoryHelper::class,
+                ReportName::brand_sales_history()->value
+            ],
         ];
     }
 
@@ -71,25 +86,46 @@ trait ProvidesReportRequestHelpers
     public function managementHubReportRequestHelperProvider(): array
     {
         return [
-            ReportName::finance_sales_reconciliation()->value => [FinanceSalesReconciliationHelper::class],
-            ReportName::finance_in_flight_sales_transactions()->value => [FinanceSalesReconciliationHelper::class],
+            ReportName::finance_sales_reconciliation()->value => [
+                FinanceSalesReconciliationHelper::class,
+                ReportName::finance_sales_reconciliation()->value
+            ],
+            ReportName::finance_in_flight_sales_transactions()->value => [
+                FinanceSalesReconciliationHelper::class,
+                ReportName::finance_in_flight_sales_transactions()->value
+            ],
         ];
     }
 
     public function brandHubReportRequestHelperProvider(): array
     {
         return [
-            ReportName::agency_sales_history()->value => [BrandSalesHistoryHelper::class],
-            ReportName::brand_company_sales_history()->value => [BrandSalesHistoryHelper::class],
-            ReportName::brand_sales_history()->value => [BrandSalesHistoryHelper::class],
+            ReportName::agency_sales_history()->value => [
+                BrandSalesHistoryHelper::class,
+                ReportName::agency_sales_history()->value
+            ],
+            ReportName::brand_company_sales_history()->value => [
+                BrandSalesHistoryHelper::class,
+                ReportName::brand_company_sales_history()->value
+            ],
+            ReportName::brand_sales_history()->value => [
+                BrandSalesHistoryHelper::class,
+                ReportName::brand_sales_history()->value
+            ],
         ];
     }
 
     public function partnerHubReportRequestHelperProvider(): array
     {
         return [
-            ReportName::partner_sales_history_detail()->value => [PartnerSalesHistoryHelper::class],
-            ReportName::partner_sales_history_summary()->value => [PartnerSalesHistoryHelper::class],
+            ReportName::partner_sales_history_detail()->value => [
+                PartnerSalesHistoryHelper::class,
+                ReportName::partner_sales_history_detail()->value
+            ],
+            ReportName::partner_sales_history_summary()->value => [
+                PartnerSalesHistoryHelper::class,
+                ReportName::partner_sales_history_summary()->value
+            ],
         ];
     }
 
