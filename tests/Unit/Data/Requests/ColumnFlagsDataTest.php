@@ -39,7 +39,7 @@ class ColumnFlagsDataTest extends TestCase
             'has_commercial_role' => true,
             'has_sectors' => true,
             'has_tags' => true
-        ])->include('has_sectors', 'has_tags');
+        ]);
 
         // then
         // no exceptions
@@ -53,7 +53,9 @@ class ColumnFlagsDataTest extends TestCase
     {
         // given
         $expected = [
-            'has_commercial_role' => true
+            'has_commercial_role' => true,
+            'has_sectors' => null,
+            'has_tags' => null
         ];
         // when
         $actual = ColumnFlagsData::from([
