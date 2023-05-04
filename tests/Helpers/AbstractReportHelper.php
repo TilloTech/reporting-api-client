@@ -80,7 +80,7 @@ abstract class AbstractReportHelper
         ];
     }
 
-    protected function localisation(): LocalisationData
+    public function localisation(): LocalisationData
     {
         return LocalisationData::from([
             'timezone' => 'Europe/London',
