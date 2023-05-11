@@ -60,6 +60,32 @@ class ListRequestedReportsResponseDataTest extends TestCase
         $data->toArray();
     }
 
+    /**
+     * @test
+     */
+    public function unknown_report_names_are_ignored()
+    {
+        $this->expectNotToPerformAssertions();
+        $data = ListRequestedReportsResponseData::from([
+            'error' => null,
+            'jobs' => [
+                [
+                    'job_id' => 999,
+                    'report_name' => 'unknown',
+                    'status' => 'processing',
+                    'file_extension' => 'csv',
+                    'created' => '2023-03-01 01:02:03',
+                    'filters' => [
+                        'start_datetime' => '2023-03-01 01:02:03',
+                        'end_datetime' => '2023-03-01 01:02:03'
+                    ],
+                    'scheduled_job_id' => null
+                ]
+            ]
+        ]);
+        $data->toArray();
+    }
+
     protected function spoofJobsForEachReport(): array
     {
         $financeSalesReconciliationHelper =  new FinanceReportHelper(ReportName::finance_sales_reconciliation()->value);
@@ -67,6 +93,7 @@ class ListRequestedReportsResponseDataTest extends TestCase
         $agencySalesHistoryHelper = new BrandReportHelper(ReportName::agency_sales_history()->value);
         $brandCompanySalesHistoryHelper = new BrandReportHelper(ReportName::brand_company_sales_history()->value);
         $brandSalesHistoryHelper = new BrandReportHelper(ReportName::brand_sales_history()->value);
+
         return [
             // maximal
             $financeSalesReconciliationHelper->spoofListRequestedJobArrayElement(1),
