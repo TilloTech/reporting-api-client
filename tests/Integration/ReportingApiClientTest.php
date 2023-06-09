@@ -9,7 +9,8 @@ use Illuminate\Support\Facades\Http;
 use Orchestra\Testbench\TestCase;
 use Spatie\LaravelData\LaravelDataServiceProvider;
 use Tillo\ReportingApiClient\Data\RequestedReportData;
-use Tillo\ReportingApiClient\Data\Requests\ReportUrlRequestData;
+use Tillo\ReportingApiClient\Data\Requests\ListRequestedReportsRequestData;
+use Tillo\ReportingApiClient\Data\Requests\RequestReportUrlRequestData;
 use Tillo\ReportingApiClient\Data\Responses\ListRequestedReportsResponseData;
 use Tillo\ReportingApiClient\Data\Responses\ReportingJobResponseData;
 use Tillo\ReportingApiClient\ReportingApiClient;
@@ -158,7 +159,7 @@ class ReportingApiClientTest extends TestCase
     {
         // given
         // fake a request
-        $requestData = ReportUrlRequestData::from([
+        $requestData = RequestReportUrlRequestData::from([
             'job_id' => '0',
             'request_id' => '12345',
             'requester_id' => '67890',
@@ -275,7 +276,7 @@ class ReportingApiClientTest extends TestCase
     public function request_report_url(): void
     {
         // given
-        $requestData = ReportUrlRequestData::from([
+        $requestData = RequestReportUrlRequestData::from([
             'job_id' => '159', // picked a random completed report in dev db
             'request_id' => '12345',
             'requester_id' => '67890',
@@ -300,9 +301,15 @@ class ReportingApiClientTest extends TestCase
     ): void {
         // given
         // provided data
-
+        $requestData = ListRequestedReportsRequestData::from([
+            'start_datetime' => $startDateTime,
+            'end_datetime' => $endDateTime,
+            'request_id' => '12345',
+            'requester_id' => $requester_id,
+        ]);
         // when
-        $responseData = $this->client->listRequestedReports($requester_id, $startDateTime, $endDateTime);
+        $responseData = $this->client->listRequestedReports($requestData);
+
         // then
         $this->assertInstanceOf(ListRequestedReportsResponseData::class, $responseData);
         // 2 reports each - 1 with minimal and 1 with maximal filters
