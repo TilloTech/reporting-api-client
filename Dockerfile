@@ -20,7 +20,6 @@ FROM base as development
 COPY --from=mlocati/php-extension-installer /usr/bin/install-php-extensions /usr/local/bin/
 
 RUN chmod +x /usr/local/bin/install-php-extensions && \
-    install-php-extensions xdebug pcov && \
-	touch /var/www/logs/xdebug.log
+    install-php-extensions xdebug pcov
 
 CMD ["start"]

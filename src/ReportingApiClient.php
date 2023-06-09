@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Http;
 use Throwable;
 use Tillo\ReportingApiClient\Data\Requests\ReportingJobRequestData;
+use Tillo\ReportingApiClient\Data\Requests\ReportUrlRequestData;
 use Tillo\ReportingApiClient\Data\Responses\ListRequestedReportsResponseData;
 use Tillo\ReportingApiClient\Data\Responses\ReportingJobResponseData;
 use Tillo\ReportingApiClient\Data\Responses\ReportUrlResponseData;
@@ -67,9 +68,9 @@ class ReportingApiClient
     /**
      * @throws ReportingApiClientException
      */
-    public function requestReportUrl(string $jobId): string
+    public function requestReportUrl(ReportUrlRequestData $requestData): string
     {
-        $endpoint = "/api/jobs/$jobId/url";
+        $endpoint = self::buildRequestReportUrl($requestData);
         $response = $this->getRequest($endpoint);
 
         try {
@@ -177,5 +178,10 @@ class ReportingApiClient
     {
         $enabled = collect(Config::get('reporting-api-client.reports'))->filter();
         return $enabled->keys()->toArray();
+    }
+
+    public static function buildRequestReportUrl(ReportUrlRequestData $requestData): string
+    {
+        return "/api/jobs/$requestData->job_id/url?request_id=$requestData->request_id&requester_id=$requestData->requester_id";
     }
 }
