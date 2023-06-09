@@ -188,8 +188,4 @@ class ReportingApiClient
         return "/api/jobs/$requestData->job_id/url?request_id=$requestData->request_id&requester_id=$requestData->requester_id";
     }
 
-    public static function buildListRequestedReportsUrl(ListRequestedReportsRequestData $requestData): string
-    {
-        return "/api/users/$requestData->requester_id/jobs?request_id=$requestData->request_id";
-    }
 }
