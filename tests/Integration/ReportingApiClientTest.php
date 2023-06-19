@@ -9,6 +9,8 @@ use Illuminate\Support\Facades\Http;
 use Orchestra\Testbench\TestCase;
 use Spatie\LaravelData\LaravelDataServiceProvider;
 use Tillo\ReportingApiClient\Data\RequestedReportData;
+use Tillo\ReportingApiClient\Data\Requests\ListRequestedReportsRequestData;
+use Tillo\ReportingApiClient\Data\Requests\RequestReportUrlRequestData;
 use Tillo\ReportingApiClient\Data\Responses\ListRequestedReportsResponseData;
 use Tillo\ReportingApiClient\Data\Responses\ReportingJobResponseData;
 use Tillo\ReportingApiClient\ReportingApiClient;
@@ -156,9 +158,16 @@ class ReportingApiClientTest extends TestCase
     public function request_report_url_throws_code_gen_3_on_response_error(): void
     {
         // given
+        // fake a request
+        $requestData = RequestReportUrlRequestData::from([
+            'job_id' => '0',
+            'request_id' => '12345',
+            'requester_id' => '67890',
+        ]);
+
         // fake a sample response
         $job_id = '0';
-        $endpoint = "/api/jobs/$job_id/url";
+        $endpoint = ReportingApiClient::buildRequestReportUrl($requestData);
         Http::fake([
             $endpoint => Http::response([
                 'error' => [
@@ -180,7 +189,7 @@ class ReportingApiClientTest extends TestCase
 
         try {
             // when
-            $this->client->requestReportUrl($job_id);
+            $this->client->requestReportUrl($requestData);
         } catch (ReportingApiClientException $e) {
             // then
             $this->assertStringStartsWith($expectedMessageStartsWith, $e->getMessage());
@@ -267,9 +276,13 @@ class ReportingApiClientTest extends TestCase
     public function request_report_url(): void
     {
         // given
-        $job_id = '159'; // picked a random completed report in dev db
+        $requestData = RequestReportUrlRequestData::from([
+            'job_id' => '159', // picked a random completed report in dev db
+            'request_id' => '12345',
+            'requester_id' => '67890',
+        ]);
         // when
-        $reportUrl = $this->client->requestReportUrl($job_id);
+        $reportUrl = $this->client->requestReportUrl($requestData);
         // then
         $this->assertStringStartsWith('http', $reportUrl);
     }
@@ -288,9 +301,15 @@ class ReportingApiClientTest extends TestCase
     ): void {
         // given
         // provided data
-
+        $requestData = ListRequestedReportsRequestData::from([
+            'start_datetime' => $startDateTime,
+            'end_datetime' => $endDateTime,
+            'request_id' => '12345',
+            'requester_id' => $requester_id,
+        ]);
         // when
-        $responseData = $this->client->listRequestedReports($requester_id, $startDateTime, $endDateTime);
+        $responseData = $this->client->listRequestedReports($requestData);
+
         // then
         $this->assertInstanceOf(ListRequestedReportsResponseData::class, $responseData);
         // 2 reports each - 1 with minimal and 1 with maximal filters

@@ -8,7 +8,9 @@ use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Http;
 use Throwable;
+use Tillo\ReportingApiClient\Data\Requests\ListRequestedReportsRequestData;
 use Tillo\ReportingApiClient\Data\Requests\ReportingJobRequestData;
+use Tillo\ReportingApiClient\Data\Requests\RequestReportUrlRequestData;
 use Tillo\ReportingApiClient\Data\Responses\ListRequestedReportsResponseData;
 use Tillo\ReportingApiClient\Data\Responses\ReportingJobResponseData;
 use Tillo\ReportingApiClient\Data\Responses\ReportUrlResponseData;
@@ -67,9 +69,9 @@ class ReportingApiClient
     /**
      * @throws ReportingApiClientException
      */
-    public function requestReportUrl(string $jobId): string
+    public function requestReportUrl(RequestReportUrlRequestData $requestData): string
     {
-        $endpoint = "/api/jobs/$jobId/url";
+        $endpoint = self::buildRequestReportUrl($requestData);
         $response = $this->getRequest($endpoint);
 
         try {
@@ -88,13 +90,15 @@ class ReportingApiClient
     /**
      * @throws ReportingApiClientException
      */
-    public function listRequestedReports(string $userId, string $startDateTime, string $endDateTime): ListRequestedReportsResponseData
+    public function listRequestedReports(ListRequestedReportsRequestData $requestData): ListRequestedReportsResponseData
     {
-        $endpoint = "/api/users/$userId/jobs";
+        $endpoint = "/api/users/$requestData->requester_id/jobs";
+        $format = Config::get('data.date_format');
         $response = $this->getRequest($endpoint, [
-            'start_datetime' => $startDateTime,
-            'end_datetime' => $endDateTime
-        ]);
+            'start_datetime' => $requestData->start_datetime->format($format),
+            'end_datetime' => $requestData->end_datetime->format($format),
+            'request_id' => $requestData->request_id
+        ], $requestData->request_id);
 
         try {
             return ListRequestedReportsResponseData::from($response->json());
@@ -178,4 +182,10 @@ class ReportingApiClient
         $enabled = collect(Config::get('reporting-api-client.reports'))->filter();
         return $enabled->keys()->toArray();
     }
+
+    public static function buildRequestReportUrl(RequestReportUrlRequestData $requestData): string
+    {
+        return "/api/jobs/$requestData->job_id/url?request_id=$requestData->request_id&requester_id=$requestData->requester_id";
+    }
+
 }

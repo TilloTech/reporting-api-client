@@ -21,7 +21,6 @@ class ReportingJobRequestData extends Data
         public FilterDataInterface $filters,
         public FormattingData      $formatting,
         public string              $requester_id
-    )
-    {
+    ) {
     }
 }
