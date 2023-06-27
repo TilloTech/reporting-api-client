@@ -116,7 +116,7 @@ class ReportHelper extends AbstractReportHelper
 
     protected function spoofOptionalProperties(): array
     {
-        return [
+        $common = [
             'partner' => 'partner',
             'is_flash_sale' => true,
             'financial_relationships' => [
@@ -129,5 +129,10 @@ class ReportHelper extends AbstractReportHelper
                 TransactionType::digital_cash_out()
             ],
         ];
+        if ($this->reportName->equals(ReportName::brand_sales_history())) {
+            return $common;
+        }
+        $common['brand'] = 'brand';
+        return $common;
     }
 }

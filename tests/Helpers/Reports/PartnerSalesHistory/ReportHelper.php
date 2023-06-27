@@ -11,9 +11,9 @@ use Tillo\ReportingApiClient\Enums\FinancialRelationship;
 use Tillo\ReportingApiClient\Enums\TransactionType;
 use Tillo\ReportingApiClient\Interfaces\FilterDataInterface;
 use Tillo\ReportingApiClient\Data\Reports\PartnerSalesHistory\FilterData;
-use Tillo\ReportingApiClient\Tests\Helpers\AbstractReportHelper;
+use Tillo\ReportingApiClient\Tests\Helpers\ReportHelper;
 
-class ReportHelper extends AbstractReportHelper
+class ReportHelper extends ReportHelper
 {
     public function spoofJobRequestMinimal(): ReportingJobRequestData
     {

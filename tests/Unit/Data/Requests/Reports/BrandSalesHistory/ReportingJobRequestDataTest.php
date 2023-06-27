@@ -7,7 +7,7 @@ use Orchestra\Testbench\TestCase;
 use Spatie\LaravelData\LaravelDataServiceProvider;
 use Tillo\ReportingApiClient\Enums\ReportName;
 use Tillo\ReportingApiClient\Tests\Helpers\ConfiguresData;
-use Tillo\ReportingApiClient\Tests\Helpers\AbstractReportHelper;
+use Tillo\ReportingApiClient\Tests\Helpers\ReportHelper;
 use Tillo\ReportingApiClient\Tests\Helpers\Reports\BrandSalesHistory\ReportHelper;
 
 class ReportingJobRequestDataTest extends TestCase
@@ -67,6 +67,9 @@ class ReportingJobRequestDataTest extends TestCase
             ],
             'requester_id' => $userId
         ];
+        if ($ownerKey == 'brand_company_id') {
+            $expectedPrimitiveValues['filters']['brand'] = null;
+        }
         $request = $helper->spoofJobRequestMinimal();
 
         //when
@@ -124,6 +127,9 @@ class ReportingJobRequestDataTest extends TestCase
             ],
             'requester_id' => $userId
         ];
+        if ($ownerKey == 'brand_company_id') {
+            $expectedPrimitiveValues['filters']['brand'] = 'brand';
+        }
         $request = $helper->spoofJobRequestMaximal();
 
         //when
@@ -141,21 +147,21 @@ class ReportingJobRequestDataTest extends TestCase
         return [
             ReportName::agency_sales_history()->value => [
                 'brand_company_id',
-                AbstractReportHelper::TEST_DOUBLE_BH_AGENCY_REQUESTER_ID,
-                AbstractReportHelper::TEST_DOUBLE_BH_AGENCY_START_DATE_TIME,
-                AbstractReportHelper::TEST_DOUBLE_BH_AGENCY_END_DATE_TIME,
+                ReportHelper::TEST_DOUBLE_BH_AGENCY_REQUESTER_ID,
+                ReportHelper::TEST_DOUBLE_BH_AGENCY_START_DATE_TIME,
+                ReportHelper::TEST_DOUBLE_BH_AGENCY_END_DATE_TIME,
             ],
             ReportName::brand_company_sales_history()->value => [
                 'brand_company_id',
-                AbstractReportHelper::TEST_DOUBLE_BH_BRAND_COMPANY_REQUESTER_ID,
-                AbstractReportHelper::TEST_DOUBLE_BH_BRAND_COMPANY_START_DATE_TIME,
-                AbstractReportHelper::TEST_DOUBLE_BH_BRAND_COMPANY_END_DATE_TIME,
+                ReportHelper::TEST_DOUBLE_BH_BRAND_COMPANY_REQUESTER_ID,
+                ReportHelper::TEST_DOUBLE_BH_BRAND_COMPANY_START_DATE_TIME,
+                ReportHelper::TEST_DOUBLE_BH_BRAND_COMPANY_END_DATE_TIME,
             ],
             ReportName::brand_sales_history()->value => [
                 'brand_id',
-                AbstractReportHelper::TEST_DOUBLE_BH_BRAND_REQUESTER_ID,
-                AbstractReportHelper::TEST_DOUBLE_BH_BRAND_START_DATE_TIME,
-                AbstractReportHelper::TEST_DOUBLE_BH_BRAND_END_DATE_TIME,
+                ReportHelper::TEST_DOUBLE_BH_BRAND_REQUESTER_ID,
+                ReportHelper::TEST_DOUBLE_BH_BRAND_START_DATE_TIME,
+                ReportHelper::TEST_DOUBLE_BH_BRAND_END_DATE_TIME,
             ],
         ];
     }
