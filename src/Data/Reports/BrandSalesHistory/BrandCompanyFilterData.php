@@ -15,7 +15,8 @@ class BrandCompanyFilterData extends BaseFilterData
         public int          $brand_company_id,
         string              $currency,
         // optional
-        string|null         $brand,
+        // subclass has 1 promoted optional property
+        public string|null  $brand,
         string|null         $partner,
         bool|null           $is_flash_sale,
         array|null          $financial_relationships,
@@ -26,7 +27,6 @@ class BrandCompanyFilterData extends BaseFilterData
             $start_datetime,
             $end_datetime,
             $currency,
-            $brand,
             $partner,
             $is_flash_sale,
             $financial_relationships,

@@ -15,7 +15,6 @@ class BrandFilterData extends BaseFilterData
         public string       $brand_id,
         string              $currency,
         // optional
-        string|null         $brand,
         string|null         $partner,
         bool|null           $is_flash_sale,
         array|null          $financial_relationships,
@@ -26,7 +25,6 @@ class BrandFilterData extends BaseFilterData
             $start_datetime,
             $end_datetime,
             $currency,
-            $brand,
             $partner,
             $is_flash_sale,
             $financial_relationships,

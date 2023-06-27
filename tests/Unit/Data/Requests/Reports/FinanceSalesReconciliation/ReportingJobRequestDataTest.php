@@ -9,7 +9,7 @@ use Tillo\ReportingApiClient\Enums\ReportName;
 use Tillo\ReportingApiClient\Tests\Helpers\ConfiguresData;
 use Tillo\ReportingApiClient\Tests\Helpers\ProvidesReportRequestHelpers;
 use Tillo\ReportingApiClient\Tests\Helpers\ReportHelper;
-use Tillo\ReportingApiClient\Tests\Helpers\Reports\FinanceSalesReconciliation\ReportHelper;
+use Tillo\ReportingApiClient\Tests\Helpers\Reports\FinanceSalesReconciliation\ReportHelper as FinanceReportHelper;
 
 class ReportingJobRequestDataTest extends TestCase
 {
@@ -35,10 +35,10 @@ class ReportingJobRequestDataTest extends TestCase
     public function spoof_job_request_minimal_casts_and_transforms(string $reportName)
     {
         // given
-        $helper = new ReportHelper($reportName);
+        $helper = new FinanceReportHelper($reportName);
         $expectedPrimitiveValues = [
-            'request_id' => $helper->uuid,
-            'report_name' => $helper->reportName->value,
+            'request_id' => $helper->getUuid(),
+            'report_name' => $helper->getReportName()->value,
             'file_extension' => 'csv',
             'filters' => [
                 'start_datetime' => ReportHelper::TEST_DOUBLE_MH_FINANCE_START_DATE_TIME,
@@ -86,10 +86,10 @@ class ReportingJobRequestDataTest extends TestCase
     public function spoof_job_request_maximal_casts_and_transforms(string $reportName)
     {
         // given
-        $helper = new ReportHelper($reportName);
+        $helper = new FinanceReportHelper($reportName);
         $expectedPrimitiveValues = [
-            'request_id' => $helper->uuid,
-            'report_name' => $helper->reportName->value,
+            'request_id' => $helper->getUuid(),
+            'report_name' => $helper->getReportName()->value,
             'file_extension' => 'csv',
             'filters' => [
                 'start_datetime' => ReportHelper::TEST_DOUBLE_MH_FINANCE_START_DATE_TIME,

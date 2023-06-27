@@ -8,7 +8,7 @@ use Spatie\LaravelData\LaravelDataServiceProvider;
 use Tillo\ReportingApiClient\Enums\ReportName;
 use Tillo\ReportingApiClient\Tests\Helpers\ConfiguresData;
 use Tillo\ReportingApiClient\Tests\Helpers\ReportHelper;
-use Tillo\ReportingApiClient\Tests\Helpers\Reports\BrandSalesHistory\ReportHelper;
+use Tillo\ReportingApiClient\Tests\Helpers\Reports\BrandSalesHistory\ReportHelper as BrandReportHelper;
 
 class ReportingJobRequestDataTest extends TestCase
 {
@@ -38,10 +38,10 @@ class ReportingJobRequestDataTest extends TestCase
     ) {
         // given
         $reportName = $this->dataName();
-        $helper = new ReportHelper($reportName);
+        $helper = new BrandReportHelper($reportName);
         $expectedPrimitiveValues = [
-            'request_id' => $helper->uuid,
-            'report_name' => $helper->reportName->value,
+            'request_id' => $helper->getUuid(),
+            'report_name' => $helper->getReportName()->value,
             'file_extension' => 'csv',
             'filters' => [
                 'start_datetime' => $startDateTime,
@@ -91,10 +91,10 @@ class ReportingJobRequestDataTest extends TestCase
     ) {
         // given
         $reportName = $this->dataName();
-        $helper = new ReportHelper($reportName);
+        $helper = new BrandReportHelper($reportName);
         $expectedPrimitiveValues = [
-            'request_id' => $helper->uuid,
-            'report_name' => $helper->reportName->value,
+            'request_id' => $helper->getUuid(),
+            'report_name' => $helper->getReportName()->value,
             'file_extension' => 'csv',
             'filters' => [
                 'start_datetime' => $startDateTime,

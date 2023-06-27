@@ -16,7 +16,6 @@ abstract class BaseFilterData extends RangedFilterData
         public DateTime                   $end_datetime,
         public string                     $currency,
         // optional
-        public string|null                $brand,
         public string|null                $partner,
         public bool|null                  $is_flash_sale,
 
