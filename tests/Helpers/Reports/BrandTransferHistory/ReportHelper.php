@@ -9,9 +9,9 @@ use Tillo\ReportingApiClient\Enums\FinancialRelationship;
 use Tillo\ReportingApiClient\Enums\SaleStatus;
 use Tillo\ReportingApiClient\Interfaces\FilterDataInterface;
 use Tillo\ReportingApiClient\Data\Reports\BrandTransferHistory\FilterData;
-use Tillo\ReportingApiClient\Tests\Helpers\AbstractReportHelper;
+use Tillo\ReportingApiClient\Tests\Helpers\ReportHelper;
 
-class ReportHelper extends AbstractReportHelper
+class ReportHelper extends ReportHelper
 {
     public function spoofJobRequestMinimal(): ReportingJobRequestData
     {
