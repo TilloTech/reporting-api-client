@@ -97,6 +97,7 @@ class ReportingApiClient
         $response = $this->getRequest($endpoint, [
             'start_datetime' => $requestData->start_datetime->format($format),
             'end_datetime' => $requestData->end_datetime->format($format),
+            'requester_id' => $requestData->requester_id,
             'request_id' => $requestData->request_id
         ], $requestData->request_id);
 
@@ -118,7 +119,7 @@ class ReportingApiClient
      * Not all endpoints require a unique client requestId
      * @throws ReportingApiClientException
      */
-    protected function getRequest(string $endpoint, array $requestParams = [], string $requestId = ''): Response
+    protected function getRequest(string $endpoint, ?array $requestParams = null, string $requestId = ''): Response
     {
         return $this->sendRequest('GET', $endpoint, $requestParams, $requestId);
     }
@@ -128,7 +129,7 @@ class ReportingApiClient
      * Not all endpoints require a unique client requestId
      * @throws ReportingApiClientException
      */
-    protected function postRequest(string $endpoint, array $requestParams = [], string $requestId = ''): Response
+    protected function postRequest(string $endpoint, ?array $requestParams = null, string $requestId = ''): Response
     {
         return $this->sendRequest('POST', $endpoint, $requestParams, $requestId);
     }
@@ -139,7 +140,7 @@ class ReportingApiClient
     protected function sendRequest(
         string $httpVerb,
         string $endpoint,
-        array $requestParams,
+        ?array $requestParams,
         string $requestId
     ): Response
     {
