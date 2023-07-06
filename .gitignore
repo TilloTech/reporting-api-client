@@ -51,3 +51,4 @@ Thumbs.db
 /vendor/
 
 .phpunit.result.cache
+phpunit.xml

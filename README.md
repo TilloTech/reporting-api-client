@@ -3,11 +3,14 @@
 A Dockerfile is provided for dev/testing in a container
 
 ## Testing
-- connect to Tillo vpn to access dev reporting service API
+- adjust your test config to point to your local reporting service API
+  - either change the default value in phpunit.xml
+  - or change the REPORTING_API_URL env var to your url 
+  - e.g. (http://host.docker.internal:8000 or localhost..)
 - docker-compose up --build -d
 - docker-compose exec reporting-api-client.package bash
 - composer install
-- composer test
+- composer test --group api-contract
 
 ## Once the work is merged into `master`
 - The minor version will need to be stepped up
@@ -46,11 +49,8 @@ php artisan vendor:publish --tag=reporting-api-client-config
 
 This will create the `config/reporting-api-client.php` and `config/data` configuration files.
 
-# End points
-Source of truth for up to date report endpoints is:
-- reporting db, report table
-
-See also Reporting Service API postman collection
+# API endpoints
+Reporting Service API https://teamtillo.atlassian.net/wiki/spaces/REP/pages/2255519825/API+documentation
 
 # Usage
 Following these steps to accommodate a new report provided by the API.

@@ -47,7 +47,7 @@ class ReportingApiClientTest extends TestCase
     /** @noinspection PhpUndefinedFieldInspection */
     protected function defineEnvironment($app): void
     {
-        $app->config->set('reporting-api-client.url', 'http://reporting.dev.tillo.dev:8080');
+        $app->config->set('reporting-api-client.url', env("REPORTING_API_URL"));
         $app->config->set('reporting-api-client.timeout', '5');
 
         $this->configureData($app);
@@ -71,7 +71,7 @@ class ReportingApiClientTest extends TestCase
      * Unhappy path throws ReportingApiException, and includes the previous originating exception
      * @test
      * @dataProvider integratedReportRequestHelperProvider
-     * @group integration
+     * @group api-contract
      */
     public function request_report_throws_code_gen_1_on_unknown_error(string $helperClass, string $reportName)
     {
@@ -112,7 +112,7 @@ class ReportingApiClientTest extends TestCase
      * Unhappy path throws ReportingApiException, and includes the previous originating exception
      * @test
      * @dataProvider integratedReportRequestHelperProvider
-     * @group integration
+     * @group api-contract
      */
     public function request_report_throws_code_gen_2_on_invalid_arguments(string $helperClass): void
     {
@@ -153,7 +153,7 @@ class ReportingApiClientTest extends TestCase
     /**
      * Unhappy path throws ReportingApiException, and includes the previous originating exception
      * @test
-     * @group integration
+     * @group api-contract
      */
     public function request_report_url_throws_code_gen_3_on_response_error(): void
     {
@@ -166,7 +166,6 @@ class ReportingApiClientTest extends TestCase
         ]);
 
         // fake a sample response
-        $job_id = '0';
         $endpoint = ReportingApiClient::buildRequestReportUrl($requestData);
         Http::fake([
             $endpoint => Http::response([
@@ -201,7 +200,7 @@ class ReportingApiClientTest extends TestCase
     /**
      * @test
      * @dataProvider integratedReportRequestHelperProvider
-     * @group integration
+     * @group api-contract
      */
     public function request_report_with_maximal_payload(string $helperClass, string $reportName)
     {
@@ -215,7 +214,7 @@ class ReportingApiClientTest extends TestCase
     /**
      * @test
      * @dataProvider integratedReportRequestHelperProvider
-     * @group integration
+     * @group api-contract
      */
     public function request_report_with_minimal_payload(string $helperClass): void
     {
@@ -228,7 +227,7 @@ class ReportingApiClientTest extends TestCase
     /**
      * @test
      * @dataProvider integratedReportRequestHelperProvider
-     * @group integration
+     * @group api-contract
      */
     public function request_report_with_date_range_today(string $helperClass, string $reportName)
     {
@@ -242,7 +241,7 @@ class ReportingApiClientTest extends TestCase
     /**
      * @test
      * @dataProvider integratedReportRequestHelperProvider
-     * @group integration
+     * @group api-contract
      */
     public function request_report_with_date_range_yesterday(string $helperClass): void
     {
@@ -256,7 +255,7 @@ class ReportingApiClientTest extends TestCase
     /**
      * @test
      * @dataProvider integratedReportRequestHelperProvider
-     * @group integration
+     * @group api-contract
      */
     public function request_report_with_date_range_from_yesterday_to_today(string $helperClass, string $reportName)
     {

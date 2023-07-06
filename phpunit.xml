@@ -19,4 +19,7 @@
       <directory>./tests/Unit</directory>
     </testsuite>
   </testsuites>
+  <php>
+    <env name="REPORTING_API_URL" value="https://reporting.dev.env.tillo.dev" />
+  </php>
 </phpunit>
