@@ -276,9 +276,9 @@ class ReportingApiClientTest extends TestCase
     {
         // given
         $requestData = RequestReportUrlRequestData::from([
-            'job_id' => '159', // picked a random completed report in dev db
+            'job_id' => '137', // picked a random completed report in dev db
             'request_id' => '12345',
-            'requester_id' => '67890',
+            'requester_id' => '388',
         ]);
         // when
         $reportUrl = $this->client->requestReportUrl($requestData);
@@ -314,8 +314,8 @@ class ReportingApiClientTest extends TestCase
         // 2 reports each - 1 with minimal and 1 with maximal filters
         foreach ($expectedReportNames as $expectedReportName) {
             $actualCount = $responseData->jobs
-                ->toCollection()
-                ->filter(fn($job) => $job->report_name->value == $expectedReportName);
+            ->toCollection()
+            ->filter(fn($job) => $job->report_name->value == $expectedReportName);
             $this->assertCount(2, $actualCount, "$expectedReportName:$requester_id:$startDateTime:$endDateTime");
         }
         foreach ($responseData->jobs as $job) {

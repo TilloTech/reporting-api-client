@@ -140,7 +140,7 @@ trait ProvidesReportRequestHelpers
                     ReportName::finance_sales_reconciliation()->value,
                     ReportName::finance_in_flight_sales_transactions()->value
                 ],
-                FinanceSalesReconciliationHelper::class,
+                FinanceSalesReconciliationHelper::class
             ],
             'bh-agency' => [
                 ReportHelper::TEST_DOUBLE_BH_AGENCY_REQUESTER_ID,
