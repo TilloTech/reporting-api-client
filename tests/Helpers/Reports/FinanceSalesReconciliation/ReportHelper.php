@@ -21,7 +21,7 @@ class ReportHelper extends AbstractReportHelper
             'filters' => $this->spoofJobFiltersMinimal(),
             'formatting' => FormattingData::from([
                 'localisation' => $this->localisation(),
-                'column_flags' => $this->columnFlagsOff()
+                'column_flags' => null
             ]),
             'file_extension' => 'csv',
             'request_id' => $this->uuid,
@@ -36,7 +36,7 @@ class ReportHelper extends AbstractReportHelper
             'filters' => $this->spoofJobFiltersMaximal(),
             'formatting' => FormattingData::from([
                 'localisation' => $this->localisation(),
-                'column_flags' => $this->columnFlagsOn()
+                'column_flags' => null
             ]),
             'file_extension' => 'csv',
             'request_id' => $this->uuid,

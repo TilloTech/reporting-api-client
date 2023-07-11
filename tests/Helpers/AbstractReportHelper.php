@@ -5,7 +5,6 @@ namespace Tillo\ReportingApiClient\Tests\Helpers;
 
 use Faker\Provider\Uuid;
 use JetBrains\PhpStorm\ArrayShape;
-use Tillo\ReportingApiClient\Data\Formatting\ColumnFlagsData;
 use Tillo\ReportingApiClient\Data\Formatting\LocalisationData;
 use Tillo\ReportingApiClient\Data\Reports\RangedFilterData;
 use Tillo\ReportingApiClient\Data\Requests\ReportingJobRequestData;
@@ -66,24 +65,6 @@ abstract class AbstractReportHelper implements ReportHelper
             'timezone' => 'Europe/London',
             'date_format' => 'Y/m/d',
             'number_format' => ',.'
-        ]);
-    }
-
-    protected function columnFlagsOff(): ColumnFlagsData
-    {
-        return ColumnFlagsData::from([
-            'has_commercial_role' => false,
-            'has_sectors' => false,
-            'has_tags' => false
-        ]);
-    }
-
-    protected function columnFlagsOn(): ColumnFlagsData
-    {
-        return ColumnFlagsData::from([
-            'has_commercial_role' => true,
-            'has_sectors' => true,
-            'has_tags' => true
         ]);
     }
 

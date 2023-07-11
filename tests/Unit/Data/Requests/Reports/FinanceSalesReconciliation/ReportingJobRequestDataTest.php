@@ -62,11 +62,7 @@ class ReportingJobRequestDataTest extends TestCase
                     'date_format' => 'Y/m/d',
                     'number_format' => ',.'
                 ],
-                'column_flags' => [
-                    'has_commercial_role' => false,
-                    'has_sectors' => false,
-                    'has_tags' => false
-                ],
+                'column_flags' => null,
             ],
             'requester_id' => ReportHelper::TEST_DOUBLE_MH_FINANCE_REQUESTER_ID
         ];
@@ -120,11 +116,7 @@ class ReportingJobRequestDataTest extends TestCase
                     'date_format' => 'Y/m/d',
                     'number_format' => ',.'
                 ],
-                'column_flags' => [
-                    'has_commercial_role' => true,
-                    'has_sectors' => true,
-                    'has_tags' => true
-                ],
+                'column_flags' => null,
             ],
             'requester_id' => ReportHelper::TEST_DOUBLE_MH_FINANCE_REQUESTER_ID
         ];

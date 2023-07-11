@@ -270,7 +270,7 @@ class ReportingApiClientTest extends TestCase
 
     /**
      * @test
-     * @group integration
+     * @group api-contract
      */
     public function request_report_url(): void
     {

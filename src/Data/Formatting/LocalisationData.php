@@ -11,7 +11,6 @@ class LocalisationData extends Data
         public string $timezone,
         public string $date_format,
         public string $number_format
-    )
-    {
+    ) {
     }
 }

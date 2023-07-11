@@ -8,13 +8,12 @@ return [
     // Values : true = deliver named api report, false = deliver legacy report
     'reports' => [
         'finance-sales-reconciliation' => env('REPORTING_API_FINANCE_SALES_RECONCILIATION_ENABLED', false),
-        'partner-sales-history-detail' => env('REPORTING_API_PARTNER_SALES_HISTORY_DETAIL_ENABLED', false),
-        'partner-sales-history-summary' => env('REPORTING_API_PARTNER_SALES_HISTORY_SUMMARY_ENABLED', false),
+        'finance-in-flight-sales-transactions' => env('REPORTING_API_FINANCE_IN_FLIGHT_SALES_TRANSACTIONS_ENABLED', false),
         'agency-sales-history' => env('REPORTING_API_AGENCY_SALES_HISTORY_ENABLED', false),
         'brand-company-sales-history' => env('REPORTING_API_BRAND_COMPANY_SALES_HISTORY_ENABLED', false),
         'brand-sales-history' => env('REPORTING_API_BRAND_SALES_HISTORY_ENABLED', false),
-        'brand-transfer-history' => env('REPORTING_API_BRAND_TRANSFER_HISTORY_ENABLED', false),
-        'finance-in-flight-sales-transactions' => env('REPORTING_API_FINANCE_IN_FLIGHT_SALES_TRANSACTIONS_ENABLED', false),
+        'partner-sales-history-detail' => env('REPORTING_API_PARTNER_SALES_HISTORY_DETAIL_ENABLED', false),
+        'partner-sales-history-summary' => env('REPORTING_API_PARTNER_SALES_HISTORY_SUMMARY_ENABLED', false),
     ],
     'status-updates-queue' => env('REPORTING_API_STATUS_UPDATES_QUEUE', 'events-core'),
     // feature flag for sending comparisons

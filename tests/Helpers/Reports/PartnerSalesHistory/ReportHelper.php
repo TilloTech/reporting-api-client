@@ -22,11 +22,11 @@ class ReportHelper extends AbstractReportHelper
             'filters' => $this->spoofJobFiltersMinimal(),
             'formatting' => FormattingData::from([
                 'localisation' => $this->localisation(),
-                'column_flags' => $this->columnFlagsOff()
+                'column_flags' => null
             ]),
             'file_extension' => 'csv',
             'request_id' => $this->uuid,
-            'requester_id' => self::TEST_DOUBLE_MH_FINANCE_REQUESTER_ID
+            'requester_id' => self::TEST_DOUBLE_PH_PARTNER_REQUESTER_ID
         ]);
     }
 
@@ -37,11 +37,11 @@ class ReportHelper extends AbstractReportHelper
             'filters' => $this->spoofJobFiltersMaximal(),
             'formatting' => FormattingData::from([
                 'localisation' => $this->localisation(),
-                'column_flags' => $this->columnFlagsOn()
+                'column_flags' => null
             ]),
             'file_extension' => 'csv',
             'request_id' => $this->uuid,
-            'requester_id' => self::TEST_DOUBLE_MH_FINANCE_REQUESTER_ID
+            'requester_id' => self::TEST_DOUBLE_PH_PARTNER_REQUESTER_ID
         ]);
     }
 

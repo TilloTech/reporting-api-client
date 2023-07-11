@@ -5,10 +5,12 @@ namespace Tillo\ReportingApiClient\Tests\Helpers\Reports\BrandSalesHistory;
 
 use Exception;
 use Tillo\ReportingApiClient\Data\Formatting\FormattingData;
+use Tillo\ReportingApiClient\Data\Reports\BrandSalesHistory\ColumnFlagsData;
 use Tillo\ReportingApiClient\Data\Requests\ReportingJobRequestData;
 use Tillo\ReportingApiClient\Enums\FinancialRelationship;
 use Tillo\ReportingApiClient\Enums\ReportName;
 use Tillo\ReportingApiClient\Enums\TransactionType;
+use Tillo\ReportingApiClient\Interfaces\ColumnFlagsDataInterface;
 use Tillo\ReportingApiClient\Interfaces\FilterDataInterface;
 use Tillo\ReportingApiClient\Data\Reports\BrandSalesHistory\BrandCompanyFilterData;
 use Tillo\ReportingApiClient\Data\Reports\BrandSalesHistory\BrandFilterData;
@@ -18,6 +20,12 @@ class ReportHelper extends AbstractReportHelper
 {
     public function spoofJobRequestMinimal(): ReportingJobRequestData
     {
+
+        $formattingData = FormattingData::from([
+            'localisation' => $this->localisation(),
+            'column_flags' => $this->columnFlags(false)
+        ]);
+        $filters = $this->spoofJobFiltersMinimal();
         $requester_id = match ($this->reportName->value) {
             ReportName::agency_sales_history()->value => self::TEST_DOUBLE_BH_AGENCY_REQUESTER_ID,
             ReportName::brand_company_sales_history()->value => self::TEST_DOUBLE_BH_BRAND_COMPANY_REQUESTER_ID,
@@ -26,11 +34,8 @@ class ReportHelper extends AbstractReportHelper
         };
         return ReportingJobRequestData::from([
             'report_name' => $this->reportName,
-            'filters' => $this->spoofJobFiltersMinimal(),
-            'formatting' => FormattingData::from([
-                'localisation' => $this->localisation(),
-                'column_flags' => $this->columnFlagsOff()
-            ]),
+            'filters' => $filters,
+            'formatting' => $formattingData,
             'file_extension' => 'csv',
             'request_id' => $this->uuid,
             'requester_id' => $requester_id
@@ -50,7 +55,7 @@ class ReportHelper extends AbstractReportHelper
             'filters' => $this->spoofJobFiltersMaximal(),
             'formatting' => FormattingData::from([
                 'localisation' => $this->localisation(),
-                'column_flags' => $this->columnFlagsOn()
+                'column_flags' => $this->columnFlags()
             ]),
             'file_extension' => 'csv',
             'request_id' => $this->uuid,
@@ -58,7 +63,8 @@ class ReportHelper extends AbstractReportHelper
         ]);
     }
 
-    public function spoofJobFiltersMinimal(): FilterDataInterface {
+    public function spoofJobFiltersMinimal(): FilterDataInterface
+    {
         switch ($this->reportName->value) {
             case ReportName::agency_sales_history()->value :
                 $class = BrandCompanyFilterData::class;
@@ -134,5 +140,12 @@ class ReportHelper extends AbstractReportHelper
         }
         $common['brand'] = 'brand';
         return $common;
+    }
+
+    public function columnFlags(bool $enabled = true): ColumnFlagsDataInterface
+    {
+        return ColumnFlagsData::from([
+            'has_commercial_role' => $enabled,
+        ]);
     }
 }
