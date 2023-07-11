@@ -314,8 +314,8 @@ class ReportingApiClientTest extends TestCase
         // 2 reports each - 1 with minimal and 1 with maximal filters
         foreach ($expectedReportNames as $expectedReportName) {
             $actualCount = $responseData->jobs
-            ->toCollection()
-            ->filter(fn($job) => $job->report_name->value == $expectedReportName);
+                ->toCollection()
+                ->filter(fn($job) => $job->report_name->value == $expectedReportName);
             $this->assertCount(2, $actualCount, "$expectedReportName:$requester_id:$startDateTime:$endDateTime");
         }
         foreach ($responseData->jobs as $job) {
