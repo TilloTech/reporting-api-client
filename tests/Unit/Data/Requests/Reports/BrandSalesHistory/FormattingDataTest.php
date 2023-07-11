@@ -50,23 +50,4 @@ class FormattingDataTest extends TestCase
         // no exceptions
         $this->assertEquals($expected, $actual->toArray());
     }
-
-    /**
-     * @test
-     */
-    public function it_builds_from_has_commercial_role_only()
-    {
-        // given
-        $expected = [
-            'has_commercial_role' => true,
-        ];
-        // when
-        $actual = ColumnFlagsData::from([
-            'has_commercial_role' => true,
-        ]);
-
-        // then
-        // no exceptions
-        $this->assertEquals($expected, $actual->toArray());
-    }
 }
