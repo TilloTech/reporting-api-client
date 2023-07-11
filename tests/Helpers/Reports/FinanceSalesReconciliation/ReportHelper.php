@@ -20,7 +20,7 @@ class ReportHelper extends AbstractReportHelper
             'report_name' => $this->reportName,
             'filters' => $this->spoofJobFiltersMinimal(),
             'formatting' => FormattingData::from([
-                'localisation' => $this->localisation(),
+                'localisation' => $this->spoofLocalisation(),
                 'column_flags' => null
             ]),
             'file_extension' => 'csv',
@@ -35,7 +35,7 @@ class ReportHelper extends AbstractReportHelper
             'report_name' => $this->reportName,
             'filters' => $this->spoofJobFiltersMaximal(),
             'formatting' => FormattingData::from([
-                'localisation' => $this->localisation(),
+                'localisation' => $this->spoofLocalisation(),
                 'column_flags' => null
             ]),
             'file_extension' => 'csv',

@@ -32,7 +32,7 @@ class FormattingDataTest extends TestCase
     {
         // given
         $helper = new ReportHelper(ReportName::brand_sales_history());
-        $localisation = $helper->localisation();
+        $localisation = $helper->spoofLocalisation();
         $columnFlags = null;
         $expected = [
             'localisation' => $localisation->toArray(),

@@ -59,7 +59,7 @@ interface ReportHelper
         string $endDateTime = self::TEST_DOUBLE_MH_FINANCE_END_DATE_TIME
     ): array;
 
-    public function localisation(): LocalisationData;
+    public function spoofLocalisation(): LocalisationData;
 
     /**
      * This spoofs response dto for a client having requested a reporting job

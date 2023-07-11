@@ -59,7 +59,7 @@ abstract class AbstractReportHelper implements ReportHelper
         ];
     }
 
-    public function localisation(): LocalisationData
+    public function spoofLocalisation(): LocalisationData
     {
         return LocalisationData::from([
             'timezone' => 'Europe/London',

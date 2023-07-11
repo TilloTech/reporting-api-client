@@ -5,7 +5,6 @@ namespace Tillo\ReportingApiClient\Tests\Unit\Data\Requests\Reports\BrandSalesHi
 use Orchestra\Testbench\TestCase;
 use Spatie\LaravelData\LaravelDataServiceProvider;
 use Tillo\ReportingApiClient\Data\Formatting\FormattingData;
-use Tillo\ReportingApiClient\Data\Reports\BrandSalesHistory\ColumnFlagsData;
 use Tillo\ReportingApiClient\Enums\ReportName;
 use Tillo\ReportingApiClient\Tests\Helpers\ConfiguresData;
 use Tillo\ReportingApiClient\Tests\Helpers\Reports\BrandSalesHistory\ReportHelper;
@@ -33,8 +32,8 @@ class FormattingDataTest extends TestCase
     {
         // given
         $helper = new ReportHelper(ReportName::brand_sales_history());
-        $localisation = $helper->localisation();
-        $columnFlags = $helper->columnFlags();
+        $localisation = $helper->spoofLocalisation();
+        $columnFlags = $helper->spoofColumnFlags();
         $expected = [
             'localisation' => $localisation->toArray(),
             'column_flags' => $columnFlags->toArray()

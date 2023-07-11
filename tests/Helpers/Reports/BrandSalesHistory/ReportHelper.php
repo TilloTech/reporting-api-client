@@ -22,8 +22,8 @@ class ReportHelper extends AbstractReportHelper
     {
 
         $formattingData = FormattingData::from([
-            'localisation' => $this->localisation(),
-            'column_flags' => $this->columnFlags(false)
+            'localisation' => $this->spoofLocalisation(),
+            'column_flags' => $this->spoofColumnFlags(false)
         ]);
         $filters = $this->spoofJobFiltersMinimal();
         $requester_id = match ($this->reportName->value) {
@@ -54,8 +54,8 @@ class ReportHelper extends AbstractReportHelper
             'report_name' => $this->reportName,
             'filters' => $this->spoofJobFiltersMaximal(),
             'formatting' => FormattingData::from([
-                'localisation' => $this->localisation(),
-                'column_flags' => $this->columnFlags()
+                'localisation' => $this->spoofLocalisation(),
+                'column_flags' => $this->spoofColumnFlags()
             ]),
             'file_extension' => 'csv',
             'request_id' => $this->uuid,
@@ -142,7 +142,7 @@ class ReportHelper extends AbstractReportHelper
         return $common;
     }
 
-    public function columnFlags(bool $enabled = true): ColumnFlagsDataInterface
+    public function spoofColumnFlags(bool $enabled = true): ColumnFlagsDataInterface
     {
         return ColumnFlagsData::from([
             'has_commercial_role' => $enabled,
