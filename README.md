@@ -32,18 +32,16 @@ Reporting Service API https://teamtillo.atlassian.net/wiki/spaces/REP/pages/2255
 
 # Testing
 
-- a Dockerfile is provided for dev/testing in a container
-- adjust your test config to point to your local reporting service API
-  - e.g. (http://host.docker.internal:8000 or localhost..)
-  - either 
-    - make a local phpunit.xml copy
-    
-        ```copy phpunit.xml.dist phpunit.xml ```
-    - then change the default value in phpunit.xml
-    
-       ```<env name="REPORTING_API_URL" value="your_url" />```
-  - or change your local REPORTING_API_URL env var to your_url 
-- run test suite
+A Dockerfile is provided for dev/testing in a container. To test using a local reporting service API, the Reporting Service Client config API URL must be adjusted, e.g. (http://host.docker.internal:8000 or localhost..)
+1. Make a local phpunit.xml copy by executing the command in the top level directory
+
+   ```cp phpunit.xml.dist phpunit.xml ```
+
+2. Change the value of `REPORTING_API_URL` in the `phpunit.xml` file
+
+   ```<env name="REPORTING_API_URL" value="{API_URL}" />```
+
+Execute the following commands to run the test suite
 
 ```
 docker-compose up --build -d
