@@ -4,9 +4,13 @@ A Dockerfile is provided for dev/testing in a container
 
 ## Testing
 - adjust your test config to point to your local reporting service API
-  - either change the default value in phpunit.xml
-  - or change the REPORTING_API_URL env var to your url 
   - e.g. (http://host.docker.internal:8000 or localhost..)
+  - either
+    - copy phpunit.xml.dist to your own local phpunit.xml
+    - change the default value in phpunit.xml
+    - \<env name="REPORTING_API_URL" value="your_url" />
+  - or change your local REPORTING_API_URL env var to your_url 
+  
 - docker-compose up --build -d
 - docker-compose exec reporting-api-client.package bash
 - composer install
