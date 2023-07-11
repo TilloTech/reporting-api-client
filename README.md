@@ -1,32 +1,6 @@
-# Development / Testing
-
-A Dockerfile is provided for dev/testing in a container
-
-## Testing
-- adjust your test config to point to your local reporting service API
-  - e.g. (http://host.docker.internal:8000 or localhost..)
-  - either
-    - copy phpunit.xml.dist to your own local phpunit.xml
-    - change the default value in phpunit.xml
-    - \<env name="REPORTING_API_URL" value="your_url" />
-  - or change your local REPORTING_API_URL env var to your_url 
-  
-- docker-compose up --build -d
-- docker-compose exec reporting-api-client.package bash
-- composer install
-- composer test --group api-contract
-
-## Once the work is merged into `master`
-- The minor version will need to be stepped up
-  - checkout to the master branch
-  - `git tag` to list all tags
-  - `git tag v1.x` to add a new tag version, where x is the next minor version number
-  - `git push origin v1.x` x will need to be replaced with the actual number
-
-
 # Installation
 The Reporting Api Client package should be installed via [Composer](http://getcomposer.org/doc/00-intro.md).  
-To get the latest package version, add the repository in your composer.json 
+To get the latest package version, add the repository in your composer.json
 
 ```json
 "repositories": [
@@ -56,7 +30,29 @@ This will create the `config/reporting-api-client.php` and `config/data` configu
 # API endpoints
 Reporting Service API https://teamtillo.atlassian.net/wiki/spaces/REP/pages/2255519825/API+documentation
 
-# Usage
+# Testing
+
+- a Dockerfile is provided for dev/testing in a container
+- adjust your test config to point to your local reporting service API
+  - e.g. (http://host.docker.internal:8000 or localhost..)
+  - either 
+    - make a local phpunit.xml copy
+    
+        ```copy phpunit.xml.dist phpunit.xml ```
+    - then change the default value in phpunit.xml
+    
+       ```<env name="REPORTING_API_URL" value="your_url" />```
+  - or change your local REPORTING_API_URL env var to your_url 
+- run test suite
+
+```
+docker-compose up --build -d
+docker-compose exec reporting-api-client.package bash
+composer install
+composer test --group api-contract
+```
+
+# Development
 Following these steps to accommodate a new report provided by the API.
 - Note: report variants may share classes eg FilterData, Helpers, Enums
 
@@ -69,3 +65,10 @@ Following these steps to accommodate a new report provided by the API.
 ### tests
 - add a Helper class which provides both a minimal and maximal query request for tests
 - add a Unit test for the new report request data
+
+## Versioning
+- Once the work is merged into `master`, the minor version will need to be stepped up
+  - `checkout master` branch
+  - `git tag` to list all tags
+  - `git tag v1.x` to add a new tag version, where x is the next minor version number
+  - `git push origin v1.x` x will need to be replaced with the actual number
