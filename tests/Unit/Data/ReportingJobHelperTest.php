@@ -57,7 +57,7 @@ class ReportingJobHelperTest extends TestCase
         string $requester_id,
         string $startDateTime,
         string $endDateTime,
-        array  $reportNames,
+        array $reportNames,
         string $helperClass
     ) {
         foreach ($reportNames as $reportName) {
