@@ -46,6 +46,7 @@ Execute the following commands to run the test suite
 ```
 docker-compose up --build -d
 docker-compose exec reporting-api-client.package bash
+composer install
 ./vendor/bin/phpunit --group api-contract
 ```
 
