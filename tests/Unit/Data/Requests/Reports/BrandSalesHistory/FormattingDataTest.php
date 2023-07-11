@@ -37,10 +37,9 @@ class FormattingDataTest extends TestCase
         $columnFlags = $helper->columnFlags();
         $expected = [
             'localisation' => $localisation->toArray(),
-            'column_flags' => [
-                'has_commercial_role' => true,
-            ]
+            'column_flags' => $columnFlags->toArray()
         ];
+
         // when
         $actual = FormattingData::from([
             'localisation' => $localisation,
