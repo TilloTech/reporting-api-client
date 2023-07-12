@@ -29,8 +29,6 @@ class FilterData extends RangedFilterData
         /* @var  FinancialRelationship[]|null $financial_relationships type-safety NOT automatically enforced */
         public array|null                 $financial_relationships,
 
-        public string|null                $search_field,
-
         #[WithCast(SaleStatusCast::class)]
         public SaleStatus|null            $status,
 

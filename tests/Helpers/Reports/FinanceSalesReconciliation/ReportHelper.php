@@ -88,7 +88,6 @@ class ReportHelper extends AbstractReportHelper
                 FinancialRelationship::reward_cloud_monies_on_account(),
                 FinancialRelationship::reward_cloud_credit()
             ],
-            'search_field' => 'search_field',
             'status' => SaleStatus::success(),
             'transaction_types' => [
                 TransactionType::digital_issuance(),
