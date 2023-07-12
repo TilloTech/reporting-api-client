@@ -1,10 +1,10 @@
 <?php
 
-namespace Tillo\ReportingApiClient\Tests\Unit\Data\Requests;
+namespace Tillo\ReportingApiClient\Tests\Unit\Data\Requests\Reports\BrandSalesHistory;
 
 use Orchestra\Testbench\TestCase;
 use Spatie\LaravelData\LaravelDataServiceProvider;
-use Tillo\ReportingApiClient\Data\Formatting\ColumnFlagsData;
+use Tillo\ReportingApiClient\Data\Reports\BrandSalesHistory\ColumnFlagsData;
 use Tillo\ReportingApiClient\Tests\Helpers\ConfiguresData;
 
 class ColumnFlagsDataTest extends TestCase
@@ -31,31 +31,6 @@ class ColumnFlagsDataTest extends TestCase
         // given
         $expected = [
             'has_commercial_role' => true,
-            'has_sectors' => true,
-            'has_tags' => true
-        ];
-        // when
-        $actual = ColumnFlagsData::from([
-            'has_commercial_role' => true,
-            'has_sectors' => true,
-            'has_tags' => true
-        ]);
-
-        // then
-        // no exceptions
-        $this->assertEquals($expected, $actual->toArray());
-    }
-
-    /**
-     * @test
-     */
-    public function it_builds_from_has_commercial_role_only()
-    {
-        // given
-        $expected = [
-            'has_commercial_role' => true,
-            'has_sectors' => null,
-            'has_tags' => null
         ];
         // when
         $actual = ColumnFlagsData::from([
@@ -66,4 +41,5 @@ class ColumnFlagsDataTest extends TestCase
         // no exceptions
         $this->assertEquals($expected, $actual->toArray());
     }
+
 }

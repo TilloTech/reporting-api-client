@@ -1,10 +1,9 @@
 <?php
 
-namespace Tillo\ReportingApiClient\Tests\Unit\Data\Requests;
+namespace Tillo\ReportingApiClient\Tests\Unit\Data\Requests\Reports\BrandSalesHistory;
 
 use Orchestra\Testbench\TestCase;
 use Spatie\LaravelData\LaravelDataServiceProvider;
-use Tillo\ReportingApiClient\Data\Formatting\ColumnFlagsData;
 use Tillo\ReportingApiClient\Data\Formatting\FormattingData;
 use Tillo\ReportingApiClient\Enums\ReportName;
 use Tillo\ReportingApiClient\Tests\Helpers\ConfiguresData;
@@ -33,45 +32,17 @@ class FormattingDataTest extends TestCase
     {
         // given
         $helper = new ReportHelper(ReportName::brand_sales_history());
-        $localisation = $helper->localisation();
-        $columnFlags = ColumnFlagsData::from([
-            'has_commercial_role' => true,
-            'has_sectors' => true,
-            'has_tags' => true
-        ]);
+        $localisation = $helper->spoofLocalisation();
+        $columnFlags = $helper->spoofColumnFlags();
         $expected = [
             'localisation' => $localisation->toArray(),
-            'column_flags' => [
-                'has_commercial_role' => true,
-                'has_sectors' => true,
-                'has_tags' => true
-            ]
+            'column_flags' => $columnFlags->toArray()
         ];
+
         // when
         $actual = FormattingData::from([
             'localisation' => $localisation,
             'column_flags' => $columnFlags,
-        ]);
-
-        // then
-        // no exceptions
-        $this->assertEquals($expected, $actual->toArray());
-    }
-
-    /**
-     * @test
-     */
-    public function it_builds_from_has_commercial_role_only()
-    {
-        // given
-        $expected = [
-            'has_commercial_role' => true,
-            'has_sectors' => null,
-            'has_tags' => null
-        ];
-        // when
-        $actual = ColumnFlagsData::from([
-            'has_commercial_role' => true,
         ]);
 
         // then

@@ -20,8 +20,8 @@ class ReportHelper extends AbstractReportHelper
             'report_name' => $this->reportName,
             'filters' => $this->spoofJobFiltersMinimal(),
             'formatting' => FormattingData::from([
-                'localisation' => $this->localisation(),
-                'column_flags' => $this->columnFlagsOff()
+                'localisation' => $this->spoofLocalisation(),
+                'column_flags' => null
             ]),
             'file_extension' => 'csv',
             'request_id' => $this->uuid,
@@ -35,8 +35,8 @@ class ReportHelper extends AbstractReportHelper
             'report_name' => $this->reportName,
             'filters' => $this->spoofJobFiltersMaximal(),
             'formatting' => FormattingData::from([
-                'localisation' => $this->localisation(),
-                'column_flags' => $this->columnFlagsOn()
+                'localisation' => $this->spoofLocalisation(),
+                'column_flags' => null
             ]),
             'file_extension' => 'csv',
             'request_id' => $this->uuid,
@@ -88,7 +88,6 @@ class ReportHelper extends AbstractReportHelper
                 FinancialRelationship::reward_cloud_monies_on_account(),
                 FinancialRelationship::reward_cloud_credit()
             ],
-            'search_field' => 'search_field',
             'status' => SaleStatus::success(),
             'transaction_types' => [
                 TransactionType::digital_issuance(),

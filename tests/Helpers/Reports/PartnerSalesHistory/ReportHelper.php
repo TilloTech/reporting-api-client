@@ -21,12 +21,12 @@ class ReportHelper extends AbstractReportHelper
             'report_name' => $this->reportName,
             'filters' => $this->spoofJobFiltersMinimal(),
             'formatting' => FormattingData::from([
-                'localisation' => $this->localisation(),
-                'column_flags' => $this->columnFlagsOff()
+                'localisation' => $this->spoofLocalisation(),
+                'column_flags' => null
             ]),
             'file_extension' => 'csv',
             'request_id' => $this->uuid,
-            'requester_id' => self::TEST_DOUBLE_MH_FINANCE_REQUESTER_ID
+            'requester_id' => self::TEST_DOUBLE_PH_PARTNER_REQUESTER_ID
         ]);
     }
 
@@ -36,12 +36,12 @@ class ReportHelper extends AbstractReportHelper
             'report_name' => $this->reportName,
             'filters' => $this->spoofJobFiltersMaximal(),
             'formatting' => FormattingData::from([
-                'localisation' => $this->localisation(),
-                'column_flags' => $this->columnFlagsOn()
+                'localisation' => $this->spoofLocalisation(),
+                'column_flags' => null
             ]),
             'file_extension' => 'csv',
             'request_id' => $this->uuid,
-            'requester_id' => self::TEST_DOUBLE_MH_FINANCE_REQUESTER_ID
+            'requester_id' => self::TEST_DOUBLE_PH_PARTNER_REQUESTER_ID
         ]);
     }
 

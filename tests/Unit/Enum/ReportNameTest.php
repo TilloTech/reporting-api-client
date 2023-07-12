@@ -18,13 +18,12 @@ class ReportNameTest extends TestCase
       {
           return [
               ['finance-sales-reconciliation'],
-              ['partner-sales-history-detail'],
-              ['partner-sales-history-summary'],
+              ['finance-in-flight-sales-transactions'],
               ['agency-sales-history'],
               ['brand-company-sales-history'],
               ['brand-sales-history'],
-              ['brand-transfer-history'],
-              ['finance-in-flight-sales-transactions'],
+              ['partner-sales-history-detail'],
+              ['partner-sales-history-summary'],
           ];
       }
 }

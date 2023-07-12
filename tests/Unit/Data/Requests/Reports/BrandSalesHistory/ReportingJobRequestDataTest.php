@@ -61,8 +61,6 @@ class ReportingJobRequestDataTest extends TestCase
                 ],
                 'column_flags' => [
                     'has_commercial_role' => false,
-                    'has_sectors' => false,
-                    'has_tags' => false
                 ],
             ],
             'requester_id' => $userId
@@ -121,8 +119,6 @@ class ReportingJobRequestDataTest extends TestCase
                 ],
                 'column_flags' => [
                     'has_commercial_role' => true,
-                    'has_sectors' => true,
-                    'has_tags' => true
                 ],
             ],
             'requester_id' => $userId

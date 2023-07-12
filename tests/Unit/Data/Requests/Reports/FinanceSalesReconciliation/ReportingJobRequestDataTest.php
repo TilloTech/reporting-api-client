@@ -52,7 +52,6 @@ class ReportingJobRequestDataTest extends TestCase
                 'partner' => null,
                 'processor' => null,
                 'financial_relationships' => null,
-                'search_field' => null,
                 'status' => null,
                 'transaction_types' => null
             ],
@@ -62,11 +61,7 @@ class ReportingJobRequestDataTest extends TestCase
                     'date_format' => 'Y/m/d',
                     'number_format' => ',.'
                 ],
-                'column_flags' => [
-                    'has_commercial_role' => false,
-                    'has_sectors' => false,
-                    'has_tags' => false
-                ],
+                'column_flags' => null,
             ],
             'requester_id' => ReportHelper::TEST_DOUBLE_MH_FINANCE_REQUESTER_ID
         ];
@@ -106,7 +101,6 @@ class ReportingJobRequestDataTest extends TestCase
                     'reward-cloud-monies-on-account',
                     'reward-cloud-credit'
                 ],
-                'search_field' => 'search_field',
                 'status' => 'success',
                 'transaction_types' => [
                     'digital_issuance',
@@ -120,11 +114,7 @@ class ReportingJobRequestDataTest extends TestCase
                     'date_format' => 'Y/m/d',
                     'number_format' => ',.'
                 ],
-                'column_flags' => [
-                    'has_commercial_role' => true,
-                    'has_sectors' => true,
-                    'has_tags' => true
-                ],
+                'column_flags' => null,
             ],
             'requester_id' => ReportHelper::TEST_DOUBLE_MH_FINANCE_REQUESTER_ID
         ];
