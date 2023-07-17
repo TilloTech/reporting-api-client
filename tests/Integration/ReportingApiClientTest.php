@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace Tillo\ReportingApiClient\Tests\Integration;
 
 use Carbon\Carbon;
+use Illuminate\Foundation\Testing\WithFaker;
 use Illuminate\Http\Client\RequestException;
 use Illuminate\Support\Facades\Http;
 use Orchestra\Testbench\TestCase;
@@ -13,11 +14,13 @@ use Tillo\ReportingApiClient\Data\Requests\ListRequestedReportsRequestData;
 use Tillo\ReportingApiClient\Data\Requests\RequestReportUrlRequestData;
 use Tillo\ReportingApiClient\Data\Responses\ListRequestedReportsResponseData;
 use Tillo\ReportingApiClient\Data\Responses\ReportingJobResponseData;
+use Tillo\ReportingApiClient\Enums\ReportName;
 use Tillo\ReportingApiClient\ReportingApiClient;
 use Tillo\ReportingApiClient\ReportingApiClientException;
 use Tillo\ReportingApiClient\ReportingApiClientServiceProvider;
 use Tillo\ReportingApiClient\Tests\Helpers\ConfiguresData;
 use Tillo\ReportingApiClient\Tests\Helpers\ProvidesReportRequestHelpers;
+use Tillo\ReportingApiClient\Tests\Helpers\ReportHelper;
 
 /**
  * @covers \Tillo\ReportingApiClient\ReportingApiClient
@@ -27,6 +30,7 @@ class ReportingApiClientTest extends TestCase
 {
     use ConfiguresData;
     use ProvidesReportRequestHelpers;
+    use WithFaker;
 
     protected ReportingApiClient $client;
 
@@ -161,7 +165,7 @@ class ReportingApiClientTest extends TestCase
         // fake a request
         $requestData = RequestReportUrlRequestData::from([
             'job_id' => '0',
-            'request_id' => '12345',
+            'request_id' => $this->faker->uuid,
             'requester_id' => '67890',
         ]);
 
@@ -277,7 +281,7 @@ class ReportingApiClientTest extends TestCase
         // given
         $requestData = RequestReportUrlRequestData::from([
             'job_id' => '137', // picked a random completed report in dev db
-            'request_id' => '12345',
+            'request_id' => $this->faker->uuid,
             'requester_id' => '388',
         ]);
         // when
@@ -292,20 +296,20 @@ class ReportingApiClientTest extends TestCase
      * @group integration
      * @dataProvider hubUserReportRequestHelperProvider
      */
-    public function list_requested_reports(
+    public function it_lists_requested_reports_in_default_desc_sort_order(
         string $requester_id,
         string $startDateTime,
         string $endDateTime,
         array  $expectedReportNames
     ): void {
         // given
-        // provided data
         $requestData = ListRequestedReportsRequestData::from([
             'start_datetime' => $startDateTime,
             'end_datetime' => $endDateTime,
-            'request_id' => '12345',
+            'request_id' => $this->faker->uuid,
             'requester_id' => $requester_id,
         ]);
+
         // when
         $responseData = $this->client->listRequestedReports($requestData);
 
@@ -321,7 +325,56 @@ class ReportingApiClientTest extends TestCase
         foreach ($responseData->jobs as $job) {
             $this->assertInstanceOf(RequestedReportData::class, $job);
             $this->assertContains($job->report_name->value, $expectedReportNames);
+            if (isset($prevDate)) {
+                $this->assertLessThanOrEqual($prevDate, $job->created);
+            }
+            $prevDate = $job->created;
         }
     }
 
+    /**
+     * All reports support sort order by created_at, here we test both ASC|DESC on a sample report
+     * @test
+     * @group integration
+     * @dataProvider provideSortOrder
+     */
+    public function it_lists_requested_report_in_given_sort_order(
+        string $order_by,
+        string $compareMethod
+    ): void {
+        // given
+        $requestData = ListRequestedReportsRequestData::from([
+            'start_datetime' => ReportHelper::TEST_DOUBLE_BH_BRAND_START_DATE_TIME,
+            'end_datetime' => ReportHelper::TEST_DOUBLE_BH_BRAND_END_DATE_TIME,
+            'request_id' => $this->faker->uuid,
+            'requester_id' => ReportHelper::TEST_DOUBLE_BH_BRAND_REQUESTER_ID,
+            'order_by' => $order_by
+        ]);
+
+        // when
+        $responseData = $this->client->listRequestedReports($requestData);
+
+        // then
+        $this->assertInstanceOf(ListRequestedReportsResponseData::class, $responseData);
+        // 2 reports each - 1 with minimal and 1 with maximal filters
+        $actualCount = $responseData->jobs
+            ->toCollection()
+            ->filter(fn($job) => $job->report_name->value == ReportName::brand_sales_history()->value);
+        $this->assertCount(2, $actualCount);
+
+        foreach ($responseData->jobs as $job) {
+            if (isset($prevDate)) {
+                $this->$compareMethod($prevDate, $job->created);
+            }
+            $prevDate = $job->created;
+        }
+    }
+
+    public function provideSortOrder(): array
+    {
+        return [
+            ['created_at|ASC', 'assertGreaterThanOrEqual'],
+            ['created_at|DESC', 'assertLessThanOrEqual'],
+        ];
+    }
 }

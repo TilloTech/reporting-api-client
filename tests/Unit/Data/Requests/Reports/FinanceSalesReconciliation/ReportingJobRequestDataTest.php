@@ -3,8 +3,11 @@ declare(strict_types=1);
 
 namespace Tillo\ReportingApiClient\Tests\Unit\Data\Requests\Reports\FinanceSalesReconciliation;
 
+use Illuminate\Validation\ValidationException;
 use Orchestra\Testbench\TestCase;
 use Spatie\LaravelData\LaravelDataServiceProvider;
+use Tillo\ReportingApiClient\Data\Formatting\FormattingData;
+use Tillo\ReportingApiClient\Data\Requests\ReportingJobRequestData;
 use Tillo\ReportingApiClient\Enums\ReportName;
 use Tillo\ReportingApiClient\Tests\Helpers\ConfiguresData;
 use Tillo\ReportingApiClient\Tests\Helpers\ProvidesReportRequestHelpers;
@@ -133,5 +136,37 @@ class ReportingJobRequestDataTest extends TestCase
             [ReportName::finance_sales_reconciliation()->value],
             [ReportName::finance_in_flight_sales_transactions()->value],
         ];
+    }
+
+    /**
+     * @test
+     */
+    public function it_throws_validation_error_when_request_id_is_not_a_uuid()
+    {
+        // arrange
+        $request_id = 'invalid';
+        $reportName = ReportName::finance_sales_reconciliation();
+        $helper = new FinanceReportHelper($reportName->value);
+
+        //act
+        try {
+            ReportingJobRequestData::validate([
+                'report_name' => $reportName,
+                'filters' => $helper->spoofJobFiltersMinimal(),
+                'formatting' => FormattingData::from([
+                    'localisation' => $helper->spoofLocalisation(),
+                    'column_flags' => null
+                ]),
+                'file_extension' => 'csv',
+                'request_id' => $request_id,
+                'requester_id' => ReportHelper::TEST_DOUBLE_MH_FINANCE_REQUESTER_ID
+            ]);
+        } catch (ValidationException $e) {
+            // assert
+            $this->assertSame([
+                'The request id must be a valid UUID.'
+            ], $e->validator->errors()->messages()['request_id']);
+            return;
+        }
     }
 }
