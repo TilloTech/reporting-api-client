@@ -28,7 +28,6 @@ class ListRequestedReportsRequestDataTest extends TestCase
         $this->configureData($app);
     }
 
-
     /**
      * @test
      */

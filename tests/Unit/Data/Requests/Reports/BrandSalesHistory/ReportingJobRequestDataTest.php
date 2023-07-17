@@ -196,5 +196,4 @@ class ReportingJobRequestDataTest extends TestCase
             return;
         }
     }
-
 }

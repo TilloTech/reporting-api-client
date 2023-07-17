@@ -27,7 +27,6 @@ class RequestReportUrlRequestDataTest extends TestCase
         $this->configureData($app);
     }
 
-
     /**
      * @test
      */
