@@ -17,6 +17,7 @@ use Spatie\LaravelData\Transformers\EnumTransformer;
 trait ConfiguresData
 {
     /**
+     * Packages bootstrap differently, so this method adds necessary config data to allow testing of the package
      * @param Application $app
      */
     protected function configureData(Application $app): void
