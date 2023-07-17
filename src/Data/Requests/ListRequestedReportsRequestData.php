@@ -17,7 +17,7 @@ class ListRequestedReportsRequestData extends Data
         public DateTime $start_datetime,
         public DateTime $end_datetime,
         #[In(['created_at|ASC', 'created_at|DESC'])]
-        public ?string $order_by
+        public ?string $order_by = null
     ) {
     }
 }
