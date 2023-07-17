@@ -296,7 +296,7 @@ class ReportingApiClientTest extends TestCase
      * @group integration
      * @dataProvider hubUserReportRequestHelperProvider
      */
-    public function it_lists_requested_reports_in_default_sort_order(
+    public function it_lists_requested_reports_in_default_desc_sort_order(
         string $requester_id,
         string $startDateTime,
         string $endDateTime,
@@ -325,6 +325,10 @@ class ReportingApiClientTest extends TestCase
         foreach ($responseData->jobs as $job) {
             $this->assertInstanceOf(RequestedReportData::class, $job);
             $this->assertContains($job->report_name->value, $expectedReportNames);
+            if (isset($prevDate)) {
+                $this->assertLessThanOrEqual($prevDate, $job->created);
+            }
+            $prevDate = $job->created;
         }
     }
 
