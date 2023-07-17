@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace Tillo\ReportingApiClient\Tests\Integration;
 
 use Carbon\Carbon;
+use Illuminate\Foundation\Testing\WithFaker;
 use Illuminate\Http\Client\RequestException;
 use Illuminate\Support\Facades\Http;
 use Orchestra\Testbench\TestCase;
@@ -27,6 +28,7 @@ class ReportingApiClientTest extends TestCase
 {
     use ConfiguresData;
     use ProvidesReportRequestHelpers;
+    use WithFaker;
 
     protected ReportingApiClient $client;
 
@@ -161,7 +163,7 @@ class ReportingApiClientTest extends TestCase
         // fake a request
         $requestData = RequestReportUrlRequestData::from([
             'job_id' => '0',
-            'request_id' => '12345',
+            'request_id' => $this->faker->uuid,
             'requester_id' => '67890',
         ]);
 
@@ -277,7 +279,7 @@ class ReportingApiClientTest extends TestCase
         // given
         $requestData = RequestReportUrlRequestData::from([
             'job_id' => '137', // picked a random completed report in dev db
-            'request_id' => '12345',
+            'request_id' => $this->faker->uuid,
             'requester_id' => '388',
         ]);
         // when
@@ -292,20 +294,25 @@ class ReportingApiClientTest extends TestCase
      * @group integration
      * @dataProvider hubUserReportRequestHelperProvider
      */
-    public function list_requested_reports(
+    public function it_lists_requested_reports_in_default_sort_order(
         string $requester_id,
         string $startDateTime,
         string $endDateTime,
-        array  $expectedReportNames
+        array  $expectedReportNames,
+        ?string $orderBy
     ): void {
         // given
-        // provided data
-        $requestData = ListRequestedReportsRequestData::from([
+        $data = [
             'start_datetime' => $startDateTime,
             'end_datetime' => $endDateTime,
-            'request_id' => '12345',
+            'request_id' => $this->faker->uuid,
             'requester_id' => $requester_id,
-        ]);
+        ];
+        if (!is_null($orderBy)) {
+            $data['order_by'] = $orderBy;
+        }
+        $requestData = ListRequestedReportsRequestData::from($data);
+
         // when
         $responseData = $this->client->listRequestedReports($requestData);
 

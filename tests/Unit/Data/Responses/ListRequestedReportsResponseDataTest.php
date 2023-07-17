@@ -24,7 +24,6 @@ class ListRequestedReportsResponseDataTest extends TestCase
         ];
     }
 
-
     protected function defineEnvironment($app): void
     {
         $this->configureData($app);

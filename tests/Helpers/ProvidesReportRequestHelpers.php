@@ -140,7 +140,8 @@ trait ProvidesReportRequestHelpers
                     ReportName::finance_sales_reconciliation()->value,
                     ReportName::finance_in_flight_sales_transactions()->value
                 ],
-                FinanceSalesReconciliationHelper::class
+                FinanceSalesReconciliationHelper::class,
+                null
             ],
             'bh-agency' => [
                 ReportHelper::TEST_DOUBLE_BH_AGENCY_REQUESTER_ID,
@@ -149,7 +150,8 @@ trait ProvidesReportRequestHelpers
                 [
                     ReportName::agency_sales_history()->value,
                 ],
-                BrandSalesHistoryHelper::class
+                BrandSalesHistoryHelper::class,
+                null
             ],
             'bh-brand-company' => [
                 ReportHelper::TEST_DOUBLE_BH_BRAND_COMPANY_REQUESTER_ID,
@@ -158,7 +160,8 @@ trait ProvidesReportRequestHelpers
                 [
                     ReportName::brand_company_sales_history()->value,
                 ],
-                BrandSalesHistoryHelper::class
+                BrandSalesHistoryHelper::class,
+                'created_at|ASC'
             ],
             'bh-brand' => [
                 ReportHelper::TEST_DOUBLE_BH_BRAND_REQUESTER_ID,
@@ -167,7 +170,8 @@ trait ProvidesReportRequestHelpers
                 [
                     ReportName::brand_sales_history()->value
                 ],
-                BrandSalesHistoryHelper::class
+                BrandSalesHistoryHelper::class,
+                'created_at|DESC'
             ],
         ];
     }
