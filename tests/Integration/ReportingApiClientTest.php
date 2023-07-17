@@ -358,20 +358,19 @@ class ReportingApiClientTest extends TestCase
             ->filter(fn($job) => $job->report_name->value == ReportName::brand_sales_history()->value);
         $this->assertCount(2, $actualCount);
 
-
         foreach ($responseData->jobs as $job) {
-            $this->assertInstanceOf(RequestedReportData::class, $job);
             if (isset($prevDate)) {
                 $this->$compareMethod($prevDate, $job->created);
             }
+            $prevDate = $job->created;
         }
     }
 
     public function provideSortOrder(): array
     {
         return [
-            ['created_at|ASC', 'assertGreaterThan'],
-            ['created_at|DESC', 'assertLessThan'],
+            ['created_at|ASC', 'assertGreaterThanOrEqual'],
+            ['created_at|DESC', 'assertLessThanOrEqual'],
         ];
     }
 }

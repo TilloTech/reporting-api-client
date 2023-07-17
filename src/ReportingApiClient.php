@@ -98,7 +98,8 @@ class ReportingApiClient
             'start_datetime' => $requestData->start_datetime->format($format),
             'end_datetime' => $requestData->end_datetime->format($format),
             'requester_id' => $requestData->requester_id,
-            'request_id' => $requestData->request_id
+            'request_id' => $requestData->request_id,
+            'order_by' => $requestData->order_by
         ], $requestData->request_id);
 
         try {
