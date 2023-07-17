@@ -14,11 +14,13 @@ use Tillo\ReportingApiClient\Data\Requests\ListRequestedReportsRequestData;
 use Tillo\ReportingApiClient\Data\Requests\RequestReportUrlRequestData;
 use Tillo\ReportingApiClient\Data\Responses\ListRequestedReportsResponseData;
 use Tillo\ReportingApiClient\Data\Responses\ReportingJobResponseData;
+use Tillo\ReportingApiClient\Enums\ReportName;
 use Tillo\ReportingApiClient\ReportingApiClient;
 use Tillo\ReportingApiClient\ReportingApiClientException;
 use Tillo\ReportingApiClient\ReportingApiClientServiceProvider;
 use Tillo\ReportingApiClient\Tests\Helpers\ConfiguresData;
 use Tillo\ReportingApiClient\Tests\Helpers\ProvidesReportRequestHelpers;
+use Tillo\ReportingApiClient\Tests\Helpers\ReportHelper;
 
 /**
  * @covers \Tillo\ReportingApiClient\ReportingApiClient
@@ -298,20 +300,15 @@ class ReportingApiClientTest extends TestCase
         string $requester_id,
         string $startDateTime,
         string $endDateTime,
-        array  $expectedReportNames,
-        ?string $orderBy
+        array  $expectedReportNames
     ): void {
         // given
-        $data = [
+        $requestData = ListRequestedReportsRequestData::from([
             'start_datetime' => $startDateTime,
             'end_datetime' => $endDateTime,
             'request_id' => $this->faker->uuid,
             'requester_id' => $requester_id,
-        ];
-        if (!is_null($orderBy)) {
-            $data['order_by'] = $orderBy;
-        }
-        $requestData = ListRequestedReportsRequestData::from($data);
+        ]);
 
         // when
         $responseData = $this->client->listRequestedReports($requestData);
@@ -331,4 +328,50 @@ class ReportingApiClientTest extends TestCase
         }
     }
 
+    /**
+     * All reports support sort order by created_at, here we test both ASC|DESC on a sample report
+     * @test
+     * @group integration
+     * @dataProvider provideSortOrder
+     */
+    public function it_lists_requested_report_in_given_sort_order(
+        string $order_by,
+        string $compareMethod
+    ): void {
+        // given
+        $requestData = ListRequestedReportsRequestData::from([
+            'start_datetime' => ReportHelper::TEST_DOUBLE_BH_BRAND_START_DATE_TIME,
+            'end_datetime' => ReportHelper::TEST_DOUBLE_BH_BRAND_END_DATE_TIME,
+            'request_id' => $this->faker->uuid,
+            'requester_id' => ReportHelper::TEST_DOUBLE_BH_BRAND_REQUESTER_ID,
+            'order_by' => $order_by
+        ]);
+
+        // when
+        $responseData = $this->client->listRequestedReports($requestData);
+
+        // then
+        $this->assertInstanceOf(ListRequestedReportsResponseData::class, $responseData);
+        // 2 reports each - 1 with minimal and 1 with maximal filters
+        $actualCount = $responseData->jobs
+            ->toCollection()
+            ->filter(fn($job) => $job->report_name->value == ReportName::brand_sales_history()->value);
+        $this->assertCount(2, $actualCount);
+
+
+        foreach ($responseData->jobs as $job) {
+            $this->assertInstanceOf(RequestedReportData::class, $job);
+            if (isset($prevDate)) {
+                $this->$compareMethod($prevDate, $job->created);
+            }
+        }
+    }
+
+    public function provideSortOrder(): array
+    {
+        return [
+            ['created_at|ASC', 'assertGreaterThan'],
+            ['created_at|DESC', 'assertLessThan'],
+        ];
+    }
 }
