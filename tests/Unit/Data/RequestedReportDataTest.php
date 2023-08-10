@@ -28,7 +28,7 @@ class RequestedReportDataTest extends TestCase
 
     /**
      * @test
-     * @dataProvider partnerHubIntegratedReportRequestHelperProvider
+     * @dataProvider integratedReportRequestHelperProvider
      */
     public function hydrates_from_list_requested_reports_response(string $helperClass, string $reportName)
     {

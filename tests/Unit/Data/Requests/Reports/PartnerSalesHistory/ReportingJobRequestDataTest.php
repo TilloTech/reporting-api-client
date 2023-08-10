@@ -75,7 +75,7 @@ class ReportingJobRequestDataTest extends TestCase
         $actual = $request->toArray();
 
         // then
-           $this->assertEquals($expectedPrimitiveValues, $actual);
+        $this->assertEquals($expectedPrimitiveValues, $actual);
     }
 
     /**

@@ -307,7 +307,7 @@ class ReportingApiClientTest extends TestCase
         ]);
 
         $responseData = $this->client->listRequestedReports($requestData);
-        /** @var  $job */
+
         return $responseData->jobs->toCollection()->where('status','=',ReportStatus::completed())->first();
     }
 
