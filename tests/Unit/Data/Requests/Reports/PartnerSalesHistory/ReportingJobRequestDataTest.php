@@ -1,0 +1,179 @@
+<?php
+declare(strict_types=1);
+
+namespace Tillo\ReportingApiClient\Tests\Unit\Data\Requests\Reports\PartnerSalesHistory;
+
+use Illuminate\Validation\ValidationException;
+use Orchestra\Testbench\TestCase;
+use Spatie\LaravelData\LaravelDataServiceProvider;
+use Tillo\ReportingApiClient\Data\Formatting\FormattingData;
+use Tillo\ReportingApiClient\Data\Requests\ReportingJobRequestData;
+use Tillo\ReportingApiClient\Enums\ReportName;
+use Tillo\ReportingApiClient\Tests\Helpers\AbstractReportHelper;
+use Tillo\ReportingApiClient\Tests\Helpers\ConfiguresData;
+use Tillo\ReportingApiClient\Tests\Helpers\ReportHelper;
+use Tillo\ReportingApiClient\Tests\Helpers\Reports\PartnerSalesHistory\ReportHelper as PartnerReportHelper;
+
+class ReportingJobRequestDataTest extends TestCase
+{
+    use ConfiguresData;
+
+    protected function getPackageProviders($app): array
+    {
+        return [
+            LaravelDataServiceProvider::class,
+        ];
+    }
+
+    protected function defineEnvironment($app): void
+    {
+        $this->configureData($app);
+    }
+
+    /**
+     * @test
+     * @dataProvider partnerSalesHistoryProvider
+     */
+    public function spoof_job_request_minimal_casts_and_transforms(
+        string $userId
+    ) {
+        // given
+        $reportName = $this->dataName();
+        $helper = new PartnerReportHelper($reportName);
+        $expectedPrimitiveValues = [
+            'request_id' => $helper->getUuid(),
+            'report_name' => $helper->getReportName()->value,
+            'file_extension' => 'csv',
+            'filters' => [
+                'partner_id' => "1",
+                'start_datetime' => AbstractReportHelper::fixtureStartDateTime(),
+                'end_datetime' => AbstractReportHelper::fixtureEndDateTime(),
+                'currency' => "GBP",
+                'brand' => null,
+                'discount_type' => null,
+                'financial_relationships' => null,
+                'transaction_types' => null,
+                'delivery_method' => null,
+                'sector' => null,
+                'tag' => null,
+                'order_by' => null,
+                'order_direction' => null
+            ],
+            'formatting' => [
+                'localisation' => [
+                    'timezone' => 'Europe/London',
+                    'date_format' => 'Y/m/d',
+                    'number_format' => ',.'
+                ],
+                'column_flags' => null,
+            ],
+            'requester_id' => $userId
+        ];
+        $request = $helper->spoofJobRequestMinimal();
+
+        //when
+        $actual = $request->toArray();
+
+        // then
+           $this->assertEquals($expectedPrimitiveValues, $actual);
+    }
+
+    /**
+     * @test
+     * @dataProvider partnerSalesHistoryProvider
+     */
+    public function spoof_job_request_maximal_casts_and_transforms(
+        string $userId
+    ) {
+        // given
+        $reportName = $this->dataName();
+        $helper = new PartnerReportHelper($reportName);
+        $expectedPrimitiveValues = [
+            'request_id' => $helper->getUuid(),
+            'report_name' => $helper->getReportName()->value,
+            'file_extension' => 'csv',
+            'filters' => [
+                'partner_id' => "1",
+                'start_datetime' => AbstractReportHelper::fixtureStartDateTime(),
+                'end_datetime' => AbstractReportHelper::fixtureEndDateTime(),
+                'currency' => "GBP",
+                'brand' => 'brand',
+                'discount_type' => 'standard',
+                'financial_relationships' => [
+                    'reward-cloud-monies-on-account',
+                    'reward-cloud-credit'
+                ],
+                'transaction_types' => [
+                    'digital_issuance',
+                    'cancelled_digital_issuance',
+                    'digital_cash_out'
+                ],
+                'delivery_method' => 'url',
+                'sector' => 'sector',
+                'tag' => 'tag',
+                'order_by' => 'created_at',
+                'order_direction' => 'DESC'
+            ],
+            'formatting' => [
+                'localisation' => [
+                    'timezone' => 'Europe/London',
+                    'date_format' => 'Y/m/d',
+                    'number_format' => ',.'
+                ],
+                'column_flags' => null,
+            ],
+            'requester_id' => $userId
+        ];
+        $request = $helper->spoofJobRequestMaximal();
+
+        //when
+        $actual = $request->toArray();
+
+        // then
+        $this->assertEquals($expectedPrimitiveValues, $actual);
+    }
+
+    /**
+     *  returns filter owner attribute, requester user id
+     */
+    public function partnerSalesHistoryProvider(): array
+    {
+        return [
+            ReportName::partner_sales_history_detail()->value => [
+                ReportHelper::TEST_DOUBLE_PH_PARTNER_REQUESTER_ID,
+            ],
+        ];
+    }
+
+    /**
+     * @test
+     */
+    public function it_throws_validation_error_when_request_id_is_not_a_uuid()
+    {
+        // arrange
+        $request_id = 'invalid';
+        $reportName = ReportName::partner_sales_history_detail();
+        $helper = new PartnerReportHelper($reportName->value);
+
+        //act
+        try {
+            ReportingJobRequestData::validate([
+                'report_name' => $reportName,
+                'filters' => $helper->spoofJobFiltersMinimal(),
+                'formatting' => FormattingData::from([
+                    'localisation' => $helper->spoofLocalisation(),
+                    'column_flags' => null
+                ]),
+                'file_extension' => 'csv',
+                'request_id' => $request_id,
+                'requester_id' => ReportHelper::TEST_DOUBLE_PH_PARTNER_REQUESTER_ID
+            ]);
+        } catch (ValidationException $e) {
+            // assert
+            $this->assertSame([
+                'The request id must be a valid UUID.'
+            ], $e->validator->errors()->messages()['request_id']);
+            return;
+        }
+    }
+}

@@ -8,9 +8,10 @@ use Tillo\ReportingApiClient\Data\Requests\ReportingJobRequestData;
 use Tillo\ReportingApiClient\Enums\DeliveryMethod;
 use Tillo\ReportingApiClient\Enums\DiscountType;
 use Tillo\ReportingApiClient\Enums\FinancialRelationship;
+use Tillo\ReportingApiClient\Enums\OrderDirection;
 use Tillo\ReportingApiClient\Enums\TransactionType;
 use Tillo\ReportingApiClient\Interfaces\FilterDataInterface;
-use Tillo\ReportingApiClient\Data\Reports\PartnerSalesHistory\FilterData;
+use Tillo\ReportingApiClient\Data\Requests\Reports\PartnerSalesHistory\FilterData;
 use Tillo\ReportingApiClient\Tests\Helpers\AbstractReportHelper;
 
 class ReportHelper extends AbstractReportHelper
@@ -46,12 +47,12 @@ class ReportHelper extends AbstractReportHelper
     }
 
     public function spoofJobFiltersMinimal(
-        string $startDateTime = self::TEST_DOUBLE_PH_PARTNER_START_DATE_TIME,
-        string $endDateTime = self::TEST_DOUBLE_PH_PARTNER_END_DATE_TIME
+        ?string $startDateTime = null,
+        ?string $endDateTime = null
     ): FilterDataInterface {
         return FilterData::from(array_merge(
             $this->spoofRequiredProperties(),
-            $this->spoofDateTimeRangeProperties($startDateTime, $endDateTime)
+            $this->spoofDateTimeRangeProperties()
         ));
     }
 
@@ -74,17 +75,21 @@ class ReportHelper extends AbstractReportHelper
     {
         return [
             'brand' => 'brand',
-            'delivery_method' => DeliveryMethod::url(),
             'discount_type' => DiscountType::standard(),
             'financial_relationships' => [
                 FinancialRelationship::reward_cloud_monies_on_account(),
                 FinancialRelationship::reward_cloud_credit()
             ],
+            'transaction_types' => [
+                TransactionType::digital_issuance(),
+                TransactionType::cancelled_digital_issuance(),
+                TransactionType::digital_cash_out()
+            ],
+            'delivery_method' => DeliveryMethod::url(),
             'sector' => 'sector',
             'tag' => 'tag',
-            'transaction_types' => [TransactionType::digital_issuance()],
-            'order_by' => 'brand',
-            'order_direction' => 'ASC'
+            'order_by' => 'created_at',
+            'order_direction' => OrderDirection::DESC()
         ];
     }
 }

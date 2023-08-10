@@ -15,9 +15,11 @@ use Tillo\ReportingApiClient\Data\Requests\RequestReportUrlRequestData;
 use Tillo\ReportingApiClient\Data\Responses\ListRequestedReportsResponseData;
 use Tillo\ReportingApiClient\Data\Responses\ReportingJobResponseData;
 use Tillo\ReportingApiClient\Enums\ReportName;
+use Tillo\ReportingApiClient\Enums\ReportStatus;
 use Tillo\ReportingApiClient\ReportingApiClient;
 use Tillo\ReportingApiClient\ReportingApiClientException;
 use Tillo\ReportingApiClient\ReportingApiClientServiceProvider;
+use Tillo\ReportingApiClient\Tests\Helpers\AbstractReportHelper;
 use Tillo\ReportingApiClient\Tests\Helpers\ConfiguresData;
 use Tillo\ReportingApiClient\Tests\Helpers\ProvidesReportRequestHelpers;
 use Tillo\ReportingApiClient\Tests\Helpers\ReportHelper;
@@ -279,15 +281,34 @@ class ReportingApiClientTest extends TestCase
     public function request_report_url(): void
     {
         // given
+        $requester_id = ReportHelper::TEST_DOUBLE_MH_FINANCE_REQUESTER_ID;
+        $job = $this->pickFirstCompletedJob($requester_id);
+
         $requestData = RequestReportUrlRequestData::from([
-            'job_id' => '137', // picked a random completed report in dev db
+            'job_id' => $job->job_id,
             'request_id' => $this->faker->uuid,
-            'requester_id' => '388',
+            'requester_id' => $requester_id,
         ]);
+
         // when
         $reportUrl = $this->client->requestReportUrl($requestData);
+
         // then
         $this->assertStringStartsWith('http', $reportUrl);
+    }
+
+    private function pickFirstCompletedJob(string $requesterId): RequestedReportData
+    {
+        $requestData = ListRequestedReportsRequestData::from([
+            'start_datetime' => AbstractReportHelper::fixtureStartDateTime(),
+            'end_datetime' => AbstractReportHelper::fixtureEndDateTime(),
+            'request_id' => $this->faker->uuid,
+            'requester_id' => $requesterId,
+        ]);
+
+        $responseData = $this->client->listRequestedReports($requestData);
+        /** @var  $job */
+        return $responseData->jobs->toCollection()->where('status','=',ReportStatus::completed())->first();
     }
 
     /**
@@ -298,11 +319,12 @@ class ReportingApiClientTest extends TestCase
      */
     public function it_lists_requested_reports_in_default_desc_sort_order(
         string $requester_id,
-        string $startDateTime,
-        string $endDateTime,
         array  $expectedReportNames
     ): void {
         // given
+        $startDateTime = AbstractReportHelper::fixtureStartDateTime();
+        $endDateTime = AbstractReportHelper::fixtureEndDateTime();
+
         $requestData = ListRequestedReportsRequestData::from([
             'start_datetime' => $startDateTime,
             'end_datetime' => $endDateTime,
@@ -344,8 +366,8 @@ class ReportingApiClientTest extends TestCase
     ): void {
         // given
         $requestData = ListRequestedReportsRequestData::from([
-            'start_datetime' => ReportHelper::TEST_DOUBLE_BH_BRAND_START_DATE_TIME,
-            'end_datetime' => ReportHelper::TEST_DOUBLE_BH_BRAND_END_DATE_TIME,
+            'start_datetime' => AbstractReportHelper::fixtureStartDateTime(),
+            'end_datetime' => AbstractReportHelper::fixtureEndDateTime(),
             'request_id' => $this->faker->uuid,
             'requester_id' => ReportHelper::TEST_DOUBLE_BH_BRAND_REQUESTER_ID,
             'order_by' => $order_by

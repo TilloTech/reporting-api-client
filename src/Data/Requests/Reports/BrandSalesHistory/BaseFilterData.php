@@ -1,10 +1,10 @@
 <?php
 declare(strict_types=1);
 
-namespace Tillo\ReportingApiClient\Data\Reports\BrandSalesHistory;
+namespace Tillo\ReportingApiClient\Data\Requests\Reports\BrandSalesHistory;
 
 use DateTime;
-use Tillo\ReportingApiClient\Data\Reports\RangedFilterData;
+use Tillo\ReportingApiClient\Data\Requests\Reports\RangedFilterData;
 use Tillo\ReportingApiClient\Enums\FinancialRelationship;
 use Tillo\ReportingApiClient\Enums\TransactionType;
 

@@ -9,7 +9,7 @@ use Tillo\ReportingApiClient\Enums\FinancialRelationship;
 use Tillo\ReportingApiClient\Enums\SaleStatus;
 use Tillo\ReportingApiClient\Enums\TransactionType;
 use Tillo\ReportingApiClient\Interfaces\FilterDataInterface;
-use Tillo\ReportingApiClient\Data\Reports\FinanceSalesReconciliation\FilterData;
+use Tillo\ReportingApiClient\Data\Requests\Reports\FinanceSalesReconciliation\FilterData;
 use Tillo\ReportingApiClient\Tests\Helpers\AbstractReportHelper;
 
 class ReportHelper extends AbstractReportHelper
@@ -45,12 +45,12 @@ class ReportHelper extends AbstractReportHelper
     }
 
     public function spoofJobFiltersMinimal(
-        string $startDateTime = self::TEST_DOUBLE_MH_FINANCE_START_DATE_TIME,
-        string $endDateTime = self::TEST_DOUBLE_MH_FINANCE_END_DATE_TIME
+        ?string $startDateTime = null,
+        ?string $endDateTime = null
     ): FilterDataInterface {
         return FilterData::from(array_merge(
             $this->spoofRequiredProperties(),
-            $this->spoofDateTimeRangeProperties($startDateTime, $endDateTime)
+            $this->spoofDateTimeRangeProperties()
         ));
     }
 

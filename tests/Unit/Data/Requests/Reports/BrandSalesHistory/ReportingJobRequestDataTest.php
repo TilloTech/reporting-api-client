@@ -9,6 +9,7 @@ use Spatie\LaravelData\LaravelDataServiceProvider;
 use Tillo\ReportingApiClient\Data\Formatting\FormattingData;
 use Tillo\ReportingApiClient\Data\Requests\ReportingJobRequestData;
 use Tillo\ReportingApiClient\Enums\ReportName;
+use Tillo\ReportingApiClient\Tests\Helpers\AbstractReportHelper;
 use Tillo\ReportingApiClient\Tests\Helpers\ConfiguresData;
 use Tillo\ReportingApiClient\Tests\Helpers\ReportHelper;
 use Tillo\ReportingApiClient\Tests\Helpers\Reports\BrandSalesHistory\ReportHelper as BrandReportHelper;
@@ -35,9 +36,7 @@ class ReportingJobRequestDataTest extends TestCase
      */
     public function spoof_job_request_minimal_casts_and_transforms(
         string $ownerKey,
-        string $userId,
-        string $startDateTime,
-        string $endDateTime
+        string $userId
     ) {
         // given
         $reportName = $this->dataName();
@@ -47,8 +46,8 @@ class ReportingJobRequestDataTest extends TestCase
             'report_name' => $helper->getReportName()->value,
             'file_extension' => 'csv',
             'filters' => [
-                'start_datetime' => $startDateTime,
-                'end_datetime' => $endDateTime,
+                'start_datetime' => AbstractReportHelper::fixtureStartDateTime(),
+                'end_datetime' => AbstractReportHelper::fixtureEndDateTime(),
                 'currency' => "GBP",
                 $ownerKey => "1",
                 'partner' => null,
@@ -86,9 +85,7 @@ class ReportingJobRequestDataTest extends TestCase
      */
     public function spoof_job_request_maximal_casts_and_transforms(
         string $ownerKey,
-        string $userId,
-        string $startDateTime,
-        string $endDateTime
+        string $userId
     ) {
         // given
         $reportName = $this->dataName();
@@ -98,8 +95,8 @@ class ReportingJobRequestDataTest extends TestCase
             'report_name' => $helper->getReportName()->value,
             'file_extension' => 'csv',
             'filters' => [
-                'start_datetime' => $startDateTime,
-                'end_datetime' => $endDateTime,
+                'start_datetime' => AbstractReportHelper::fixtureStartDateTime(),
+                'end_datetime' => AbstractReportHelper::fixtureEndDateTime(),
                 'currency' => "GBP",
                 $ownerKey => "1",
                 'partner' => 'partner',
@@ -147,20 +144,14 @@ class ReportingJobRequestDataTest extends TestCase
             ReportName::agency_sales_history()->value => [
                 'brand_company_id',
                 ReportHelper::TEST_DOUBLE_BH_AGENCY_REQUESTER_ID,
-                ReportHelper::TEST_DOUBLE_BH_AGENCY_START_DATE_TIME,
-                ReportHelper::TEST_DOUBLE_BH_AGENCY_END_DATE_TIME,
             ],
             ReportName::brand_company_sales_history()->value => [
                 'brand_company_id',
                 ReportHelper::TEST_DOUBLE_BH_BRAND_COMPANY_REQUESTER_ID,
-                ReportHelper::TEST_DOUBLE_BH_BRAND_COMPANY_START_DATE_TIME,
-                ReportHelper::TEST_DOUBLE_BH_BRAND_COMPANY_END_DATE_TIME,
             ],
             ReportName::brand_sales_history()->value => [
                 'brand_id',
                 ReportHelper::TEST_DOUBLE_BH_BRAND_REQUESTER_ID,
-                ReportHelper::TEST_DOUBLE_BH_BRAND_START_DATE_TIME,
-                ReportHelper::TEST_DOUBLE_BH_BRAND_END_DATE_TIME,
             ],
         ];
     }

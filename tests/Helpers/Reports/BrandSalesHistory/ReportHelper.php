@@ -5,15 +5,15 @@ namespace Tillo\ReportingApiClient\Tests\Helpers\Reports\BrandSalesHistory;
 
 use Exception;
 use Tillo\ReportingApiClient\Data\Formatting\FormattingData;
-use Tillo\ReportingApiClient\Data\Reports\BrandSalesHistory\ColumnFlagsData;
+use Tillo\ReportingApiClient\Data\Requests\Reports\BrandSalesHistory\ColumnFlagsData;
 use Tillo\ReportingApiClient\Data\Requests\ReportingJobRequestData;
 use Tillo\ReportingApiClient\Enums\FinancialRelationship;
 use Tillo\ReportingApiClient\Enums\ReportName;
 use Tillo\ReportingApiClient\Enums\TransactionType;
 use Tillo\ReportingApiClient\Interfaces\ColumnFlagsDataInterface;
 use Tillo\ReportingApiClient\Interfaces\FilterDataInterface;
-use Tillo\ReportingApiClient\Data\Reports\BrandSalesHistory\BrandCompanyFilterData;
-use Tillo\ReportingApiClient\Data\Reports\BrandSalesHistory\BrandFilterData;
+use Tillo\ReportingApiClient\Data\Requests\Reports\BrandSalesHistory\BrandCompanyFilterData;
+use Tillo\ReportingApiClient\Data\Requests\Reports\BrandSalesHistory\BrandFilterData;
 use Tillo\ReportingApiClient\Tests\Helpers\AbstractReportHelper;
 
 class ReportHelper extends AbstractReportHelper
@@ -65,29 +65,15 @@ class ReportHelper extends AbstractReportHelper
 
     public function spoofJobFiltersMinimal(): FilterDataInterface
     {
-        switch ($this->reportName->value) {
-            case ReportName::agency_sales_history()->value :
-                $class = BrandCompanyFilterData::class;
-                $startDateTime =self::TEST_DOUBLE_BH_AGENCY_START_DATE_TIME;
-                $endDateTime = self::TEST_DOUBLE_BH_AGENCY_END_DATE_TIME;
-                break;
-            case ReportName::brand_company_sales_history()->value:
-                $class = BrandCompanyFilterData::class;
-                $startDateTime =self::TEST_DOUBLE_BH_BRAND_COMPANY_START_DATE_TIME;
-                $endDateTime = self::TEST_DOUBLE_BH_BRAND_COMPANY_END_DATE_TIME;
-                break;
-            case  ReportName::brand_sales_history()->value:
-                $class  = BrandFilterData::class;
-                $startDateTime =self::TEST_DOUBLE_BH_BRAND_START_DATE_TIME;
-                $endDateTime = self::TEST_DOUBLE_BH_BRAND_END_DATE_TIME;
-                break;
-            default:
-                throw new Exception("Unexpected match value: {$this->reportName->value}");
-        }
+        $class = match ($this->reportName->value) {
+            ReportName::agency_sales_history()->value, ReportName::brand_company_sales_history()->value => BrandCompanyFilterData::class,
+            ReportName::brand_sales_history()->value => BrandFilterData::class,
+            default => throw new Exception("Unexpected match value: {$this->reportName->value}"),
+        };
         /** @noinspection PhpUndefinedMethodInspection */
         return $class::from(array_merge(
             $this->spoofRequiredProperties(),
-            $this->spoofDateTimeRangeProperties($startDateTime, $endDateTime)
+            $this->spoofDateTimeRangeProperties()
         ));
     }
 

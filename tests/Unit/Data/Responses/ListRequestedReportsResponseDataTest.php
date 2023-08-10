@@ -11,6 +11,7 @@ use Tillo\ReportingApiClient\Tests\Helpers\ConfiguresData;
 use Tillo\ReportingApiClient\Tests\Helpers\ProvidesReportRequestHelpers;
 use Tillo\ReportingApiClient\Tests\Helpers\Reports\BrandSalesHistory\ReportHelper as BrandReportHelper;
 use Tillo\ReportingApiClient\Tests\Helpers\Reports\FinanceSalesReconciliation\ReportHelper as FinanceReportHelper;
+use Tillo\ReportingApiClient\Tests\Helpers\Reports\PartnerSalesHistory\ReportHelper as PartnerReportHelper;
 
 class ListRequestedReportsResponseDataTest extends TestCase
 {
@@ -92,20 +93,24 @@ class ListRequestedReportsResponseDataTest extends TestCase
         $agencySalesHistoryHelper = new BrandReportHelper(ReportName::agency_sales_history()->value);
         $brandCompanySalesHistoryHelper = new BrandReportHelper(ReportName::brand_company_sales_history()->value);
         $brandSalesHistoryHelper = new BrandReportHelper(ReportName::brand_sales_history()->value);
+        $partnerSalesHistoryHelper = new PartnerReportHelper(ReportName::partner_sales_history_detail()->value);
 
+        $jobId = 1;
         return [
             // maximal
-            $financeSalesReconciliationHelper->spoofListRequestedJobArrayElement(1),
-            $financeInFlightSalesTransactionsHelper->spoofListRequestedJobArrayElement(2),
-            $agencySalesHistoryHelper->spoofListRequestedJobArrayElement(3),
-            $brandCompanySalesHistoryHelper->spoofListRequestedJobArrayElement(4),
-            $brandSalesHistoryHelper->spoofListRequestedJobArrayElement(5),
+            $financeSalesReconciliationHelper->spoofListRequestedJobArrayElement($jobId++),
+            $financeInFlightSalesTransactionsHelper->spoofListRequestedJobArrayElement($jobId++),
+            $agencySalesHistoryHelper->spoofListRequestedJobArrayElement($jobId++),
+            $brandCompanySalesHistoryHelper->spoofListRequestedJobArrayElement($jobId++),
+            $brandSalesHistoryHelper->spoofListRequestedJobArrayElement($jobId++),
+            $partnerSalesHistoryHelper->spoofListRequestedJobArrayElement($jobId++),
             // minimal
-            $financeSalesReconciliationHelper->spoofListRequestedJobArrayElement(6, false),
-            $financeInFlightSalesTransactionsHelper->spoofListRequestedJobArrayElement(7, false),
-            $agencySalesHistoryHelper->spoofListRequestedJobArrayElement(8, false),
-            $brandCompanySalesHistoryHelper->spoofListRequestedJobArrayElement(9, false),
-            $brandSalesHistoryHelper->spoofListRequestedJobArrayElement(10, false)
+            $financeSalesReconciliationHelper->spoofListRequestedJobArrayElement($jobId++, false),
+            $financeInFlightSalesTransactionsHelper->spoofListRequestedJobArrayElement($jobId++, false),
+            $agencySalesHistoryHelper->spoofListRequestedJobArrayElement($jobId++, false),
+            $brandCompanySalesHistoryHelper->spoofListRequestedJobArrayElement($jobId++, false),
+            $brandSalesHistoryHelper->spoofListRequestedJobArrayElement($jobId++, false),
+            $partnerSalesHistoryHelper->spoofListRequestedJobArrayElement($jobId, false),
         ];
     }
 }

@@ -7,8 +7,8 @@ use Illuminate\Validation\ValidationException;
 use Orchestra\Testbench\TestCase;
 use Spatie\LaravelData\LaravelDataServiceProvider;
 use Tillo\ReportingApiClient\Data\Requests\RequestReportUrlRequestData;
+use Tillo\ReportingApiClient\Tests\Helpers\AbstractReportHelper;
 use Tillo\ReportingApiClient\Tests\Helpers\ConfiguresData;
-use Tillo\ReportingApiClient\Tests\Helpers\ReportHelper;
 
 class RequestReportUrlRequestDataTest extends TestCase
 {
@@ -40,7 +40,7 @@ class RequestReportUrlRequestDataTest extends TestCase
             RequestReportUrlRequestData::validate([
                 'request_id' => $request_id,
                 'job_id' => "12345",
-                'requester_id' => ReportHelper::TEST_DOUBLE_BH_BRAND_START_DATE_TIME,
+                'requester_id' => AbstractReportHelper::fixtureStartDateTime(),
             ]);
         } catch (ValidationException $e) {
             // assert
