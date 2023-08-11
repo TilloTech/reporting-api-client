@@ -282,6 +282,7 @@ class ReportingApiClientTest extends TestCase
     {
         // given
         $requester_id = ReportHelper::TEST_DOUBLE_MH_FINANCE_REQUESTER_ID;
+        // any completed job will do as source of url
         $job = $this->pickFirstCompletedJob($requester_id);
 
         $requestData = RequestReportUrlRequestData::from([
