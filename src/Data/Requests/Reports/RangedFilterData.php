@@ -1,6 +1,6 @@
 <?php
 
-namespace Tillo\ReportingApiClient\Data\Reports;
+namespace Tillo\ReportingApiClient\Data\Requests\Reports;
 
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Config;

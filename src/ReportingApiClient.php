@@ -20,7 +20,9 @@ use Tillo\ReportingApiClient\Data\Responses\ReportUrlResponseData;
  */
 class ReportingApiClient
 {
-
+    // This is the date from which reporting service began handling requests from this client.
+    // Have agreed with reporting service that Test Double fixtures will anchor to this date.
+    public const REPORTING_SERVICE_EPOCH = '2023-04-01';
     public const PRE_RESPONSE_ERROR_CODE = 1;
     public const RESPONSE_ERROR_CODE     = 2;
 
@@ -28,8 +30,7 @@ class ReportingApiClient
         public string $baseUrl,
         public int    $timeout,
         public int    $retries
-    )
-    {
+    ){
     }
 
     /**

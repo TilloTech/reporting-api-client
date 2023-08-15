@@ -9,6 +9,7 @@ use Spatie\LaravelData\LaravelDataServiceProvider;
 use Tillo\ReportingApiClient\Data\Formatting\FormattingData;
 use Tillo\ReportingApiClient\Data\Requests\ReportingJobRequestData;
 use Tillo\ReportingApiClient\Enums\ReportName;
+use Tillo\ReportingApiClient\Tests\Helpers\AbstractReportHelper;
 use Tillo\ReportingApiClient\Tests\Helpers\ConfiguresData;
 use Tillo\ReportingApiClient\Tests\Helpers\ProvidesReportRequestHelpers;
 use Tillo\ReportingApiClient\Tests\Helpers\ReportHelper;
@@ -44,8 +45,8 @@ class ReportingJobRequestDataTest extends TestCase
             'report_name' => $helper->getReportName()->value,
             'file_extension' => 'csv',
             'filters' => [
-                'start_datetime' => ReportHelper::TEST_DOUBLE_MH_FINANCE_START_DATE_TIME,
-                'end_datetime' => ReportHelper::TEST_DOUBLE_MH_FINANCE_END_DATE_TIME,
+                'start_datetime' => AbstractReportHelper::fixtureStartDateTime(),
+                'end_datetime' => AbstractReportHelper::fixtureEndDateTime(),
                 'agency' => null,
                 'brand' => null,
                 'brand_company' => null,
@@ -90,8 +91,8 @@ class ReportingJobRequestDataTest extends TestCase
             'report_name' => $helper->getReportName()->value,
             'file_extension' => 'csv',
             'filters' => [
-                'start_datetime' => ReportHelper::TEST_DOUBLE_MH_FINANCE_START_DATE_TIME,
-                'end_datetime' => ReportHelper::TEST_DOUBLE_MH_FINANCE_END_DATE_TIME,
+                'start_datetime' => AbstractReportHelper::fixtureStartDateTime(),
+                'end_datetime' => AbstractReportHelper::fixtureEndDateTime(),
                 'agency' => 'agency',
                 'brand' => 'brand',
                 'brand_company' => 'brand_company',

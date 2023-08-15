@@ -10,9 +10,10 @@ use Spatie\LaravelData\Attributes\WithCast;
 use Spatie\LaravelData\Data;
 use Tillo\ReportingApiClient\Casts\ReportNameCast;
 use Tillo\ReportingApiClient\Casts\ReportStatusCast;
-use Tillo\ReportingApiClient\Data\Reports\BrandSalesHistory\BrandCompanyFilterData;
-use Tillo\ReportingApiClient\Data\Reports\BrandSalesHistory\BrandFilterData;
-use Tillo\ReportingApiClient\Data\Reports\FinanceSalesReconciliation\FilterData as FinanceFilterData;
+use Tillo\ReportingApiClient\Data\Requests\Reports\BrandSalesHistory\BrandCompanyFilterData;
+use Tillo\ReportingApiClient\Data\Requests\Reports\BrandSalesHistory\BrandFilterData;
+use Tillo\ReportingApiClient\Data\Requests\Reports\FinanceSalesReconciliation\FilterData as FinanceFilterData;
+use Tillo\ReportingApiClient\Data\Requests\Reports\PartnerSalesHistory\FilterData as PartnerFilterData;
 use Tillo\ReportingApiClient\Enums\ReportName;
 use Tillo\ReportingApiClient\Enums\ReportStatus;
 use Tillo\ReportingApiClient\Interfaces\FilterDataInterface;
@@ -47,6 +48,7 @@ class RequestedReportData extends Data
             ReportName::brand_sales_history()->value => BrandFilterData::from($job['filters']),
             ReportName::finance_sales_reconciliation()->value,
             ReportName::finance_in_flight_sales_transactions()->value => FinanceFilterData::from($job['filters']),
+            ReportName::partner_sales_history_detail()->value => PartnerFilterData::from($job['filters']),
         };
         return parent::from($job);
     }

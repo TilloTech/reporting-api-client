@@ -55,8 +55,6 @@ class ReportingJobHelperTest extends TestCase
      */
     public function filter_dates_transform_to_correct_format_on_output(
         string $requester_id,
-        string $startDateTime,
-        string $endDateTime,
         array $reportNames,
         string $helperClass
     ) {
@@ -64,18 +62,12 @@ class ReportingJobHelperTest extends TestCase
             $jobHelper = new $helperClass($reportName);
             $outputs = $jobHelper->spoofJobRequestMinimal()->toArray();
             $this->assertEquals(
-                $jobHelper->spoofDateTimeRangeProperties(
-                    $startDateTime,
-                    $endDateTime
-                )['start_datetime'],
+                $jobHelper->spoofDateTimeRangeProperties()['start_datetime'],
                 $outputs['filters']['start_datetime'],
                 "{$this->dataName()}:$reportName:$helperClass"
             );
             $this->assertEquals(
-                $jobHelper->spoofDateTimeRangeProperties(
-                    $startDateTime,
-                    $endDateTime
-                )['end_datetime'],
+                $jobHelper->spoofDateTimeRangeProperties()['end_datetime'],
                 $outputs['filters']['end_datetime'],
                 "{$this->dataName()}:$reportName:$helperClass"
             );

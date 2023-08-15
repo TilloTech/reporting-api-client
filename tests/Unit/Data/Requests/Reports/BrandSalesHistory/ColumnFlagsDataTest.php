@@ -4,7 +4,7 @@ namespace Tillo\ReportingApiClient\Tests\Unit\Data\Requests\Reports\BrandSalesHi
 
 use Orchestra\Testbench\TestCase;
 use Spatie\LaravelData\LaravelDataServiceProvider;
-use Tillo\ReportingApiClient\Data\Reports\BrandSalesHistory\ColumnFlagsData;
+use Tillo\ReportingApiClient\Data\Requests\Reports\BrandSalesHistory\ColumnFlagsData;
 use Tillo\ReportingApiClient\Tests\Helpers\ConfiguresData;
 
 class ColumnFlagsDataTest extends TestCase

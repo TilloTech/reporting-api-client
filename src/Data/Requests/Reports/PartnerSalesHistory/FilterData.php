@@ -1,14 +1,18 @@
 <?php
 declare(strict_types=1);
 
-namespace Tillo\ReportingApiClient\Data\Reports\PartnerSalesHistory;
+namespace Tillo\ReportingApiClient\Data\Requests\Reports\PartnerSalesHistory;
 
 use DateTime;
-use Spatie\LaravelData\Attributes\Validation\In;
-use Tillo\ReportingApiClient\Data\Reports\RangedFilterData;
+use Spatie\LaravelData\Attributes\WithCast;
+use Tillo\ReportingApiClient\Casts\DeliveryMethodCast;
+use Tillo\ReportingApiClient\Casts\DiscountTypeCast;
+use Tillo\ReportingApiClient\Casts\OrderDirectionCast;
+use Tillo\ReportingApiClient\Data\Requests\Reports\RangedFilterData;
 use Tillo\ReportingApiClient\Enums\DeliveryMethod;
 use Tillo\ReportingApiClient\Enums\DiscountType;
 use Tillo\ReportingApiClient\Enums\FinancialRelationship;
+use Tillo\ReportingApiClient\Enums\OrderDirection;
 use Tillo\ReportingApiClient\Enums\TransactionType;
 
 class FilterData extends RangedFilterData
@@ -21,7 +25,9 @@ class FilterData extends RangedFilterData
 
         // optional
         public string|null                $brand,
+        #[WithCast(DeliveryMethodCast::class)]
         public DeliveryMethod|null        $delivery_method,
+        #[WithCast(DiscountTypeCast::class)]
         public DiscountType|null          $discount_type,
 
         /* @var  FinancialRelationship[]|null $financial_relationships type-safety NOT automatically enforced */
@@ -35,8 +41,8 @@ class FilterData extends RangedFilterData
         // the sort order and direction of the report query may also be passed in
         public string|null                $order_by,
 
-        #[In(['ASC', 'DESC'])]
-        public string|null                $order_direction
+        #[WithCast(OrderDirectionCast::class)]
+        public OrderDirection|null                $order_direction
     ) {
     }
 }

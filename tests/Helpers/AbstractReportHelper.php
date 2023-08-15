@@ -3,19 +3,21 @@ declare(strict_types=1);
 
 namespace Tillo\ReportingApiClient\Tests\Helpers;
 
+use Carbon\Carbon;
 use Faker\Provider\Uuid;
+use Illuminate\Support\Facades\Config;
 use JetBrains\PhpStorm\ArrayShape;
 use Tillo\ReportingApiClient\Data\Formatting\LocalisationData;
-use Tillo\ReportingApiClient\Data\Reports\RangedFilterData;
+use Tillo\ReportingApiClient\Data\Requests\Reports\RangedFilterData;
 use Tillo\ReportingApiClient\Data\Requests\ReportingJobRequestData;
 use Tillo\ReportingApiClient\Data\Responses\ReportingJobResponseData;
 use Tillo\ReportingApiClient\Enums\ReportName;
 use Tillo\ReportingApiClient\Enums\ReportStatus;
 use Tillo\ReportingApiClient\Interfaces\FilterDataInterface;
+use Tillo\ReportingApiClient\ReportingApiClient;
 
 abstract class AbstractReportHelper implements ReportHelper
 {
-
     protected ReportName $reportName;
     protected string $uuid;
 
@@ -49,10 +51,12 @@ abstract class AbstractReportHelper implements ReportHelper
         'end_datetime' => "string"
     ])]
     public function spoofDateTimeRangeProperties(
-        string $startDateTime = self::TEST_DOUBLE_MH_FINANCE_START_DATE_TIME,
-        string $endDateTime = self::TEST_DOUBLE_MH_FINANCE_END_DATE_TIME
+        ?string $startDateTime = null,
+        ?string $endDateTime = null
     ): array
     {
+        $startDateTime = $startDateTime ?? self::fixtureStartDateTime();
+        $endDateTime = $endDateTime ?? self::fixtureEndDateTime();
         return [
             'start_datetime' => RangedFilterData::normalizedDateTime($startDateTime),
             'end_datetime' => RangedFilterData::normalizedDateTime($endDateTime)
@@ -93,5 +97,15 @@ abstract class AbstractReportHelper implements ReportHelper
             'filters' => $maximalFilters ? $this->spoofJobFiltersMaximal() : $this->spoofJobFiltersMinimal(),
             'scheduled_job_id' => null,
         ];
+    }
+
+    public static function fixtureStartDateTime(): string
+    {
+        return Carbon::parse(ReportingApiClient::REPORTING_SERVICE_EPOCH)->format(Config::get('data.date_format'));
+    }
+
+    public static function fixtureEndDateTime(): string
+    {
+        return Carbon::parse(ReportingApiClient::REPORTING_SERVICE_EPOCH . '00:00:01')->format(Config::get('data.date_format'));
     }
 }

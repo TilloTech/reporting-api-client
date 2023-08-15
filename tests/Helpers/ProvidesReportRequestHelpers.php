@@ -71,6 +71,10 @@ trait ProvidesReportRequestHelpers
     public function partnerHubIntegratedReportRequestHelperProvider(): array
     {
         return [
+            ReportName::partner_sales_history_detail()->value => [
+                PartnerSalesHistoryHelper::class,
+                ReportName::partner_sales_history_detail()->value
+            ]
         ];
     }
 
@@ -134,8 +138,6 @@ trait ProvidesReportRequestHelpers
         return [
             'mh-finance' => [
                 ReportHelper::TEST_DOUBLE_MH_FINANCE_REQUESTER_ID,
-                ReportHelper::TEST_DOUBLE_MH_FINANCE_START_DATE_TIME,
-                ReportHelper::TEST_DOUBLE_MH_FINANCE_END_DATE_TIME,
                 [
                     ReportName::finance_sales_reconciliation()->value,
                     ReportName::finance_in_flight_sales_transactions()->value
@@ -144,8 +146,6 @@ trait ProvidesReportRequestHelpers
             ],
             'bh-agency' => [
                 ReportHelper::TEST_DOUBLE_BH_AGENCY_REQUESTER_ID,
-                ReportHelper::TEST_DOUBLE_BH_AGENCY_START_DATE_TIME,
-                ReportHelper::TEST_DOUBLE_BH_AGENCY_END_DATE_TIME,
                 [
                     ReportName::agency_sales_history()->value,
                 ],
@@ -153,8 +153,6 @@ trait ProvidesReportRequestHelpers
             ],
             'bh-brand-company' => [
                 ReportHelper::TEST_DOUBLE_BH_BRAND_COMPANY_REQUESTER_ID,
-                ReportHelper::TEST_DOUBLE_BH_BRAND_COMPANY_START_DATE_TIME,
-                ReportHelper::TEST_DOUBLE_BH_BRAND_COMPANY_END_DATE_TIME,
                 [
                     ReportName::brand_company_sales_history()->value,
                 ],
@@ -162,8 +160,6 @@ trait ProvidesReportRequestHelpers
             ],
             'bh-brand' => [
                 ReportHelper::TEST_DOUBLE_BH_BRAND_REQUESTER_ID,
-                ReportHelper::TEST_DOUBLE_BH_BRAND_START_DATE_TIME,
-                ReportHelper::TEST_DOUBLE_BH_BRAND_END_DATE_TIME,
                 [
                     ReportName::brand_sales_history()->value
                 ],

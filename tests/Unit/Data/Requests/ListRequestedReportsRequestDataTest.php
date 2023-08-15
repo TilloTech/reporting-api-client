@@ -8,6 +8,7 @@ use Illuminate\Validation\ValidationException;
 use Orchestra\Testbench\TestCase;
 use Spatie\LaravelData\LaravelDataServiceProvider;
 use Tillo\ReportingApiClient\Data\Requests\ListRequestedReportsRequestData;
+use Tillo\ReportingApiClient\Tests\Helpers\AbstractReportHelper;
 use Tillo\ReportingApiClient\Tests\Helpers\ConfiguresData;
 use Tillo\ReportingApiClient\Tests\Helpers\ReportHelper;
 
@@ -39,8 +40,8 @@ class ListRequestedReportsRequestDataTest extends TestCase
         //act
         try {
             ListRequestedReportsRequestData::validate([
-                'start_datetime' => ReportHelper::TEST_DOUBLE_BH_BRAND_START_DATE_TIME,
-                'end_datetime' => ReportHelper::TEST_DOUBLE_BH_BRAND_START_DATE_TIME,
+                'start_datetime' => AbstractReportHelper::fixtureStartDateTime(),
+                'end_datetime' => AbstractReportHelper::fixtureEndDateTime(),
                 'request_id' => $request_id,
                 'requester_id' => ReportHelper::TEST_DOUBLE_BH_BRAND_REQUESTER_ID,
             ]);
@@ -66,8 +67,8 @@ class ListRequestedReportsRequestDataTest extends TestCase
 
         //act
         ListRequestedReportsRequestData::validate([
-            'start_datetime' => ReportHelper::TEST_DOUBLE_BH_BRAND_START_DATE_TIME,
-            'end_datetime' => ReportHelper::TEST_DOUBLE_BH_BRAND_START_DATE_TIME,
+            'start_datetime' => AbstractReportHelper::fixtureStartDateTime(),
+            'end_datetime' => AbstractReportHelper::fixtureEndDateTime(),
             'request_id' => $this->faker->uuid(),
             'requester_id' => ReportHelper::TEST_DOUBLE_BH_BRAND_REQUESTER_ID,
             'order_by' => $order_by
@@ -82,8 +83,8 @@ class ListRequestedReportsRequestDataTest extends TestCase
     {
         // arrange / act
          ListRequestedReportsRequestData::validate([
-            'start_datetime' => ReportHelper::TEST_DOUBLE_BH_BRAND_START_DATE_TIME,
-            'end_datetime' => ReportHelper::TEST_DOUBLE_BH_BRAND_START_DATE_TIME,
+             'start_datetime' => AbstractReportHelper::fixtureStartDateTime(),
+             'end_datetime' => AbstractReportHelper::fixtureEndDateTime(),
             'request_id' => $this->faker()->uuid(),
             'requester_id' => ReportHelper::TEST_DOUBLE_BH_BRAND_REQUESTER_ID,
             'order_by' => $order_by

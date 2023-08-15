@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Tillo\ReportingApiClient\Data\Reports\BrandSalesHistory;
+namespace Tillo\ReportingApiClient\Data\Requests\Reports\BrandSalesHistory;
 
 use Spatie\LaravelData\Data;
 use Tillo\ReportingApiClient\Interfaces\ColumnFlagsDataInterface;

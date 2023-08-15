@@ -1,12 +1,12 @@
 <?php
 declare(strict_types=1);
 
-namespace Tillo\ReportingApiClient\Data\Reports\FinanceSalesReconciliation;
+namespace Tillo\ReportingApiClient\Data\Requests\Reports\FinanceSalesReconciliation;
 
 use DateTime;
 use Spatie\LaravelData\Attributes\WithCast;
 use Tillo\ReportingApiClient\Casts\SaleStatusCast;
-use Tillo\ReportingApiClient\Data\Reports\RangedFilterData;
+use Tillo\ReportingApiClient\Data\Requests\Reports\RangedFilterData;
 use Tillo\ReportingApiClient\Enums\FinancialRelationship;
 use Tillo\ReportingApiClient\Enums\SaleStatus;
 use Tillo\ReportingApiClient\Enums\TransactionType;
