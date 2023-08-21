@@ -14,7 +14,6 @@ use Tillo\ReportingApiClient\Data\Requests\ListRequestedReportsRequestData;
 use Tillo\ReportingApiClient\Data\Requests\RequestReportUrlRequestData;
 use Tillo\ReportingApiClient\Data\Responses\ListRequestedReportsResponseData;
 use Tillo\ReportingApiClient\Data\Responses\ReportingJobResponseData;
-use Tillo\ReportingApiClient\Enums\ReportName;
 use Tillo\ReportingApiClient\Enums\ReportStatus;
 use Tillo\ReportingApiClient\ReportingApiClient;
 use Tillo\ReportingApiClient\ReportingApiClientException;
@@ -357,47 +356,6 @@ class ReportingApiClientTest extends TestCase
         }
     }
 
-    /**
-     * Hits endpoint and asserts that all sandbox DTOs returned resolve to data
-     * @test
-     * @group integration
-     * @dataProvider hubUserReportRequestHelperProvider
-     */
-    public function it_lists_all_requested_reports_in_default_desc_sort_order(
-        string $requester_id,
-        array  $expectedReportNames
-    ): void {
-        // given
-        $startDateTime = AbstractReportHelper::fixtureStartDateTime();
-
-        $requestData = ListRequestedReportsRequestData::from([
-            'start_datetime' => $startDateTime,
-            'end_datetime' => Carbon::now(),
-            'request_id' => $this->faker->uuid,
-            'requester_id' => $requester_id,
-        ]);
-
-        // when
-        $responseData = $this->client->listRequestedReports($requestData);
-
-        // then
-        $this->assertInstanceOf(ListRequestedReportsResponseData::class, $responseData);
-        // all sandbox reports successfully cast to data
-        foreach ($expectedReportNames as $expectedReportName) {
-            $matchingJobs = $responseData->jobs
-                ->toCollection()
-                ->filter(fn($job) => $job->report_name->value == $expectedReportName);
-            $prevDate = null;
-            foreach ($matchingJobs as $job) {
-                $this->assertInstanceOf(RequestedReportData::class, $job);
-                $this->assertContains($job->report_name->value, $expectedReportNames);
-                if (isset($prevDate)) {
-                    $this->assertLessThanOrEqual($prevDate, $job->created);
-                }
-                $prevDate = $job->created;
-            }
-        }
-    }
     /**
      * All reports support sort order by created_at, here we test both ASC|DESC on a sample report
      * @test
