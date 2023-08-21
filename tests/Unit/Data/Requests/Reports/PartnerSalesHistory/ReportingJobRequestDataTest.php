@@ -98,7 +98,7 @@ class ReportingJobRequestDataTest extends TestCase
                 'end_datetime' => AbstractReportHelper::fixtureEndDateTime(),
                 'currency' => "GBP",
                 'brand' => 'brand',
-                'discount_type' => 'standard',
+                'discount_type' => 'standard-discount',
                 'financial_relationships' => [
                     'reward-cloud-monies-on-account',
                     'reward-cloud-credit'

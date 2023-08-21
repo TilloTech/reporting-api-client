@@ -17,8 +17,8 @@ class DiscountTypeTest extends TestCase
     public function enumValueProvider(): array
     {
         return [
-            ['standard'],
-            ['promotional_discount'],
+            ['standard-discount'],
+            ['promotional-discount'],
         ];
     }
 }

@@ -20,7 +20,6 @@ class ReportHelper extends AbstractReportHelper
 {
     public function spoofJobRequestMinimal(): ReportingJobRequestData
     {
-
         $formattingData = FormattingData::from([
             'localisation' => $this->spoofLocalisation(),
             'column_flags' => $this->spoofColumnFlags(false)

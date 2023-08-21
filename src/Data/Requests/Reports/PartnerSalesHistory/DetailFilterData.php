@@ -15,7 +15,7 @@ use Tillo\ReportingApiClient\Enums\FinancialRelationship;
 use Tillo\ReportingApiClient\Enums\OrderDirection;
 use Tillo\ReportingApiClient\Enums\TransactionType;
 
-class FilterData extends RangedFilterData
+class DetailFilterData extends SummaryFilterData
 {
     public function __construct(
         public DateTime                   $start_datetime,
@@ -42,7 +42,20 @@ class FilterData extends RangedFilterData
         public string|null                $order_by,
 
         #[WithCast(OrderDirectionCast::class)]
-        public OrderDirection|null                $order_direction
+        public OrderDirection|null        $order_direction
     ) {
+        parent::__construct(
+            $start_datetime,
+            $end_datetime,
+            $partner_id,
+            $currency,
+            $brand,
+            $delivery_method,
+            $discount_type,
+            $financial_relationships,
+            $sector,
+            $tag,
+            $transaction_types
+        );
     }
 }

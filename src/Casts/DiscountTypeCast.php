@@ -12,6 +12,11 @@ class DiscountTypeCast implements Cast
 {
     public function cast(DataProperty $property, mixed $value): DiscountType
     {
-        return DiscountType::from(strtolower($value));
+        $lowerCase = strtolower($value);
+        $type = match ($lowerCase) {
+            'standard', 'standard-discount' => 'standard-discount',
+            default => $lowerCase
+        };
+        return DiscountType::from($type);
     }
 }
