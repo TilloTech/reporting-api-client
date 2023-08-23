@@ -13,8 +13,7 @@ use Tillo\ReportingApiClient\Enums\OrderDirection;
 use Tillo\ReportingApiClient\Enums\ReportName;
 use Tillo\ReportingApiClient\Enums\TransactionType;
 use Tillo\ReportingApiClient\Interfaces\FilterDataInterface;
-use Tillo\ReportingApiClient\Data\Requests\Reports\PartnerSalesHistory\DetailFilterData;
-use Tillo\ReportingApiClient\Data\Requests\Reports\PartnerSalesHistory\SummaryFilterData;
+use Tillo\ReportingApiClient\Data\Requests\Reports\PartnerSalesHistory\FilterData;
 use Tillo\ReportingApiClient\Tests\Helpers\AbstractReportHelper;
 
 class ReportHelper extends AbstractReportHelper
@@ -54,8 +53,8 @@ class ReportHelper extends AbstractReportHelper
         ?string $endDateTime = null
     ): FilterDataInterface {
         $class = match ($this->reportName->value) {
-            ReportName::partner_sales_history_detail()->value => DetailFilterData::class,
-            ReportName::partner_sales_history_summary()->value => SummaryFilterData::class,
+            ReportName::partner_sales_history_detail()->value => FilterData::class,
+            ReportName::partner_sales_history_summary()->value => FilterData::class,
             default => throw new Exception("Unexpected match value: {$this->reportName->value}"),
         };
         /** @noinspection PhpUndefinedMethodInspection */
@@ -69,13 +68,9 @@ class ReportHelper extends AbstractReportHelper
     {
         $minimal = $this->spoofJobFiltersMinimal()->toArray();
         $maximal = array_merge($minimal, $this->spoofOptionalProperties());
-        $class = match ($this->reportName->value) {
-            ReportName::partner_sales_history_detail()->value => DetailFilterData::class,
-            ReportName::partner_sales_history_summary()->value => SummaryFilterData::class,
-            default => throw new Exception("Unexpected match value: {$this->reportName->value}"),
-        };
+
         /** @noinspection PhpUndefinedMethodInspection */
-        return $class::from($maximal);
+        return FilterData::from($maximal);
     }
 
     protected function spoofRequiredProperties(): array

@@ -55,9 +55,7 @@ class ReportingJobRequestDataTest extends TestCase
                 'transaction_types' => null,
                 'delivery_method' => null,
                 'sector' => null,
-                'tag' => null,
-                'order_by' => null,
-                'order_direction' => null
+                'tag' => null
             ],
             'formatting' => [
                 'localisation' => [
@@ -110,9 +108,7 @@ class ReportingJobRequestDataTest extends TestCase
                 ],
                 'delivery_method' => 'url',
                 'sector' => 'sector',
-                'tag' => 'tag',
-                'order_by' => 'created_at',
-                'order_direction' => 'DESC'
+                'tag' => 'tag'
             ],
             'formatting' => [
                 'localisation' => [
