@@ -74,6 +74,10 @@ trait ProvidesReportRequestHelpers
             ReportName::partner_sales_history_detail()->value => [
                 PartnerSalesHistoryHelper::class,
                 ReportName::partner_sales_history_detail()->value
+            ],
+            ReportName::partner_sales_history_summary()->value => [
+                PartnerSalesHistoryHelper::class,
+                ReportName::partner_sales_history_summary()->value
             ]
         ];
     }
@@ -164,6 +168,20 @@ trait ProvidesReportRequestHelpers
                     ReportName::brand_sales_history()->value
                 ],
                 BrandSalesHistoryHelper::class
+            ],
+            'ph-partner-detail' => [
+                ReportHelper::TEST_DOUBLE_PH_PARTNER_REQUESTER_ID,
+                [
+                    ReportName::partner_sales_history_detail()->value
+                ],
+                PartnerSalesHistoryHelper::class
+            ],
+            'ph-partner-summary' => [
+                ReportHelper::TEST_DOUBLE_PH_PARTNER_REQUESTER_ID,
+                [
+                    ReportName::partner_sales_history_summary()->value
+                ],
+                PartnerSalesHistoryHelper::class
             ],
         ];
     }

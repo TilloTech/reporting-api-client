@@ -48,7 +48,8 @@ class RequestedReportData extends Data
             ReportName::brand_sales_history()->value => BrandFilterData::from($job['filters']),
             ReportName::finance_sales_reconciliation()->value,
             ReportName::finance_in_flight_sales_transactions()->value => FinanceFilterData::from($job['filters']),
-            ReportName::partner_sales_history_detail()->value => PartnerFilterData::from($job['filters']),
+            ReportName::partner_sales_history_detail()->value,
+            ReportName::partner_sales_history_summary()->value => PartnerFilterData::from($job['filters']),
         };
         return parent::from($job);
     }
