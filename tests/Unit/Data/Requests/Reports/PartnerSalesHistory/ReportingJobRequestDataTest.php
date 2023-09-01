@@ -63,7 +63,12 @@ class ReportingJobRequestDataTest extends TestCase
                     'date_format' => 'Y/m/d',
                     'number_format' => ',.'
                 ],
-                'column_flags' => null,
+                'column_flags' => $helper->getReportName() === ReportName::partner_sales_history_detail()
+                    ? [
+                        'has_sectors' => true,
+                        'has_tags' => true,
+                    ]
+                    : null,
             ],
             'requester_id' => $userId
         ];
@@ -116,7 +121,12 @@ class ReportingJobRequestDataTest extends TestCase
                     'date_format' => 'Y/m/d',
                     'number_format' => ',.'
                 ],
-                'column_flags' => null,
+                'column_flags' => $helper->getReportName() === ReportName::partner_sales_history_detail()
+                    ? [
+                        'has_sectors' => true,
+                        'has_tags' => true,
+                    ]
+                    : null,
             ],
             'requester_id' => $userId
         ];

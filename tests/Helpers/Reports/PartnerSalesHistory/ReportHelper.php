@@ -6,12 +6,14 @@ namespace Tillo\ReportingApiClient\Tests\Helpers\Reports\PartnerSalesHistory;
 use Exception;
 use Tillo\ReportingApiClient\Data\Formatting\FormattingData;
 use Tillo\ReportingApiClient\Data\Requests\ReportingJobRequestData;
+use Tillo\ReportingApiClient\Data\Requests\Reports\PartnerSalesHistory\ColumnFlagsData;
 use Tillo\ReportingApiClient\Enums\DeliveryMethod;
 use Tillo\ReportingApiClient\Enums\DiscountType;
 use Tillo\ReportingApiClient\Enums\FinancialRelationship;
 use Tillo\ReportingApiClient\Enums\OrderDirection;
 use Tillo\ReportingApiClient\Enums\ReportName;
 use Tillo\ReportingApiClient\Enums\TransactionType;
+use Tillo\ReportingApiClient\Interfaces\ColumnFlagsDataInterface;
 use Tillo\ReportingApiClient\Interfaces\FilterDataInterface;
 use Tillo\ReportingApiClient\Data\Requests\Reports\PartnerSalesHistory\FilterData;
 use Tillo\ReportingApiClient\Tests\Helpers\AbstractReportHelper;
@@ -25,7 +27,9 @@ class ReportHelper extends AbstractReportHelper
             'filters' => $this->spoofJobFiltersMinimal(),
             'formatting' => FormattingData::from([
                 'localisation' => $this->spoofLocalisation(),
-                'column_flags' => null
+                'column_flags' => $this->reportName === ReportName::partner_sales_history_detail()
+                    ? $this->spoofColumnFlags()
+                    : null
             ]),
             'file_extension' => 'csv',
             'request_id' => $this->uuid,
@@ -40,7 +44,9 @@ class ReportHelper extends AbstractReportHelper
             'filters' => $this->spoofJobFiltersMaximal(),
             'formatting' => FormattingData::from([
                 'localisation' => $this->spoofLocalisation(),
-                'column_flags' => null
+                'column_flags' => $this->reportName === ReportName::partner_sales_history_detail()
+                        ? $this->spoofColumnFlags()
+                        : null
             ]),
             'file_extension' => 'csv',
             'request_id' => $this->uuid,
@@ -101,5 +107,13 @@ class ReportHelper extends AbstractReportHelper
             'order_by' => 'created_at',
             'order_direction' => OrderDirection::DESC()
         ];
+    }
+
+    public function spoofColumnFlags(bool $enabled = true): ColumnFlagsDataInterface
+    {
+        return ColumnFlagsData::from([
+            'has_sectors' => $enabled,
+            'has_tags' => $enabled,
+        ]);
     }
 }

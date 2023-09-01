@@ -7,7 +7,7 @@ use Spatie\LaravelData\LaravelDataServiceProvider;
 use Tillo\ReportingApiClient\Data\Formatting\FormattingData;
 use Tillo\ReportingApiClient\Enums\ReportName;
 use Tillo\ReportingApiClient\Tests\Helpers\ConfiguresData;
-use Tillo\ReportingApiClient\Tests\Helpers\Reports\BrandSalesHistory\ReportHelper;
+use Tillo\ReportingApiClient\Tests\Helpers\Reports\PartnerSalesHistory\ReportHelper;
 
 class FormattingDataTest extends TestCase
 {
@@ -28,10 +28,36 @@ class FormattingDataTest extends TestCase
     /**
      * @test
      */
-    public function it_builds_from_array()
+    public function it_builds_detail_from_array()
     {
         // given
         $helper = new ReportHelper(ReportName::partner_sales_history_detail());
+        $localisation = $helper->spoofLocalisation();
+        $columnFlags = $helper->spoofColumnFlags();
+
+        $expected = [
+            'localisation' => $localisation->toArray(),
+            'column_flags' => $columnFlags->toArray()
+        ];
+
+        // when
+        $actual = FormattingData::from([
+            'localisation' => $localisation,
+            'column_flags' => $columnFlags,
+        ]);
+
+        // then
+        // no exceptions
+        $this->assertEquals($expected, $actual->toArray());
+    }
+
+    /**
+     * @test
+     */
+    public function it_builds_summary_from_array()
+    {
+        // given
+        $helper = new ReportHelper(ReportName::partner_sales_history_summary());
         $localisation = $helper->spoofLocalisation();
 
         $expected = [
@@ -49,4 +75,5 @@ class FormattingDataTest extends TestCase
         // no exceptions
         $this->assertEquals($expected, $actual->toArray());
     }
+
 }
