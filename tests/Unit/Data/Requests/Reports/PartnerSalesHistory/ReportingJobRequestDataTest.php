@@ -65,7 +65,7 @@ class ReportingJobRequestDataTest extends TestCase
                 ],
                 'column_flags' => $helper->getReportName() === ReportName::partner_sales_history_detail()
                     ? [
-                        'has_sectors' => true,
+                        'has_sector' => true,
                         'has_tags' => true,
                     ]
                     : null,
@@ -123,7 +123,7 @@ class ReportingJobRequestDataTest extends TestCase
                 ],
                 'column_flags' => $helper->getReportName() === ReportName::partner_sales_history_detail()
                     ? [
-                        'has_sectors' => true,
+                        'has_sector' => true,
                         'has_tags' => true,
                     ]
                     : null,

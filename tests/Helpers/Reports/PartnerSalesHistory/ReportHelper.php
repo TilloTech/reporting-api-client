@@ -112,7 +112,7 @@ class ReportHelper extends AbstractReportHelper
     public function spoofColumnFlags(bool $enabled = true): ColumnFlagsDataInterface
     {
         return ColumnFlagsData::from([
-            'has_sectors' => $enabled,
+            'has_sector' => $enabled,
             'has_tags' => $enabled,
         ]);
     }

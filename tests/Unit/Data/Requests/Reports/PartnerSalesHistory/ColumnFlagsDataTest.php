@@ -30,12 +30,12 @@ class ColumnFlagsDataTest extends TestCase
     {
         // given
         $expected = [
-            'has_sectors' => true,
+            'has_sector' => true,
             'has_tags' => true,
         ];
         // when
         $actual = ColumnFlagsData::from([
-            'has_sectors' => true,
+            'has_sector' => true,
             'has_tags' => true,
         ]);
 
