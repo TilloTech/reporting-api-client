@@ -18,8 +18,8 @@ trait ProvidesReportRequestHelpers
     public function integratedReportRequestHelperProvider(): array
     {
         return array_merge(
-            $this->managementHubIntegratedReportRequestHelperProvider(),
-            $this->brandHubIntegratedReportRequestHelperProvider(),
+//            $this->managementHubIntegratedReportRequestHelperProvider(),
+//            $this->brandHubIntegratedReportRequestHelperProvider(),
             $this->partnerHubIntegratedReportRequestHelperProvider()
         );
     }
