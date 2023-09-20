@@ -26,6 +26,7 @@ class TransactionTypeTest extends TestCase
             ['digital_cash_out'],
             ['physical_cash_out'],
             ['link_balance_reduction'],
+            ['link_balance_credit'],
             ['partner_breakage_allocation'],
             ['tillo_breakage_allocation'],
         ];
