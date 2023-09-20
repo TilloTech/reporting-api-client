@@ -19,6 +19,7 @@ use Spatie\Enum\Enum;
  * @method static self digital_cash_out()
  * @method static self physical_cash_out()
  * @method static self link_balance_reduction()
+ * @method static self link_balance_credit()
  * @method static self partner_breakage_allocation()
  * @method static self tillo_breakage_allocation()
  */
