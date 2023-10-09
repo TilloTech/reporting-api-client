@@ -63,10 +63,29 @@ class ReportHelper extends AbstractReportHelper
             ReportName::partner_sales_history_summary()->value => FilterData::class,
             default => throw new Exception("Unexpected match value: {$this->reportName->value}"),
         };
+
+        // null/All has to exclude internal transaction types
+        $allDigital = [
+            TransactionType::digital_issuance(),
+            TransactionType::cancelled_digital_issuance(),
+            TransactionType::digital_cash_out()
+        ];
+        $allPhysical = [
+            TransactionType::physical_activation(),
+            TransactionType::physical_top_up(),
+            TransactionType::cancelled_physical_activation(),
+            TransactionType::cancelled_physical_top_up(),
+            TransactionType::physical_cash_out(),
+        ];
+        $onlyExternalTransactionTypes = [
+            'transaction_types' => array_merge($allDigital, $allPhysical)
+        ];
+
         /** @noinspection PhpUndefinedMethodInspection */
         return $class::from(array_merge(
             $this->spoofRequiredProperties(),
-            $this->spoofDateTimeRangeProperties()
+            $this->spoofDateTimeRangeProperties(),
+            $onlyExternalTransactionTypes
         ));
     }
 
