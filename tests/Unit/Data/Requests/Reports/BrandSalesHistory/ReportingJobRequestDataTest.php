@@ -53,7 +53,16 @@ class ReportingJobRequestDataTest extends TestCase
                 'partner' => null,
                 'is_flash_sale' => null,
                 'financial_relationships' => null,
-                'transaction_types' => null,
+                'transaction_types' => [
+                    'digital_issuance',
+                    'cancelled_digital_issuance',
+                    'digital_cash_out',
+                    'physical_activation',
+                    'physical_top_up',
+                    'cancelled_physical_activation',
+                    'cancelled_physical_top_up',
+                    'physical_cash_out',
+                ],
             ],
             'formatting' => [
                 'localisation' => [
