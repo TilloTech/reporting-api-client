@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace Tillo\ReportingApiClient\Tests\Integration;
 
 use Carbon\Carbon;
+use Exception;
 use Illuminate\Foundation\Testing\WithFaker;
 use Illuminate\Http\Client\RequestException;
 use Illuminate\Support\Facades\Http;
@@ -14,6 +15,7 @@ use Tillo\ReportingApiClient\Data\Requests\ListRequestedReportsRequestData;
 use Tillo\ReportingApiClient\Data\Requests\RequestReportUrlRequestData;
 use Tillo\ReportingApiClient\Data\Responses\ListRequestedReportsResponseData;
 use Tillo\ReportingApiClient\Data\Responses\ReportingJobResponseData;
+use Tillo\ReportingApiClient\DeleteRequestedReportsRequestData;
 use Tillo\ReportingApiClient\Enums\ReportStatus;
 use Tillo\ReportingApiClient\ReportingApiClient;
 use Tillo\ReportingApiClient\ReportingApiClientException;
@@ -22,6 +24,7 @@ use Tillo\ReportingApiClient\Tests\Helpers\AbstractReportHelper;
 use Tillo\ReportingApiClient\Tests\Helpers\ConfiguresData;
 use Tillo\ReportingApiClient\Tests\Helpers\ProvidesReportRequestHelpers;
 use Tillo\ReportingApiClient\Tests\Helpers\ReportHelper;
+use Illuminate\Http\Client\Request;
 
 /**
  * @covers \Tillo\ReportingApiClient\ReportingApiClient
@@ -387,6 +390,75 @@ class ReportingApiClientTest extends TestCase
             }
             $prevDate = $job->created;
         }
+    }
+
+    /**
+     * @test
+     * @throws Exception
+     */
+    public function it_deletes_a_valid_report_job()
+    {
+        // given
+        $listRequestedReportsResponse = [
+            'job_id' => 1,
+            'request_id' => $this->faker->uuid,
+            'requester_id' => '1234',
+        ];
+        $requestData = DeleteRequestedReportsRequestData::from($listRequestedReportsResponse);
+        Http::fake();
+
+        // when
+        try {
+            $this->client->deleteReport($requestData);
+        } catch (Exception) {
+            $this->fail('Delete request failed');
+        }
+
+        // then
+        Http::assertSent(fn (Request $request) => (
+            $request->toPsrRequest()->getMethod() === 'DELETE'
+            && $request->toPsrRequest()->getUri()->getPath() === sprintf('/api/jobs/%d', $requestData->job_id)
+            && $request->toPsrRequest()->getUri()->getQuery() === sprintf('request_id=%s&requester_id=%s', $requestData->request_id, $requestData->requester_id)
+        ));
+    }
+
+    /**
+     * @test
+     * @throws Exception
+     */
+    public function it_throws_an_exception_when_deleting_a_non_existent_job()
+    {
+        // given
+        $listRequestedReportsResponse = [
+            'job_id' => 1,
+            'request_id' => $this->faker->uuid,
+            'requester_id' => '1234',
+        ];
+        $requestData = DeleteRequestedReportsRequestData::from($listRequestedReportsResponse);
+        $endpointUrl = ReportingApiClient::buildDeleteReportUrl($requestData);
+        $expectedMessage = sprintf(
+            'Request %s failed to reporting-api endpoint %s.',
+            $requestData->request_id,
+            $endpointUrl
+        );
+
+        Http::fake([
+            $endpointUrl => Http::response(['detail' => []], 422)
+        ]);
+
+        // when
+        try {
+            $this->client->deleteReport($requestData);
+        } catch (ReportingApiClientException $exception) {
+            $this->assertEquals(
+                ReportingApiClient::PRE_RESPONSE_ERROR_CODE,
+                $exception->getCode()
+            );
+            $this->assertEquals($expectedMessage, $exception->getMessage());
+            return;
+        }
+        // then
+        $this->fail('Expected exception not thrown');
     }
 
     public function provideSortOrder(): array

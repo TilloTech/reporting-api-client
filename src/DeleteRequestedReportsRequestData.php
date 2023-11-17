@@ -1,0 +1,19 @@
+<?php
+
+namespace Tillo\ReportingApiClient;
+
+use Spatie\LaravelData\Attributes\Validation\Filled;
+use Spatie\LaravelData\Attributes\Validation\Uuid;
+use Spatie\LaravelData\Data;
+
+class DeleteRequestedReportsRequestData extends Data
+{
+    public function __construct(
+        #[Filled]
+        public int $job_id,
+        #[Uuid]
+        public string $request_id,
+        public string $requester_id,
+    ) {
+    }
+}
