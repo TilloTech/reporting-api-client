@@ -212,7 +212,12 @@ class ReportingApiClient
 
     public static function buildRequestReportUrl(RequestReportUrlRequestData $requestData): string
     {
-        return "/api/jobs/$requestData->job_id/url?request_id=$requestData->request_id&requester_id=$requestData->requester_id";
+        return sprintf(
+            "/api/jobs/%d/url?request_id=%s&requester_id=%s",
+            $requestData->job_id,
+            $requestData->request_id,
+            $requestData->requester_id,
+        );
     }
 
     public static function buildDeleteReportUrl(DeleteRequestedReportsRequestData $requestData): string
