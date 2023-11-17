@@ -6,16 +6,17 @@ namespace Tillo\ReportingApiClient\Tests\Integration;
 use Carbon\Carbon;
 use Exception;
 use Illuminate\Foundation\Testing\WithFaker;
+use Illuminate\Http\Client\Request;
 use Illuminate\Http\Client\RequestException;
 use Illuminate\Support\Facades\Http;
 use Orchestra\Testbench\TestCase;
 use Spatie\LaravelData\LaravelDataServiceProvider;
 use Tillo\ReportingApiClient\Data\RequestedReportData;
+use Tillo\ReportingApiClient\Data\Requests\DeleteReportsRequestData;
 use Tillo\ReportingApiClient\Data\Requests\ListRequestedReportsRequestData;
 use Tillo\ReportingApiClient\Data\Requests\RequestReportUrlRequestData;
 use Tillo\ReportingApiClient\Data\Responses\ListRequestedReportsResponseData;
 use Tillo\ReportingApiClient\Data\Responses\ReportingJobResponseData;
-use Tillo\ReportingApiClient\DeleteRequestedReportsRequestData;
 use Tillo\ReportingApiClient\Enums\ReportStatus;
 use Tillo\ReportingApiClient\ReportingApiClient;
 use Tillo\ReportingApiClient\ReportingApiClientException;
@@ -24,7 +25,6 @@ use Tillo\ReportingApiClient\Tests\Helpers\AbstractReportHelper;
 use Tillo\ReportingApiClient\Tests\Helpers\ConfiguresData;
 use Tillo\ReportingApiClient\Tests\Helpers\ProvidesReportRequestHelpers;
 use Tillo\ReportingApiClient\Tests\Helpers\ReportHelper;
-use Illuminate\Http\Client\Request;
 
 /**
  * @covers \Tillo\ReportingApiClient\ReportingApiClient
@@ -404,7 +404,7 @@ class ReportingApiClientTest extends TestCase
             'request_id' => $this->faker->uuid,
             'requester_id' => '1234',
         ];
-        $requestData = DeleteRequestedReportsRequestData::from($listRequestedReportsResponse);
+        $requestData = DeleteReportsRequestData::from($listRequestedReportsResponse);
         Http::fake();
 
         // when
@@ -434,7 +434,7 @@ class ReportingApiClientTest extends TestCase
             'request_id' => $this->faker->uuid,
             'requester_id' => '1234',
         ];
-        $requestData = DeleteRequestedReportsRequestData::from($listRequestedReportsResponse);
+        $requestData = DeleteReportsRequestData::from($listRequestedReportsResponse);
         $endpointUrl = ReportingApiClient::buildDeleteReportUrl($requestData);
         $expectedMessage = sprintf(
             'Request %s failed to reporting-api endpoint %s.',

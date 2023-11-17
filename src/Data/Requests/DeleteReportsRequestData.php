@@ -1,13 +1,13 @@
 <?php
 declare(strict_types=1);
 
-namespace Tillo\ReportingApiClient;
+namespace Tillo\ReportingApiClient\Data\Requests;
 
 use Spatie\LaravelData\Attributes\Validation\Filled;
 use Spatie\LaravelData\Attributes\Validation\Uuid;
 use Spatie\LaravelData\Data;
 
-class DeleteRequestedReportsRequestData extends Data
+class DeleteReportsRequestData extends Data
 {
     public function __construct(
         #[Filled]
