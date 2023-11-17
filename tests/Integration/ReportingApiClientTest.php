@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Http;
 use Orchestra\Testbench\TestCase;
 use Spatie\LaravelData\LaravelDataServiceProvider;
 use Tillo\ReportingApiClient\Data\RequestedReportData;
-use Tillo\ReportingApiClient\Data\Requests\DeleteReportsRequestData;
+use Tillo\ReportingApiClient\Data\Requests\DeleteReportRequestData;
 use Tillo\ReportingApiClient\Data\Requests\ListRequestedReportsRequestData;
 use Tillo\ReportingApiClient\Data\Requests\RequestReportUrlRequestData;
 use Tillo\ReportingApiClient\Data\Responses\ListRequestedReportsResponseData;
@@ -404,7 +404,7 @@ class ReportingApiClientTest extends TestCase
             'request_id' => $this->faker->uuid,
             'requester_id' => '1234',
         ];
-        $requestData = DeleteReportsRequestData::from($listRequestedReportsResponse);
+        $requestData = DeleteReportRequestData::from($listRequestedReportsResponse);
         Http::fake();
 
         // when
@@ -434,7 +434,7 @@ class ReportingApiClientTest extends TestCase
             'request_id' => $this->faker->uuid,
             'requester_id' => '1234',
         ];
-        $requestData = DeleteReportsRequestData::from($listRequestedReportsResponse);
+        $requestData = DeleteReportRequestData::from($listRequestedReportsResponse);
         $endpointUrl = ReportingApiClient::buildDeleteReportUrl($requestData);
         $expectedMessage = sprintf(
             'Request %s failed to reporting-api endpoint %s.',

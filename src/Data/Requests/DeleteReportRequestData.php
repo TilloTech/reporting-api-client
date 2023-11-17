@@ -7,7 +7,7 @@ use Spatie\LaravelData\Attributes\Validation\Filled;
 use Spatie\LaravelData\Attributes\Validation\Uuid;
 use Spatie\LaravelData\Data;
 
-class DeleteReportsRequestData extends Data
+class DeleteReportRequestData extends Data
 {
     public function __construct(
         #[Filled]

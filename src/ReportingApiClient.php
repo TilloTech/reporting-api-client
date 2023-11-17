@@ -8,7 +8,7 @@ use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Http;
 use Throwable;
-use Tillo\ReportingApiClient\Data\Requests\DeleteReportsRequestData;
+use Tillo\ReportingApiClient\Data\Requests\DeleteReportRequestData;
 use Tillo\ReportingApiClient\Data\Requests\ListRequestedReportsRequestData;
 use Tillo\ReportingApiClient\Data\Requests\ReportingJobRequestData;
 use Tillo\ReportingApiClient\Data\Requests\RequestReportUrlRequestData;
@@ -121,7 +121,7 @@ class ReportingApiClient
     /**
      * @throws ReportingApiClientException
      */
-    public function deleteReport(DeleteReportsRequestData $requestData): void
+    public function deleteReport(DeleteReportRequestData $requestData): void
     {
         $endpoint = self::buildDeleteReportUrl($requestData);
         $this->deleteRequest(
@@ -221,7 +221,7 @@ class ReportingApiClient
         );
     }
 
-    public static function buildDeleteReportUrl(DeleteReportsRequestData $requestData): string
+    public static function buildDeleteReportUrl(DeleteReportRequestData $requestData): string
     {
         return sprintf(
             "/api/jobs/%d?request_id=%s&requester_id=%s",
