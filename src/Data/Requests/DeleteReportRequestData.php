@@ -11,7 +11,7 @@ class DeleteReportRequestData extends Data
 {
     public function __construct(
         #[Filled]
-        public int $job_id,
+        public string $job_id,
         #[Uuid]
         public string $request_id,
         public string $requester_id,
