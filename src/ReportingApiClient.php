@@ -8,6 +8,7 @@ use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Http;
 use Throwable;
+use Tillo\ReportingApiClient\Data\Requests\DeleteReportRequestData;
 use Tillo\ReportingApiClient\Data\Requests\ListRequestedReportsRequestData;
 use Tillo\ReportingApiClient\Data\Requests\ReportingJobRequestData;
 use Tillo\ReportingApiClient\Data\Requests\RequestReportUrlRequestData;
@@ -118,6 +119,19 @@ class ReportingApiClient
     }
 
     /**
+     * @throws ReportingApiClientException
+     */
+    public function deleteReport(DeleteReportRequestData $requestData): void
+    {
+        $endpoint = self::buildDeleteReportUrl($requestData);
+        $this->deleteRequest(
+            $endpoint,
+            [],
+            $requestData->request_id
+        );
+    }
+
+    /**
      * Not all endpoints have requestParams
      * Not all endpoints require a unique client requestId
      * @throws ReportingApiClientException
@@ -135,6 +149,16 @@ class ReportingApiClient
     protected function postRequest(string $endpoint, ?array $requestParams = null, string $requestId = ''): Response
     {
         return $this->sendRequest('POST', $endpoint, $requestParams, $requestId);
+    }
+
+    /**
+     * Not all endpoints have requestParams
+     * Not all endpoints require a unique client requestId
+     * @throws ReportingApiClientException
+     */
+    protected function deleteRequest(string $endpoint, ?array $requestParams = null, string $requestId = ''): Response
+    {
+        return $this->sendRequest('DELETE', $endpoint, $requestParams, $requestId);
     }
 
     /**
@@ -189,7 +213,22 @@ class ReportingApiClient
 
     public static function buildRequestReportUrl(RequestReportUrlRequestData $requestData): string
     {
-        return "/api/jobs/$requestData->job_id/url?request_id=$requestData->request_id&requester_id=$requestData->requester_id";
+        return sprintf(
+            "/api/jobs/%s/url?request_id=%s&requester_id=%s",
+            $requestData->job_id,
+            $requestData->request_id,
+            $requestData->requester_id,
+        );
+    }
+
+    public static function buildDeleteReportUrl(DeleteReportRequestData $requestData): string
+    {
+        return sprintf(
+            "/api/jobs/%s?request_id=%s&requester_id=%s",
+            $requestData->job_id,
+            $requestData->request_id,
+            $requestData->requester_id,
+        );
     }
 
 }
