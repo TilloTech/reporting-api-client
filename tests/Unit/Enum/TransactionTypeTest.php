@@ -29,6 +29,7 @@ class TransactionTypeTest extends TestCase
             ['link_balance_credit'],
             ['partner_breakage_allocation'],
             ['tillo_breakage_allocation'],
+            ['digital_to_up'],
         ];
     }
 
