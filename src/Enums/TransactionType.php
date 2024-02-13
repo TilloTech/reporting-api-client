@@ -22,7 +22,7 @@ use Spatie\Enum\Enum;
  * @method static self link_balance_credit()
  * @method static self partner_breakage_allocation()
  * @method static self tillo_breakage_allocation()
- * @method static self digital_to_up()
+ * @method static self digital_top_up()
  */
 class TransactionType extends Enum
 {
