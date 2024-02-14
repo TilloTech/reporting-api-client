@@ -92,7 +92,8 @@ class ReportHelper extends AbstractReportHelper
             'transaction_types' => [
                 TransactionType::digital_issuance(),
                 TransactionType::cancelled_digital_issuance(),
-                TransactionType::digital_cash_out()
+                TransactionType::digital_cash_out(),
+                TransactionType::digital_top_up(),
             ]
         ];
     }
