@@ -56,6 +56,7 @@ class ReportingJobRequestDataTest extends TestCase
                     'digital_issuance',
                     'cancelled_digital_issuance',
                     'digital_cash_out',
+                    'digital_top_up',
                     'physical_activation',
                     'physical_top_up',
                     'cancelled_physical_activation',
@@ -118,7 +119,8 @@ class ReportingJobRequestDataTest extends TestCase
                 'transaction_types' => [
                     'digital_issuance',
                     'cancelled_digital_issuance',
-                    'digital_cash_out'
+                    'digital_cash_out',
+                    'digital_top_up',
                 ],
                 'delivery_method' => 'url',
                 'sector' => 'sector',

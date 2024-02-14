@@ -68,7 +68,8 @@ class ReportHelper extends AbstractReportHelper
         $allDigital = [
             TransactionType::digital_issuance(),
             TransactionType::cancelled_digital_issuance(),
-            TransactionType::digital_cash_out()
+            TransactionType::digital_cash_out(),
+            TransactionType::digital_top_up(),
         ];
         $allPhysical = [
             TransactionType::physical_activation(),
@@ -118,7 +119,8 @@ class ReportHelper extends AbstractReportHelper
             'transaction_types' => [
                 TransactionType::digital_issuance(),
                 TransactionType::cancelled_digital_issuance(),
-                TransactionType::digital_cash_out()
+                TransactionType::digital_cash_out(),
+                TransactionType::digital_top_up(),
             ],
             'delivery_method' => DeliveryMethod::url(),
             'sector' => 'sector',

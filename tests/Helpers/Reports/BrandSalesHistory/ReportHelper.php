@@ -74,7 +74,8 @@ class ReportHelper extends AbstractReportHelper
         $allDigital = [
             TransactionType::digital_issuance(),
             TransactionType::cancelled_digital_issuance(),
-            TransactionType::digital_cash_out()
+            TransactionType::digital_cash_out(),
+            TransactionType::digital_top_up(),
         ];
         $allPhysical = [
             TransactionType::physical_activation(),
@@ -135,7 +136,8 @@ class ReportHelper extends AbstractReportHelper
             'transaction_types' => [
                 TransactionType::digital_issuance(),
                 TransactionType::cancelled_digital_issuance(),
-                TransactionType::digital_cash_out()
+                TransactionType::digital_cash_out(),
+                TransactionType::digital_top_up()
             ],
         ];
         if ($this->reportName->equals(ReportName::brand_sales_history())) {

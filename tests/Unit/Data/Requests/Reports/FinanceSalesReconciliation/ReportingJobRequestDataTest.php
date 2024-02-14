@@ -109,7 +109,8 @@ class ReportingJobRequestDataTest extends TestCase
                 'transaction_types' => [
                     'digital_issuance',
                     'cancelled_digital_issuance',
-                    'digital_cash_out'
+                    'digital_cash_out',
+                    'digital_top_up',
                 ]
             ],
             'formatting' => [
