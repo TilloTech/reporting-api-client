@@ -33,10 +33,10 @@ class FormattingDataTest extends TestCase
         // given
         $helper = new ReportHelper(ReportName::brand_sales_history());
         $localisation = $helper->spoofLocalisation();
-        $columnFlags = null;
+        $columnFlags = $helper->spoofColumnFlags();
         $expected = [
             'localisation' => $localisation->toArray(),
-            'column_flags' => null
+            'column_flags' => $columnFlags->toArray()
         ];
         // when
         $actual = FormattingData::from([

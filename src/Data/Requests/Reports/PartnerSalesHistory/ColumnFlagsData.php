@@ -11,7 +11,7 @@ class ColumnFlagsData extends Data implements ColumnFlagsDataInterface
     public function __construct(
         public bool $has_sector,
         public bool $has_tags,
-        public bool $has_international_payments,
+        public bool $has_international_payments = false,
     ) {
     }
 

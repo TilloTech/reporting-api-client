@@ -9,7 +9,7 @@ use Tillo\ReportingApiClient\Interfaces\ColumnFlagsDataInterface;
 class ColumnFlagsData extends Data implements ColumnFlagsDataInterface
 {
     public function __construct(
-        public bool $has_international_payments,
+        public bool $has_international_payments = false,
     ) {
     }
 

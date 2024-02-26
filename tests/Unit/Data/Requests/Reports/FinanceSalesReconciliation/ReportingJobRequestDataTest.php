@@ -65,7 +65,11 @@ class ReportingJobRequestDataTest extends TestCase
                     'date_format' => 'Y/m/d',
                     'number_format' => ',.'
                 ],
-                'column_flags' => null,
+                'column_flags' => $helper->getReportName() === ReportName::finance_sales_reconciliation()
+                    ? [
+                        'has_international_payments' => true,
+                    ]
+                    : null,
             ],
             'requester_id' => ReportHelper::TEST_DOUBLE_MH_FINANCE_REQUESTER_ID
         ];
@@ -119,7 +123,11 @@ class ReportingJobRequestDataTest extends TestCase
                     'date_format' => 'Y/m/d',
                     'number_format' => ',.'
                 ],
-                'column_flags' => null,
+                'column_flags' => $helper->getReportName() === ReportName::finance_sales_reconciliation()
+                    ? [
+                        'has_international_payments' => true,
+                    ]
+                    : null,
             ],
             'requester_id' => ReportHelper::TEST_DOUBLE_MH_FINANCE_REQUESTER_ID
         ];
