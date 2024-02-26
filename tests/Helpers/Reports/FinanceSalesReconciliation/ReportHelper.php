@@ -5,9 +5,12 @@ namespace Tillo\ReportingApiClient\Tests\Helpers\Reports\FinanceSalesReconciliat
 
 use Tillo\ReportingApiClient\Data\Formatting\FormattingData;
 use Tillo\ReportingApiClient\Data\Requests\ReportingJobRequestData;
+use Tillo\ReportingApiClient\Data\Requests\Reports\FinanceSalesReconciliation\ColumnFlagsData;
 use Tillo\ReportingApiClient\Enums\FinancialRelationship;
+use Tillo\ReportingApiClient\Enums\ReportName;
 use Tillo\ReportingApiClient\Enums\SaleStatus;
 use Tillo\ReportingApiClient\Enums\TransactionType;
+use Tillo\ReportingApiClient\Interfaces\ColumnFlagsDataInterface;
 use Tillo\ReportingApiClient\Interfaces\FilterDataInterface;
 use Tillo\ReportingApiClient\Data\Requests\Reports\FinanceSalesReconciliation\FilterData;
 use Tillo\ReportingApiClient\Tests\Helpers\AbstractReportHelper;
@@ -21,7 +24,9 @@ class ReportHelper extends AbstractReportHelper
             'filters' => $this->spoofJobFiltersMinimal(),
             'formatting' => FormattingData::from([
                 'localisation' => $this->spoofLocalisation(),
-                'column_flags' => null
+                'column_flags' => $this->reportName === ReportName::finance_sales_reconciliation()
+                    ? $this->spoofColumnFlags()
+                    : null
             ]),
             'file_extension' => 'csv',
             'request_id' => $this->uuid,
@@ -36,7 +41,9 @@ class ReportHelper extends AbstractReportHelper
             'filters' => $this->spoofJobFiltersMaximal(),
             'formatting' => FormattingData::from([
                 'localisation' => $this->spoofLocalisation(),
-                'column_flags' => null
+                'column_flags' => $this->reportName === ReportName::finance_sales_reconciliation()
+                    ? $this->spoofColumnFlags()
+                    : null
             ]),
             'file_extension' => 'csv',
             'request_id' => $this->uuid,
@@ -96,5 +103,12 @@ class ReportHelper extends AbstractReportHelper
                 TransactionType::digital_top_up(),
             ]
         ];
+    }
+
+    public function spoofColumnFlags(bool $enabled = true): ColumnFlagsDataInterface
+    {
+        return ColumnFlagsData::from([
+            'has_international_payments' => $enabled,
+        ]);
     }
 }

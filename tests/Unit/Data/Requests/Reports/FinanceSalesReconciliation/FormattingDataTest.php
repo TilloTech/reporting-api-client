@@ -31,12 +31,12 @@ class FormattingDataTest extends TestCase
     public function it_builds_from_array()
     {
         // given
-        $helper = new ReportHelper(ReportName::brand_sales_history());
+        $helper = new ReportHelper(ReportName::finance_sales_reconciliation());
         $localisation = $helper->spoofLocalisation();
-        $columnFlags = null;
+        $columnFlags = $helper->spoofColumnFlags();
         $expected = [
             'localisation' => $localisation->toArray(),
-            'column_flags' => null
+            'column_flags' => $columnFlags->toArray()
         ];
         // when
         $actual = FormattingData::from([
