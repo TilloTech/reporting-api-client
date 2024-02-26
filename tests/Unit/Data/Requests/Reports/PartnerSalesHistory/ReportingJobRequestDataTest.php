@@ -77,6 +77,7 @@ class ReportingJobRequestDataTest extends TestCase
                     ? [
                         'has_sector' => true,
                         'has_tags' => true,
+                        'has_international_payments' => true
                     ]
                     : null,
             ],
@@ -136,6 +137,7 @@ class ReportingJobRequestDataTest extends TestCase
                     ? [
                         'has_sector' => true,
                         'has_tags' => true,
+                        'has_international_payments' => true,
                     ]
                     : null,
             ],

@@ -135,6 +135,7 @@ class ReportHelper extends AbstractReportHelper
         return ColumnFlagsData::from([
             'has_sector' => $enabled,
             'has_tags' => $enabled,
+            'has_international_payments' => $enabled,
         ]);
     }
 }
