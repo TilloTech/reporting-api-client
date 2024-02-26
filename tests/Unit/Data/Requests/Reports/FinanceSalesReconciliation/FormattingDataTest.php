@@ -31,7 +31,7 @@ class FormattingDataTest extends TestCase
     public function it_builds_from_array()
     {
         // given
-        $helper = new ReportHelper(ReportName::brand_sales_history());
+        $helper = new ReportHelper(ReportName::finance_sales_reconciliation());
         $localisation = $helper->spoofLocalisation();
         $columnFlags = $helper->spoofColumnFlags();
         $expected = [
