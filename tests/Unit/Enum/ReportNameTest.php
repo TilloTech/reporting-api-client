@@ -24,6 +24,9 @@ class ReportNameTest extends TestCase
               ['brand-sales-history'],
               ['partner-sales-history-detail'],
               ['partner-sales-history-summary'],
+              ['cross-month-sales-and-fulfilment'],
+              ['sales-summary-by-month-for-sales-and-cos'],
+              ['sales-summary-by-month-for-fee-invoicing'],
           ];
       }
 }

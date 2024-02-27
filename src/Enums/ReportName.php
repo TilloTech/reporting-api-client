@@ -17,6 +17,9 @@ use Tillo\ReportingApiClient\Traits\HasKebabCaseEnums;
  * @method static self brand_sales_history()
  * @method static self partner_sales_history_detail()
  * @method static self partner_sales_history_summary()
+ * @method static self cross_month_sales_and_fulfilment()
+ * @method static self sales_summary_by_month_for_sales_and_cos()
+ * @method static self sales_summary_by_month_for_fee_invoicing()
  */
 class ReportName extends Enum
 {
