@@ -22,6 +22,7 @@ class FilterData extends RangedFilterData
         public string                     $currency,
 
         // optional
+        public array|null                 $source_pot_currency = null,
         public string|null                $brand,
         #[WithCast(DeliveryMethodCast::class)]
         public DeliveryMethod|null        $delivery_method,

@@ -87,6 +87,7 @@ class ReportHelper extends AbstractReportHelper
             'brand' => 'brand',
             'brand_company' => 'brand_company',
             'currency' => 'GBP',
+            'source_pot_currency' => ['GBP'],
             'maximum_face_value' => '1000.00',
             'minimum_face_value' => '1.00',
             'partner' => 'partner',

@@ -49,6 +49,7 @@ class ReportingJobRequestDataTest extends TestCase
                 'start_datetime' => AbstractReportHelper::fixtureStartDateTime(),
                 'end_datetime' => AbstractReportHelper::fixtureEndDateTime(),
                 'currency' => "GBP",
+                'source_pot_currency' => null,
                 'brand' => null,
                 'discount_type' => null,
                 'financial_relationships' => null,
@@ -111,6 +112,7 @@ class ReportingJobRequestDataTest extends TestCase
                 'start_datetime' => AbstractReportHelper::fixtureStartDateTime(),
                 'end_datetime' => AbstractReportHelper::fixtureEndDateTime(),
                 'currency' => "GBP",
+                'source_pot_currency' => ['GBP'],
                 'brand' => 'brand',
                 'discount_type' => 'standard-discount',
                 'financial_relationships' => [
