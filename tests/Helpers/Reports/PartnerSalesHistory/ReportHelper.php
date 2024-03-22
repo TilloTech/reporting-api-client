@@ -110,6 +110,7 @@ class ReportHelper extends AbstractReportHelper
     protected function spoofOptionalProperties(): array
     {
         return [
+            'source_pot_currency' => ['GBP'],
             'brand' => 'brand',
             'discount_type' => DiscountType::standard_discount(),
             'financial_relationships' => [
