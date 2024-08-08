@@ -27,6 +27,7 @@ class ReportNameTest extends TestCase
               ['cross-month-sales-and-fulfilment'],
               ['sales-summary-by-month-for-sales-and-cos'],
               ['sales-summary-by-month-for-fee-invoicing'],
+              ['unknown'],
           ];
       }
 }

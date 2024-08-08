@@ -10,6 +10,7 @@ use Illuminate\Validation\ValidationException;
 use Orchestra\Testbench\TestCase;
 use Spatie\LaravelData\LaravelDataServiceProvider;
 use Tillo\ReportingApiClient\Data\MqMessages\ReportStatusUpdateData;
+use Tillo\ReportingApiClient\Enums\ReportName;
 
 class ReportStatusUpdateDataTest extends TestCase
 {
@@ -150,20 +151,13 @@ class ReportStatusUpdateDataTest extends TestCase
     /**
      * @test
      */
-    public function it_validates_report_name_is_enum()
+    public function it_transforms_unexpected_report_name_to_unknown()
     {
         $this->validMessage['report_name'] = 'bar';
-        try {
-            ReportStatusUpdateData::validate($this->validMessage);
-        } catch (BadMethodCallException $e) {
-            $this->assertStringStartsWith(
-                "There's no value bar defined for enum",
-                $e->getMessage()
-            );
-            return;
-        }
+        $reportStatusUpdateData = ReportStatusUpdateData::validate($this->validMessage);
 
-        $this->fail('Expected BadMethodCallException but none got');
+
+        $this->assertSame($reportStatusUpdateData->report_name, ReportName::unknown());
     }
 
 
