@@ -12,6 +12,6 @@ class ReportNameCast implements Cast
 {
     public function cast(DataProperty $property, mixed $value): ReportName
     {
-        return ReportName::from($value);
+        return ReportName::tryFrom($value) ?? ReportName::unknown();
     }
 }

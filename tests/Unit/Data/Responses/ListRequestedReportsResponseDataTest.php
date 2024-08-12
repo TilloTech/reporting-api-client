@@ -63,7 +63,7 @@ class ListRequestedReportsResponseDataTest extends TestCase
     /**
      * @test
      */
-    public function unknown_report_names_are_ignored()
+    public function unexpected_report_names_are_ignored()
     {
         $this->expectNotToPerformAssertions();
         $data = ListRequestedReportsResponseData::from([
@@ -71,7 +71,7 @@ class ListRequestedReportsResponseDataTest extends TestCase
             'jobs' => [
                 [
                     'job_id' => 999,
-                    'report_name' => 'unknown',
+                    'report_name' => 'unexpected_report_name',
                     'status' => 'processing',
                     'file_extension' => 'csv',
                     'created' => '2023-03-01 01:02:03',
