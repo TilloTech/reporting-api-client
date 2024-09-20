@@ -14,6 +14,7 @@ use Tillo\ReportingApiClient\Data\Requests\Reports\BrandSalesHistory\BrandCompan
 use Tillo\ReportingApiClient\Data\Requests\Reports\BrandSalesHistory\BrandFilterData;
 use Tillo\ReportingApiClient\Data\Requests\Reports\FinanceSalesReconciliation\FilterData as FinanceFilterData;
 use Tillo\ReportingApiClient\Data\Requests\Reports\PartnerSalesHistory\FilterData as PartnerFilterData;
+use Tillo\ReportingApiClient\Data\Requests\Reports\Unknown\UnknownFilterData;
 use Tillo\ReportingApiClient\Enums\ReportName;
 use Tillo\ReportingApiClient\Enums\ReportStatus;
 use Tillo\ReportingApiClient\Interfaces\FilterDataInterface;
@@ -53,7 +54,9 @@ class RequestedReportData extends Data
             ReportName::sales_summary_by_month_for_fee_invoicing()->value => FinanceFilterData::from($job['filters']),
             ReportName::partner_sales_history_detail()->value,
             ReportName::partner_sales_history_summary()->value => PartnerFilterData::from($job['filters']),
+            default => UnknownFilterData::from($job['filters'])
         };
+
         return parent::from($job);
     }
 }

@@ -16,15 +16,4 @@ class ListRequestedReportsResponseData extends Data
         public DataCollection $jobs
     ) {
     }
-
-    public static function from($payload): static
-    {
-        if (isset($payload['jobs']) && is_array($payload['jobs'])) {
-            // filter out unknown report names
-            $payload['jobs'] = collect($payload['jobs'])->filter(
-                fn($item) => !is_null(ReportName::tryFrom($item['report_name'] ?? ''))
-            );
-        }
-        return parent::from($payload);
-    }
 }
