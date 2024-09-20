@@ -63,7 +63,7 @@ class ListRequestedReportsResponseDataTest extends TestCase
     /**
      * @test
      */
-    public function unexpected_report_names_are_not_filtered_out()
+    public function unexpected_report_names_will_accept_any_data_in_filters_array()
     {
         $this->expectNotToPerformAssertions();
         $data = ListRequestedReportsResponseData::from([
@@ -76,8 +76,9 @@ class ListRequestedReportsResponseDataTest extends TestCase
                     'file_extension' => 'csv',
                     'created' => '2023-03-01 01:02:03',
                     'filters' => [
-                        'start_datetime' => '2023-03-01 01:02:03',
-                        'end_datetime' => '2023-03-01 01:02:03'
+                        'random_field_1' => 'random_value',
+                        'random_field_2' => 1234,
+                        'random_field_3' => [],
                     ],
                     'scheduled_job_id' => null
                 ]
