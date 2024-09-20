@@ -63,7 +63,7 @@ class ListRequestedReportsResponseDataTest extends TestCase
     /**
      * @test
      */
-    public function unexpected_report_names_are_ignored()
+    public function unexpected_report_names_are_not_filtered_out()
     {
         $this->expectNotToPerformAssertions();
         $data = ListRequestedReportsResponseData::from([
