@@ -20,11 +20,6 @@ class UnknownFilterDataTest extends TestCase
         ];
     }
 
-    protected function defineEnvironment($app): void
-    {
-        $this->configureData($app);
-    }
-
     /** @test */
     public function it_creates_dto_properties_from_payload(): void
     {
