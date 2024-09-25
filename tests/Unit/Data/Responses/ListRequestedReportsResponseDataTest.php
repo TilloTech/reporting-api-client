@@ -65,33 +65,42 @@ class ListRequestedReportsResponseDataTest extends TestCase
      */
     public function unexpected_report_names_without_start_and_end_datetime_filters_will_be_ignored()
     {
+        $jobData =  [
+            'report_name' => 'unexpected_report_name',
+            'status' => 'processing',
+            'file_extension' => 'csv',
+            'created' => '2023-03-01 01:02:03',
+            'scheduled_job_id' => null
+        ];
+
         $data = ListRequestedReportsResponseData::from([
             'error' => null,
             'jobs' => [
                 [
                     'job_id' => 998,
-                    'report_name' => 'unexpected_report_name_1',
-                    'status' => 'processing',
-                    'file_extension' => 'csv',
-                    'created' => '2023-03-01 01:02:03',
+                    ...$jobData,
                     'filters' => [
                         'start_datetime' => '2023-03-01 01:02:03',
                         'end_datetime' => '2023-03-01 01:02:03',
-                        'random_field' => [],
-                    ],
-                    'scheduled_job_id' => null
+                        'random_field' => []
+                    ]
                 ],
                 [
                     'job_id' => 999,
-                    'report_name' => 'unexpected_report_name_2',
-                    'status' => 'processing',
-                    'file_extension' => 'csv',
-                    'created' => '2023-03-01 01:02:03',
+                    ...$jobData,
                     'filters' => [
-                        'random_field' => [],
+                        'start_datetime' => '2023-03-01 01:02:03',
+                        'random_field' => 'abcd',
+                    ]
+                ],
+                [
+                    'job_id' => 1000,
+                    ...$jobData,
+                    'filters' => [
+                        'end_datetime' => '2023-03-01 01:02:03',
+                        'random_field' => 1234,
                     ],
-                    'scheduled_job_id' => null
-                ]
+                ],
             ]
         ]);
 
