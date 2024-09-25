@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace Tillo\ReportingApiClient\Tests\Unit\Data\Responses;
 
+use DateTime;
 use Orchestra\Testbench\TestCase;
 use Spatie\LaravelData\LaravelDataServiceProvider;
 use Tillo\ReportingApiClient\Data\Responses\ListRequestedReportsResponseData;
@@ -59,32 +60,43 @@ class ListRequestedReportsResponseDataTest extends TestCase
         ]);
         $data->toArray();
     }
-
     /**
      * @test
      */
-    public function unexpected_report_names_will_accept_any_data_in_filters_array()
+    public function unexpected_report_names_without_start_and_end_datetime_filters_will_be_ignored()
     {
-        $this->expectNotToPerformAssertions();
         $data = ListRequestedReportsResponseData::from([
             'error' => null,
             'jobs' => [
                 [
-                    'job_id' => 999,
-                    'report_name' => 'unexpected_report_name',
+                    'job_id' => 998,
+                    'report_name' => 'unexpected_report_name_1',
                     'status' => 'processing',
                     'file_extension' => 'csv',
                     'created' => '2023-03-01 01:02:03',
                     'filters' => [
-                        'random_field_1' => 'random_value',
-                        'random_field_2' => 1234,
-                        'random_field_3' => [],
+                        'start_datetime' => '2023-03-01 01:02:03',
+                        'end_datetime' => '2023-03-01 01:02:03',
+                        'random_field' => [],
+                    ],
+                    'scheduled_job_id' => null
+                ],
+                [
+                    'job_id' => 999,
+                    'report_name' => 'unexpected_report_name_2',
+                    'status' => 'processing',
+                    'file_extension' => 'csv',
+                    'created' => '2023-03-01 01:02:03',
+                    'filters' => [
+                        'random_field' => [],
                     ],
                     'scheduled_job_id' => null
                 ]
             ]
         ]);
-        $data->toArray();
+
+        $this->assertCount(1, $data->jobs);
+        $this->assertEquals(998, $data->jobs[0]->job_id);
     }
 
     protected function spoofJobsForEachReport(): array
