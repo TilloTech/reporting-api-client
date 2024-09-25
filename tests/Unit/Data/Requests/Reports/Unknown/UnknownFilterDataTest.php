@@ -33,8 +33,8 @@ class UnknownFilterDataTest extends TestCase
         $filterData = UnknownFilterData::from($payload);
 
         // Assert
-        $this->assertEquals($filterData->unknown_property, 'unknown-value');
-        $this->assertEquals($filterData->unknown_property2, 2);
+        $this->assertEquals('unknown-value', $filterData->unknown_property);
+        $this->assertEquals(2, $filterData->unknown_property2);
 
         $this->assertEquals($payload, $filterData->toArray());
     }
@@ -67,8 +67,6 @@ class UnknownFilterDataTest extends TestCase
 
         // Act
         $filterData = UnknownFilterData::from($payload);
-        $toArrayData = $filterData->toArray();
-        $allData = $filterData->all();
 
         // Assert
         $this->assertInstanceOf(DateTime::class, $filterData->start_datetime);

@@ -3,7 +3,6 @@ declare(strict_types=1);
 
 namespace Tillo\ReportingApiClient\Tests\Unit\Data\Responses;
 
-use DateTime;
 use Orchestra\Testbench\TestCase;
 use Spatie\LaravelData\LaravelDataServiceProvider;
 use Tillo\ReportingApiClient\Data\Responses\ListRequestedReportsResponseData;
