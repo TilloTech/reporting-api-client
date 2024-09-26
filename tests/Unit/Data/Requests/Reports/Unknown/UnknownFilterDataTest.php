@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Unit\Data\Requests\Reports\Unknown;
+namespace Tillo\ReportingApiClient\Tests\Unit\Data\Requests\Reports\Unknown;
 
 use DateTime;
 use Orchestra\Testbench\TestCase;
