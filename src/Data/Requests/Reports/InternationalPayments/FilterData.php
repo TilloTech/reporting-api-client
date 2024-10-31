@@ -13,7 +13,7 @@ class FilterData extends RangedFilterData
         public DateTime $start_datetime,
         public DateTime $end_datetime,
         // optional
-        public array $status,
+        public string $status,
     ) {
     }
 
