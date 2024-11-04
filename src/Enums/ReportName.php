@@ -20,6 +20,7 @@ use Tillo\ReportingApiClient\Traits\HasKebabCaseEnums;
  * @method static self sales_summary_by_month_for_sales_and_cos()
  * @method static self sales_summary_by_month_for_fee_invoicing()
  * @method static self finance_storefront_sales_reconciliation()
+ * @method static self unredeemed_secure_links()
  * @method static self unknown()
  */
 class ReportName extends Enum

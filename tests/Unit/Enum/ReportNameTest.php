@@ -28,6 +28,7 @@ class ReportNameTest extends TestCase
               ['sales-summary-by-month-for-sales-and-cos'],
               ['sales-summary-by-month-for-fee-invoicing'],
               ['finance-storefront-sales-reconciliation'],
+              ['unredeemed-secure-links'],
               ['unknown'],
           ];
       }
