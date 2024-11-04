@@ -30,6 +30,7 @@ class ReportNameTest extends TestCase
               ['finance-international-payments-fx-trade'],
               ['finance-international-payments-fx-trade-settlement'],
               ['finance-storefront-sales-reconciliation'],
+              ['unredeemed-secure-links'],
               ['unknown'],
           ];
       }

@@ -22,6 +22,7 @@ use Tillo\ReportingApiClient\Traits\HasKebabCaseEnums;
  * @method static self finance_international_payments_fx_trade()
  * @method static self finance_international_payments_fx_trade_settlement()
  * @method static self finance_storefront_sales_reconciliation()
+ * @method static self unredeemed_secure_links()
  * @method static self unknown()
  */
 class ReportName extends Enum
