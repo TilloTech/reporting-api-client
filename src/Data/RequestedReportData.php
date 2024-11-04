@@ -13,6 +13,7 @@ use Tillo\ReportingApiClient\Casts\ReportStatusCast;
 use Tillo\ReportingApiClient\Data\Requests\Reports\BrandSalesHistory\BrandCompanyFilterData;
 use Tillo\ReportingApiClient\Data\Requests\Reports\BrandSalesHistory\BrandFilterData;
 use Tillo\ReportingApiClient\Data\Requests\Reports\FinanceSalesReconciliation\FilterData as FinanceFilterData;
+use Tillo\ReportingApiClient\Data\Requests\Reports\InternationalPayments\FilterData as InternationalPaymentsFilterData;
 use Tillo\ReportingApiClient\Data\Requests\Reports\PartnerSalesHistory\FilterData as PartnerFilterData;
 use Tillo\ReportingApiClient\Data\Requests\Reports\Unknown\UnknownFilterData;
 use Tillo\ReportingApiClient\Enums\ReportName;
@@ -56,6 +57,8 @@ class RequestedReportData extends Data
             ReportName::unredeemed_secure_links()->value => FinanceFilterData::from($job['filters']),
             ReportName::partner_sales_history_detail()->value,
             ReportName::partner_sales_history_summary()->value => PartnerFilterData::from($job['filters']),
+            ReportName::finance_international_payments_fx_trade()->value,
+            ReportName::finance_international_payments_fx_trade_settlement()->value => InternationalPaymentsFilterData::from($job['filters']),
             default => UnknownFilterData::from($job['filters'])
         };
 
