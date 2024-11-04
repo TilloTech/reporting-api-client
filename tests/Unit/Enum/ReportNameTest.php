@@ -29,6 +29,7 @@ class ReportNameTest extends TestCase
               ['sales-summary-by-month-for-fee-invoicing'],
               ['finance-international-payments-fx-trade'],
               ['finance-international-payments-fx-trade-settlement'],
+              ['finance-storefront-sales-reconciliation'],
               ['unknown'],
           ];
       }
