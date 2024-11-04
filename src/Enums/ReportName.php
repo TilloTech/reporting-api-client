@@ -1,7 +1,6 @@
 <?php
 declare(strict_types=1);
 
-
 namespace Tillo\ReportingApiClient\Enums;
 
 use Spatie\Enum\Enum;
@@ -20,6 +19,7 @@ use Tillo\ReportingApiClient\Traits\HasKebabCaseEnums;
  * @method static self cross_month_sales_and_fulfilment()
  * @method static self sales_summary_by_month_for_sales_and_cos()
  * @method static self sales_summary_by_month_for_fee_invoicing()
+ * @method static self finance_storefront_sales_reconciliation()
  * @method static self unknown()
  */
 class ReportName extends Enum
