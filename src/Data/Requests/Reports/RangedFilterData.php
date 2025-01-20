@@ -10,8 +10,9 @@ use Tillo\ReportingApiClient\Interfaces\FilterDataInterface;
 abstract class RangedFilterData extends Data implements FilterDataInterface
 {
 
-    public static function from($payload): static
+    public static function from(mixed ...$data): static
     {
+        $payload = $data[0];
         if (is_array($payload)){
             foreach (['start_datetime', 'end_datetime'] as $key){
                 $payload[$key] = self::normalizedDateTime($payload[$key]);

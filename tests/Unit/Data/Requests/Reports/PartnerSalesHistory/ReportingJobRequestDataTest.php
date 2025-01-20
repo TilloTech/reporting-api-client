@@ -192,7 +192,7 @@ class ReportingJobRequestDataTest extends TestCase
         } catch (ValidationException $e) {
             // assert
             $this->assertSame([
-                'The request id must be a valid UUID.'
+                'The request id field must be a valid UUID.'
             ], $e->validator->errors()->messages()['request_id']);
             return;
         }

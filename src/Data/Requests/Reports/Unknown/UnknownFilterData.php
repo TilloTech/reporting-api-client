@@ -24,9 +24,9 @@ class UnknownFilterData extends Data implements FilterDataInterface
 
         unset($this->filters);
     }
-    public static function from($payload): static
+    public static function from(mixed ...$payload): static
     {
-        return parent::from(['filters' => $payload]);
+        return parent::from(['filters' => $payload[0]]);
     }
 
     public function toArray(): array

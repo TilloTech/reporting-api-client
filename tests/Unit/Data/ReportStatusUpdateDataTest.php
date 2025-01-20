@@ -61,7 +61,7 @@ class ReportStatusUpdateDataTest extends TestCase
         } catch (ValidationException $e) {
             $this->assertSame([
                 'id' => [
-                    'The id must be a valid UUID.'
+                    'The id field must be a valid UUID.'
                 ]
             ], $e->validator->errors()->messages());
             return;
@@ -77,7 +77,7 @@ class ReportStatusUpdateDataTest extends TestCase
     {
         $this->validMessage['status'] = 'foo';
         try {
-            ReportStatusUpdateData::validate($this->validMessage);
+            ReportStatusUpdateData::validateAndCreate($this->validMessage);
         } catch (BadMethodCallException $e) {
             $this->assertStringStartsWith(
                 "There's no value foo defined for enum",
@@ -96,7 +96,7 @@ class ReportStatusUpdateDataTest extends TestCase
     {
         $this->validMessage['job_type'] = 'bar';
         try {
-            ReportStatusUpdateData::validate($this->validMessage);
+            ReportStatusUpdateData::validateAndCreate($this->validMessage);
         } catch (BadMethodCallException $e) {
             $this->assertStringStartsWith(
                 "There's no value bar defined for enum",
@@ -119,7 +119,7 @@ class ReportStatusUpdateDataTest extends TestCase
         } catch (ValidationException $e) {
             $this->assertSame([
                 'job_id' => [
-                    'The job id field must have a value.'
+                    'The job id field is required.'
                 ]
             ], $e->validator->errors()->messages());
             return;
@@ -139,7 +139,7 @@ class ReportStatusUpdateDataTest extends TestCase
         } catch (ValidationException $e) {
             $this->assertSame([
                 'user_id' => [
-                    'The user id field must have a value.'
+                    'The user id field is required.'
                 ]
             ], $e->validator->errors()->messages());
             return;
@@ -154,7 +154,7 @@ class ReportStatusUpdateDataTest extends TestCase
     public function it_transforms_unexpected_report_name_to_unknown()
     {
         $this->validMessage['report_name'] = 'bar';
-        $reportStatusUpdateData = ReportStatusUpdateData::validate($this->validMessage);
+        $reportStatusUpdateData = ReportStatusUpdateData::validateAndCreate($this->validMessage);
 
 
         $this->assertSame($reportStatusUpdateData->report_name, ReportName::unknown());
