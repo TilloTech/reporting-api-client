@@ -3,18 +3,14 @@ version: 2.1
 jobs:
   test:
     docker:
-      # Use a PHP Docker image with Composer pre-installed
-      - image: circleci/php:8.2-cli
+      - image: cimg/php:8.2
     steps:
-      # Step 1: Checkout your code
       - checkout
 
-      # Step 2: Install dependencies
       - run:
           name: Install Dependencies
           command: composer install --prefer-dist --no-progress --no-scripts --no-interaction
 
-      # Step 3: Run the tests
       - run:
           name: Run Tests
           command: composer test
