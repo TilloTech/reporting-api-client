@@ -18,7 +18,6 @@ use Tillo\ReportingApiClient\Data\Requests\Reports\PartnerSalesHistory\FilterDat
 use Tillo\ReportingApiClient\Data\Requests\Reports\Unknown\UnknownFilterData;
 use Tillo\ReportingApiClient\Enums\ReportName;
 use Tillo\ReportingApiClient\Enums\ReportStatus;
-use Tillo\ReportingApiClient\Interfaces\FilterDataInterface;
 
 class RequestedReportData extends Data
 {
@@ -36,7 +35,7 @@ class RequestedReportData extends Data
         public string                          $file_extension,
 
         public DateTime            $created,
-        public FilterDataInterface $filters,
+        public $filters,
         public ?string             $scheduled_job_id
     ) {
     }
