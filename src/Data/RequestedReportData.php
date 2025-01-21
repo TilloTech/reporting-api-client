@@ -18,6 +18,7 @@ use Tillo\ReportingApiClient\Data\Requests\Reports\PartnerSalesHistory\FilterDat
 use Tillo\ReportingApiClient\Data\Requests\Reports\Unknown\UnknownFilterData;
 use Tillo\ReportingApiClient\Enums\ReportName;
 use Tillo\ReportingApiClient\Enums\ReportStatus;
+use Tillo\ReportingApiClient\Interfaces\FilterDataInterface;
 
 class RequestedReportData extends Data
 {

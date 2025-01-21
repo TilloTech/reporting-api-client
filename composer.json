@@ -3,7 +3,7 @@
     "description": "PHP client for reporting-service API",
     "type": "library",
     "require": {
-        "php" : "^8.1|^8.2",
+        "php" : "^8.2",
         "ext-json": "*",
         "spatie/enum": "^3.13",
         "spatie/laravel-data": "^4.1",
