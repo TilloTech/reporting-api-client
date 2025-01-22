@@ -14,8 +14,9 @@ class FormattingData extends Data
     ) {
     }
 
-    public static function from($payload): static
+    public static function from(mixed ...$data): static
     {
+        $payload = $data[0];
         // ADR: for deeply nested DTOs, a peculiarity of spatie v1 package's DataFromSomethingResolver/DataFromArrayResolver
         // seems to cause a call to from where the payload is already the desired dto
         // This fix feels weird, but cannot find a neater way around it

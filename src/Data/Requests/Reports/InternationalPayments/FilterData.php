@@ -17,8 +17,9 @@ class FilterData extends RangedFilterData
     ) {
     }
 
-    public static function from($payload): static
+    public static function from(mixed ...$data): static
     {
+        $payload = $data[0];
         if (isset($payload['start_date'])) {
             $payload['start_datetime'] = Carbon::parse($payload['start_date'], 'UTC');
         }

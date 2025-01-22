@@ -18,7 +18,6 @@ use Tillo\ReportingApiClient\Data\Requests\Reports\PartnerSalesHistory\FilterDat
 use Tillo\ReportingApiClient\Data\Requests\Reports\Unknown\UnknownFilterData;
 use Tillo\ReportingApiClient\Enums\ReportName;
 use Tillo\ReportingApiClient\Enums\ReportStatus;
-use Tillo\ReportingApiClient\Interfaces\FilterDataInterface;
 
 class RequestedReportData extends Data
 {
@@ -27,23 +26,23 @@ class RequestedReportData extends Data
         public int                 $job_id,
 
         #[WithCast(ReportNameCast::class)]
-        public ReportName          $report_name,
+        public ReportName                      $report_name,
 
         #[WithCast(ReportStatusCast::class)]
-        public ReportStatus        $status,
+        public ReportStatus                    $status,
 
         #[In(['csv', 'xls', 'xlsx'])]
-        public string              $file_extension,
+        public string                          $file_extension,
 
         public DateTime            $created,
-        public FilterDataInterface $filters,
+        public $filters,
         public ?string             $scheduled_job_id
     ) {
     }
 
-    public static function from($payload): static
+    public static function from(mixed ...$payload): static
     {
-        $job = $payload;
+        $job = $payload[0];
         $job['filters'] = match ($job['report_name']){
             ReportName::agency_sales_history()->value,
             ReportName::brand_company_sales_history()->value => BrandCompanyFilterData::from($job['filters']),
