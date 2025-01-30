@@ -23,27 +23,28 @@ class RequestedReportData extends Data
 {
     public function __construct(
         #[Filled]
-        public int                 $job_id,
+        public int          $job_id,
 
         #[WithCast(ReportNameCast::class)]
-        public ReportName                      $report_name,
+        public ReportName   $report_name,
 
         #[WithCast(ReportStatusCast::class)]
-        public ReportStatus                    $status,
+        public ReportStatus $status,
 
         #[In(['csv', 'xls', 'xlsx'])]
-        public string                          $file_extension,
+        public string       $file_extension,
 
-        public DateTime            $created,
-        public $filters,
-        public ?string             $scheduled_job_id
-    ) {
+        public DateTime     $created,
+        public              $filters,
+        public ?string      $scheduled_job_id
+    )
+    {
     }
 
     public static function from(mixed ...$payload): static
     {
         $job = $payload[0];
-        $job['filters'] = match ($job['report_name']){
+        $job['filters'] = match ($job['report_name']) {
             ReportName::agency_sales_history()->value,
             ReportName::brand_company_sales_history()->value => BrandCompanyFilterData::from($job['filters']),
             ReportName::brand_sales_history()->value => BrandFilterData::from($job['filters']),
@@ -53,7 +54,8 @@ class RequestedReportData extends Data
             ReportName::sales_summary_by_month_for_sales_and_cos()->value,
             ReportName::sales_summary_by_month_for_fee_invoicing()->value,
             ReportName::finance_storefront_sales_reconciliation()->value,
-            ReportName::unredeemed_secure_links()->value => FinanceFilterData::from($job['filters']),
+            ReportName::unredeemed_secure_links()->value,
+            ReportName::intercompany_sales()->value => FinanceFilterData::from($job['filters']),
             ReportName::partner_sales_history_detail()->value,
             ReportName::partner_sales_history_summary()->value => PartnerFilterData::from($job['filters']),
             ReportName::finance_international_payments_fx_trade()->value,
