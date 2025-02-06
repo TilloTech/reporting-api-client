@@ -53,7 +53,7 @@ class RequestedReportData extends Data
             ReportName::finance_in_flight_sales_transactions()->value,
             ReportName::cross_month_sales_and_fulfilment()->value,
             ReportName::sales_summary_by_month_for_sales_and_cos()->value,
-            ReportName::sales_summary_by_month_for_fee_invoicing()->value,
+            ReportName::sales_summary_by_month_fee_invoicing()->value,
             ReportName::finance_storefront_sales_reconciliation()->value,
             ReportName::unredeemed_secure_links()->value,
             ReportName::intercompany_sales()->value => FinanceFilterData::from($job['filters']),
