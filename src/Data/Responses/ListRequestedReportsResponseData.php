@@ -16,6 +16,7 @@ class ListRequestedReportsResponseData extends Data
         public DataCollection $jobs
     ) {
     }
+
     public static function from(mixed ...$data): static
     {
         $payload = $data[0];

@@ -46,4 +46,28 @@ class RequestedReportDataTest extends TestCase
         $this->addToAssertionCount(1);
     }
 
+    /**
+     * @test
+     * @dataProvider integratedReportRequestHelperProvider
+     */
+    public function selects_the_right_filter_cast_class_for_the_report_type(string $helperClass, string $reportName, string $expectedFilterClass): void
+    {
+        $helper = new $helperClass($reportName);
+        $listRequestedReportsResponse = [
+            'job_id' => 1,
+            'report_name' => $reportName,
+            'status' => ReportStatus::completed()->value,
+            'file_extension' => 'CSV',
+            'created' => '2023-03-01 00:00:00',
+            'filters' => $helper->spoofJobFiltersMaximal(),
+            'scheduled_job_id' => null
+        ];
+
+        // Act
+        $data = RequestedReportData::from($listRequestedReportsResponse);
+
+        // Assert
+        $this->assertInstanceOf($expectedFilterClass, $data->filters);
+    }
+
 }
