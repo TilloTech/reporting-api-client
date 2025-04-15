@@ -29,7 +29,8 @@ class ReportStatusUpdateDataTest extends TestCase
             'job_type' => 'ad-hoc',
             'job_id' => '123',
             'user_id' => '234',
-            'report_name' => 'finance-sales-reconciliation'
+            'report_name' => 'finance-sales-reconciliation',
+            'external_id' => 'externalId1234'
         ];
     }
 
@@ -46,7 +47,6 @@ class ReportStatusUpdateDataTest extends TestCase
     public function it_builds_from_valid_message()
     {
         $this->expectNotToPerformAssertions();
-        // all keys are required fields
         ReportStatusUpdateData::from($this->validMessage);
     }
 
@@ -148,6 +148,48 @@ class ReportStatusUpdateDataTest extends TestCase
         $this->fail('Expected ValidationException but none got');
     }
 
+     /**
+     * @test
+     */
+    public function it_validates_external_id_can_be_missing()
+    {
+        unset($this->validMessage['external_id']);
+        $data = ReportStatusUpdateData::validate($this->validMessage);
+
+        $this->assertArrayNotHasKey('external_id', $data);
+    }
+
+        /**
+     * @test
+     */
+    public function it_validates_external_id_can_be_empty()
+    {
+        $this->validMessage['external_id'] = '';
+        $data = ReportStatusUpdateData::validate($this->validMessage);
+
+        $this->assertEmpty($data['external_id']);
+    }
+
+    /**
+     * @test
+     */
+    public function it_validates_external_id_must_be_a_string()
+    {
+         $this->validMessage['external_id'] = 123;
+        try {
+            ReportStatusUpdateData::validate($this->validMessage);
+        } catch (ValidationException $e) {
+            $this->assertSame([
+                'external_id' => [
+                    'The external id field must be a string.'
+                ]
+            ], $e->validator->errors()->messages());
+            return;
+        }
+
+        $this->fail('Expected ValidationException but none got');
+    }
+
     /**
      * @test
      */
@@ -159,6 +201,4 @@ class ReportStatusUpdateDataTest extends TestCase
 
         $this->assertSame($reportStatusUpdateData->report_name, ReportName::unknown());
     }
-
-
 }
