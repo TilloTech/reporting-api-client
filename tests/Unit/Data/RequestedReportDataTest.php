@@ -40,7 +40,8 @@ class RequestedReportDataTest extends TestCase
             'file_extension' => 'CSV',
             'created' => '2023-03-01 00:00:00',
             'filters' => $helper->spoofJobFiltersMaximal(),
-            'scheduled_job_id' => null
+            'scheduled_job_id' => null,
+            'external_job_id' => 'externalJobId123',
         ];
         RequestedReportData::from($listRequestedReportsResponse);
         $this->addToAssertionCount(1);
@@ -60,7 +61,8 @@ class RequestedReportDataTest extends TestCase
             'file_extension' => 'CSV',
             'created' => '2023-03-01 00:00:00',
             'filters' => $helper->spoofJobFiltersMaximal(),
-            'scheduled_job_id' => null
+            'scheduled_job_id' => null,
+            'external_job_id' => 'externalJobId123',
         ];
 
         // Act
