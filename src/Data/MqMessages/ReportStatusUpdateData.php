@@ -39,7 +39,7 @@ class ReportStatusUpdateData extends Data
         public ReportName       $report_name,
 
         #[Nullable]
-        public ?string $external_id,
+        public ?string          $external_job_id,
     ){}
 
     /**

@@ -30,7 +30,7 @@ class ReportStatusUpdateDataTest extends TestCase
             'job_id' => '123',
             'user_id' => '234',
             'report_name' => 'finance-sales-reconciliation',
-            'external_id' => 'externalId1234'
+            'external_job_id' => 'externalJobId1234'
         ];
     }
 
@@ -151,37 +151,37 @@ class ReportStatusUpdateDataTest extends TestCase
      /**
      * @test
      */
-    public function it_validates_external_id_can_be_missing()
+    public function it_validates_external_job_id_can_be_missing()
     {
-        unset($this->validMessage['external_id']);
+        unset($this->validMessage['external_job_id']);
         $data = ReportStatusUpdateData::validate($this->validMessage);
 
-        $this->assertArrayNotHasKey('external_id', $data);
+        $this->assertArrayNotHasKey('external_job_id', $data);
     }
 
         /**
      * @test
      */
-    public function it_validates_external_id_can_be_empty()
+    public function it_validates_external_job_id_can_be_empty()
     {
-        $this->validMessage['external_id'] = '';
+        $this->validMessage['external_job_id'] = '';
         $data = ReportStatusUpdateData::validate($this->validMessage);
 
-        $this->assertEmpty($data['external_id']);
+        $this->assertEmpty($data['external_job_id']);
     }
 
     /**
      * @test
      */
-    public function it_validates_external_id_must_be_a_string()
+    public function it_validates_external_job_id_must_be_a_string()
     {
-         $this->validMessage['external_id'] = 123;
+         $this->validMessage['external_job_id'] = 123;
         try {
             ReportStatusUpdateData::validate($this->validMessage);
         } catch (ValidationException $e) {
             $this->assertSame([
-                'external_id' => [
-                    'The external id field must be a string.'
+                'external_job_id' => [
+                    'The external job id field must be a string.'
                 ]
             ], $e->validator->errors()->messages());
             return;
