@@ -291,6 +291,7 @@ class ReportingApiClientTest extends TestCase
             'job_id' => $job->job_id,
             'request_id' => $this->faker->uuid,
             'requester_id' => $requester_id,
+            'external_job_id' => $job->external_job_id,
         ]);
 
         // when
@@ -403,6 +404,7 @@ class ReportingApiClientTest extends TestCase
             'job_id' => 1,
             'request_id' => $this->faker->uuid,
             'requester_id' => '1234',
+            'external_job_id' => '5555',
         ];
         $requestData = DeleteReportRequestData::from($listRequestedReportsResponse);
         Http::fake();
@@ -417,7 +419,7 @@ class ReportingApiClientTest extends TestCase
         // then
         Http::assertSent(fn (Request $request) => (
             $request->toPsrRequest()->getMethod() === 'DELETE'
-            && $request->toPsrRequest()->getUri()->getPath() === sprintf('/api/jobs/%d', $requestData->job_id)
+            && $request->toPsrRequest()->getUri()->getPath() === sprintf('/api/jobs/%d', $requestData->external_job_id)
             && $request->toPsrRequest()->getUri()->getQuery() === sprintf('request_id=%s&requester_id=%s', $requestData->request_id, $requestData->requester_id)
         ));
     }
