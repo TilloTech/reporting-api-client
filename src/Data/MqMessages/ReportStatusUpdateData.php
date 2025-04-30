@@ -29,8 +29,8 @@ class ReportStatusUpdateData extends Data
         #[WithCast(JobTypeCast::class)]
         public JobType          $job_type,
 
-        #[Filled]
-        public string           $job_id,
+        #[Nullable]
+        public ?string          $job_id,
 
         #[Filled]
         public string           $user_id,

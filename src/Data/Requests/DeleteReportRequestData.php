@@ -11,8 +11,8 @@ use Spatie\LaravelData\Data;
 class DeleteReportRequestData extends Data
 {
     public function __construct(
-        #[Filled]
-        public string $job_id,
+        #[Nullable]
+        public ?string $job_id,
         #[Uuid]
         public string $request_id,
         public string $requester_id,

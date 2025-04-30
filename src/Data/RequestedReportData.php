@@ -19,8 +19,8 @@ use Tillo\ReportingApiClient\Interfaces\FilterDataInterface;
 class RequestedReportData extends Data
 {
     public function __construct(
-        #[Filled]
-        public int                 $job_id,
+        #[Nullable]
+        public ?int                $job_id,
 
         #[WithCast(ReportNameCast::class)]
         public ReportName          $report_name,

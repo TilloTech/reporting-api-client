@@ -12,7 +12,8 @@ class RequestReportUrlRequestData extends Data
     public function __construct(
         #[Uuid]
         public string   $request_id,
-        public string   $job_id,
+        #[Nullable]
+        public ?string   $job_id,
         public string   $requester_id,
         #[Nullable]
         public ?string  $external_job_id,
