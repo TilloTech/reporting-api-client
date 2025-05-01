@@ -4,9 +4,8 @@ declare(strict_types=1);
 namespace Tillo\ReportingApiClient\Data;
 
 use DateTime;
-use Spatie\LaravelData\Attributes\Validation\Filled;
 use Spatie\LaravelData\Attributes\Validation\In;
-use Spatie\LaravelData\Attributes\Validation\Nullable;
+use Spatie\LaravelData\Attributes\Validation\Required;
 use Spatie\LaravelData\Attributes\WithCast;
 use Spatie\LaravelData\Data;
 use Tillo\ReportingApiClient\Casts\FiltersCast;
@@ -19,9 +18,6 @@ use Tillo\ReportingApiClient\Interfaces\FilterDataInterface;
 class RequestedReportData extends Data
 {
     public function __construct(
-        #[Filled]
-        public int                 $job_id,
-
         #[WithCast(ReportNameCast::class)]
         public ReportName          $report_name,
 
@@ -38,7 +34,7 @@ class RequestedReportData extends Data
 
         public ?string             $scheduled_job_id,
 
-        #[Nullable]
-        public ?string             $external_job_id,
+        #[Required]
+        public string             $external_job_id,
     ) {}
 }

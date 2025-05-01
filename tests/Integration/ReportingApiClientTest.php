@@ -168,7 +168,7 @@ class ReportingApiClientTest extends TestCase
         // given
         // fake a request
         $requestData = RequestReportUrlRequestData::from([
-            'job_id' => '0',
+            'external_job_id' => '0',
             'request_id' => $this->faker->uuid,
             'requester_id' => '67890',
         ]);
@@ -288,7 +288,7 @@ class ReportingApiClientTest extends TestCase
         $job = $this->pickFirstCompletedJob($requester_id);
 
         $requestData = RequestReportUrlRequestData::from([
-            'job_id' => $job->job_id,
+            'external_job_id' => $job->job_id,
             'request_id' => $this->faker->uuid,
             'requester_id' => $requester_id,
         ]);
@@ -400,7 +400,7 @@ class ReportingApiClientTest extends TestCase
     {
         // given
         $listRequestedReportsResponse = [
-            'job_id' => 1,
+            'external_job_id' => 1,
             'request_id' => $this->faker->uuid,
             'requester_id' => '1234',
         ];
@@ -417,7 +417,7 @@ class ReportingApiClientTest extends TestCase
         // then
         Http::assertSent(fn (Request $request) => (
             $request->toPsrRequest()->getMethod() === 'DELETE'
-            && $request->toPsrRequest()->getUri()->getPath() === sprintf('/api/jobs/%d', $requestData->job_id)
+            && $request->toPsrRequest()->getUri()->getPath() === sprintf('/api/jobs/%d', $requestData->external_job_id)
             && $request->toPsrRequest()->getUri()->getQuery() === sprintf('request_id=%s&requester_id=%s', $requestData->request_id, $requestData->requester_id)
         ));
     }
@@ -430,7 +430,7 @@ class ReportingApiClientTest extends TestCase
     {
         // given
         $listRequestedReportsResponse = [
-            'job_id' => 1,
+            'external_job_id' => 1,
             'request_id' => $this->faker->uuid,
             'requester_id' => '1234',
         ];

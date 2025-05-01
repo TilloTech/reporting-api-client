@@ -215,7 +215,7 @@ class ReportingApiClient
     {
         return sprintf(
             "/api/jobs/%s/url?request_id=%s&requester_id=%s",
-            $requestData->job_id,
+            $requestData->external_job_id,
             $requestData->request_id,
             $requestData->requester_id,
         );
@@ -225,7 +225,7 @@ class ReportingApiClient
     {
         return sprintf(
             "/api/jobs/%s?request_id=%s&requester_id=%s",
-            $requestData->job_id,
+            $requestData->external_job_id,
             $requestData->request_id,
             $requestData->requester_id,
         );

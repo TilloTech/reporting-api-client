@@ -79,7 +79,7 @@ abstract class AbstractReportHelper implements ReportHelper
     {
         return ReportingJobResponseData::from([
                 'error' => null,
-                'job_id' => 1,
+                'external_job_id' => 1,
         ]);
     }
 
@@ -90,7 +90,7 @@ abstract class AbstractReportHelper implements ReportHelper
     {
         $filters = ($maximalFilters ? $this->spoofJobFiltersMaximal() : $this->spoofJobFiltersMinimal())->toArray();
         return [
-            'job_id' => $jobId,
+            'external_job_id' => $jobId,
             'report_name' => $this->reportName->value,
             'status' => ReportStatus::processing()->value,
             'file_extension' => 'csv',

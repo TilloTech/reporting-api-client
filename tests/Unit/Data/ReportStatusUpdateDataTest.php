@@ -27,7 +27,6 @@ class ReportStatusUpdateDataTest extends TestCase
             'id' => Uuid::uuid(),
             'status' => 'completed',
             'job_type' => 'ad-hoc',
-            'job_id' => '123',
             'user_id' => '234',
             'report_name' => 'finance-sales-reconciliation',
             'external_job_id' => 'externalJobId1234'
@@ -108,25 +107,6 @@ class ReportStatusUpdateDataTest extends TestCase
         $this->fail('Expected BadMethodCallException but none got');
     }
 
-    /**
-     * @test
-     */
-    public function it_validates_job_id_is_filled()
-    {
-        $this->validMessage['job_id'] = '';
-        try {
-            ReportStatusUpdateData::validate($this->validMessage);
-        } catch (ValidationException $e) {
-            $this->assertSame([
-                'job_id' => [
-                    'The job id field is required.'
-                ]
-            ], $e->validator->errors()->messages());
-            return;
-        }
-
-        $this->fail('Expected ValidationException but none got');
-    }
 
     /**
      * @test

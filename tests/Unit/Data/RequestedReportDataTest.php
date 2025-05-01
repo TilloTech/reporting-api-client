@@ -34,7 +34,6 @@ class RequestedReportDataTest extends TestCase
     {
         $helper = new $helperClass($reportName);
         $listRequestedReportsResponse = [
-            'job_id' => 1,
             'report_name' => $reportName,
             'status' => ReportStatus::completed()->value,
             'file_extension' => 'CSV',
@@ -55,7 +54,6 @@ class RequestedReportDataTest extends TestCase
     {
         $helper = new $helperClass($reportName);
         $listRequestedReportsResponse = [
-            'job_id' => 1,
             'report_name' => $reportName,
             'status' => ReportStatus::completed()->value,
             'file_extension' => 'CSV',
