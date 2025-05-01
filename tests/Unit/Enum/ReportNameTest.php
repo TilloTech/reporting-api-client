@@ -32,6 +32,7 @@ class ReportNameTest extends TestCase
               ['finance-storefront-sales-reconciliation'],
               ['unredeemed-secure-links'],
               ['intercompany-sales'],
+              ['self-billing'],
               ['unknown'],
           ];
       }
