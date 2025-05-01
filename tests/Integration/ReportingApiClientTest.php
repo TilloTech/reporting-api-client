@@ -288,7 +288,7 @@ class ReportingApiClientTest extends TestCase
         $job = $this->pickFirstCompletedJob($requester_id);
 
         $requestData = RequestReportUrlRequestData::from([
-            'external_job_id' => $job->job_id,
+            'external_job_id' => $job->external_job_id,
             'request_id' => $this->faker->uuid,
             'requester_id' => $requester_id,
         ]);

@@ -86,11 +86,11 @@ abstract class AbstractReportHelper implements ReportHelper
     /**
      * This spoofs response data for an item in list-requested-reports response
      */
-    public function spoofListRequestedJobArrayElement(int $jobId, bool $maximalFilters = true): array
+    public function spoofListRequestedJobArrayElement(int $externalJobId, bool $maximalFilters = true): array
     {
         $filters = ($maximalFilters ? $this->spoofJobFiltersMaximal() : $this->spoofJobFiltersMinimal())->toArray();
         return [
-            'external_job_id' => $jobId,
+            'external_job_id' => $externalJobId,
             'report_name' => $this->reportName->value,
             'status' => ReportStatus::processing()->value,
             'file_extension' => 'csv',
