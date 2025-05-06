@@ -111,26 +111,6 @@ class ReportStatusUpdateDataTest extends TestCase
     /**
      * @test
      */
-    public function it_validates_job_id_is_filled()
-    {
-        $this->validMessage['job_id'] = '';
-        try {
-            ReportStatusUpdateData::validate($this->validMessage);
-        } catch (ValidationException $e) {
-            $this->assertSame([
-                'job_id' => [
-                    'The job id field is required.'
-                ]
-            ], $e->validator->errors()->messages());
-            return;
-        }
-
-        $this->fail('Expected ValidationException but none got');
-    }
-
-    /**
-     * @test
-     */
     public function it_validates_user_id_is_filled()
     {
         $this->validMessage['user_id'] = '';
@@ -148,6 +128,16 @@ class ReportStatusUpdateDataTest extends TestCase
         $this->fail('Expected ValidationException but none got');
     }
 
+    /**
+     * @test
+     */
+    public function it_validates_external_id_can_be_missing()
+    {
+        unset($this->validMessage['external_id']);
+        $data = ReportStatusUpdateData::validate($this->validMessage);
+        $this->assertArrayNotHasKey('external_id', $data);
+    }
+
      /**
      * @test
      */
@@ -159,7 +149,7 @@ class ReportStatusUpdateDataTest extends TestCase
         $this->assertArrayNotHasKey('external_job_id', $data);
     }
 
-        /**
+    /**
      * @test
      */
     public function it_validates_external_job_id_can_be_empty()
@@ -168,6 +158,26 @@ class ReportStatusUpdateDataTest extends TestCase
         $data = ReportStatusUpdateData::validate($this->validMessage);
 
         $this->assertEmpty($data['external_job_id']);
+    }
+
+    /**
+     * @test
+     */
+    public function it_validates_job_id_must_be_a_string()
+    {
+        $this->validMessage['job_id'] = 123;
+        try {
+            ReportStatusUpdateData::validate($this->validMessage);
+        } catch (ValidationException $e) {
+            $this->assertSame([
+                'job_id' => [
+                    'The job id field must be a string.'
+                ]
+            ], $e->validator->errors()->messages());
+            return;
+        }
+
+        $this->fail('Expected ValidationException but none got');
     }
 
     /**

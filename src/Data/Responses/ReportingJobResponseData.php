@@ -10,7 +10,8 @@ class ReportingJobResponseData extends Data
 {
     public function __construct(
         public ?string $error,
-        public int $job_id,
+        #[Nullable]
+        public ?int $job_id,
         #[Nullable]
         public ?string $external_job_id,
     )
