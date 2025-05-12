@@ -56,6 +56,6 @@ interface ReportHelper
     /**
      * This spoofs response data for an item in list-requested-reports response
      */
-    public function spoofListRequestedJobArrayElement(string $externalJobId, bool $maximalFilters = true): array;
+    public function spoofListRequestedJobArrayElement(int $jobId, bool $maximalFilters = true): array;
 
 }
