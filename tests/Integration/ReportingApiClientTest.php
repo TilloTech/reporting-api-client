@@ -301,6 +301,31 @@ class ReportingApiClientTest extends TestCase
         $this->assertStringStartsWith('http', $reportUrl);
     }
 
+    /**
+     * @test
+     * @group api-contract
+     */
+    public function it_uses_the_fallback_job_id_in_url_creation_when_external_id_null(): void
+    {
+        // given
+        $requester_id = ReportHelper::TEST_DOUBLE_MH_FINANCE_REQUESTER_ID;
+        // any completed job will do as source of url
+        $job = $this->pickFirstCompletedJob($requester_id);
+
+        $requestData = RequestReportUrlRequestData::from([
+            'job_id' => $job->job_id,
+            'request_id' => $this->faker->uuid,
+            'requester_id' => $requester_id,
+            'external_job_id' => null,
+        ]);
+
+        // when
+        $reportUrl = $this->client->requestReportUrl($requestData);
+
+        // then
+        $this->assertStringStartsWith('http', $reportUrl);
+    }
+
     private function pickFirstCompletedJob(string $requesterId): RequestedReportData
     {
         $requestData = ListRequestedReportsRequestData::from([
