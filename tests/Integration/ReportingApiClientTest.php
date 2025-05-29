@@ -288,9 +288,33 @@ class ReportingApiClientTest extends TestCase
         $job = $this->pickFirstCompletedJob($requester_id);
 
         $requestData = RequestReportUrlRequestData::from([
-            'external_job_id' => $job->external_job_id,
             'request_id' => $this->faker->uuid,
             'requester_id' => $requester_id,
+            'external_job_id' => $job->external_job_id,
+        ]);
+
+        // when
+        $reportUrl = $this->client->requestReportUrl($requestData);
+
+        // then
+        $this->assertStringStartsWith('http', $reportUrl);
+    }
+
+    /**
+     * @test
+     * @group api-contract
+     */
+    public function it_uses_the_fallback_job_id_in_url_creation_when_external_id_null(): void
+    {
+        // given
+        $requester_id = ReportHelper::TEST_DOUBLE_MH_FINANCE_REQUESTER_ID;
+        // any completed job will do as source of url
+        $job = $this->pickFirstCompletedJob($requester_id);
+
+        $requestData = RequestReportUrlRequestData::from([
+            'request_id' => $this->faker->uuid,
+            'requester_id' => $requester_id,
+            'external_job_id' => null,
         ]);
 
         // when
@@ -400,9 +424,9 @@ class ReportingApiClientTest extends TestCase
     {
         // given
         $listRequestedReportsResponse = [
-            'external_job_id' => 1,
             'request_id' => $this->faker->uuid,
             'requester_id' => '1234',
+            'external_job_id' => '5555',
         ];
         $requestData = DeleteReportRequestData::from($listRequestedReportsResponse);
         Http::fake();

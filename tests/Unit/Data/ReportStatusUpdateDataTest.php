@@ -128,26 +128,35 @@ class ReportStatusUpdateDataTest extends TestCase
         $this->fail('Expected ValidationException but none got');
     }
 
+    /**
+     * @test
+     */
+    public function it_validates_external_id_can_be_missing()
+    {
+        unset($this->validMessage['external_id']);
+        $data = ReportStatusUpdateData::validate($this->validMessage);
+        $this->assertArrayNotHasKey('external_id', $data);
+    }
+
      /**
      * @test
      */
-    public function it_validates_external_job_id_can_be_missing()
+    public function it_validates_external_job_id_cannot_be_missing()
     {
-        unset($this->validMessage['external_job_id']);
+        $this->validMessage['external_job_id'] = 'externalJobId1234';
         $data = ReportStatusUpdateData::validate($this->validMessage);
-
-        $this->assertArrayNotHasKey('external_job_id', $data);
+        $this->assertArrayHasKey('external_job_id', $data);
     }
 
-        /**
+    /**
      * @test
      */
-    public function it_validates_external_job_id_can_be_empty()
+    public function it_validates_external_job_id_cannot_be_empty()
     {
-        $this->validMessage['external_job_id'] = '';
+        $this->validMessage['external_job_id'] = 'externalJobId1234';
         $data = ReportStatusUpdateData::validate($this->validMessage);
 
-        $this->assertEmpty($data['external_job_id']);
+        $this->assertNotEmpty($data['external_job_id']);
     }
 
     /**

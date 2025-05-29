@@ -116,22 +116,22 @@ class ListRequestedReportsResponseDataTest extends TestCase
         $brandSalesHistoryHelper = new BrandReportHelper(ReportName::brand_sales_history()->value);
         $partnerSalesHistoryHelper = new PartnerReportHelper(ReportName::partner_sales_history_detail()->value);
 
-        $jobId = 1;
+        $externalJobId = '1';
         return [
             // maximal
-            $financeSalesReconciliationHelper->spoofListRequestedJobArrayElement($jobId++),
-            $financeInFlightSalesTransactionsHelper->spoofListRequestedJobArrayElement($jobId++),
-            $agencySalesHistoryHelper->spoofListRequestedJobArrayElement($jobId++),
-            $brandCompanySalesHistoryHelper->spoofListRequestedJobArrayElement($jobId++),
-            $brandSalesHistoryHelper->spoofListRequestedJobArrayElement($jobId++),
-            $partnerSalesHistoryHelper->spoofListRequestedJobArrayElement($jobId++),
+            $financeSalesReconciliationHelper->spoofListRequestedJobArrayElement($externalJobId),
+            $financeInFlightSalesTransactionsHelper->spoofListRequestedJobArrayElement($externalJobId),
+            $agencySalesHistoryHelper->spoofListRequestedJobArrayElement($externalJobId),
+            $brandCompanySalesHistoryHelper->spoofListRequestedJobArrayElement($externalJobId),
+            $brandSalesHistoryHelper->spoofListRequestedJobArrayElement($externalJobId),
+            $partnerSalesHistoryHelper->spoofListRequestedJobArrayElement($externalJobId),
             // minimal
-            $financeSalesReconciliationHelper->spoofListRequestedJobArrayElement($jobId++, false),
-            $financeInFlightSalesTransactionsHelper->spoofListRequestedJobArrayElement($jobId++, false),
-            $agencySalesHistoryHelper->spoofListRequestedJobArrayElement($jobId++, false),
-            $brandCompanySalesHistoryHelper->spoofListRequestedJobArrayElement($jobId++, false),
-            $brandSalesHistoryHelper->spoofListRequestedJobArrayElement($jobId++, false),
-            $partnerSalesHistoryHelper->spoofListRequestedJobArrayElement($jobId, false),
+            $financeSalesReconciliationHelper->spoofListRequestedJobArrayElement($externalJobId, false),
+            $financeInFlightSalesTransactionsHelper->spoofListRequestedJobArrayElement($externalJobId, false),
+            $agencySalesHistoryHelper->spoofListRequestedJobArrayElement($externalJobId, false),
+            $brandCompanySalesHistoryHelper->spoofListRequestedJobArrayElement($externalJobId, false),
+            $brandSalesHistoryHelper->spoofListRequestedJobArrayElement($externalJobId, false),
+            $partnerSalesHistoryHelper->spoofListRequestedJobArrayElement($externalJobId, false),
         ];
     }
 }
