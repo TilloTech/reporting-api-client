@@ -79,6 +79,7 @@ abstract class AbstractReportHelper implements ReportHelper
     {
         return ReportingJobResponseData::from([
                 'error' => null,
+                'external_job_id' => $this->uuid,
         ]);
     }
 

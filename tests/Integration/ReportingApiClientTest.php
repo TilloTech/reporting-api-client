@@ -314,7 +314,7 @@ class ReportingApiClientTest extends TestCase
         $requestData = RequestReportUrlRequestData::from([
             'request_id' => $this->faker->uuid,
             'requester_id' => $requester_id,
-            'external_job_id' => null,
+            'external_job_id' => $job->external_job_id,
         ]);
 
         // when
