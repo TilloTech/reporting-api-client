@@ -168,7 +168,7 @@ class ReportingApiClientTest extends TestCase
         // given
         // fake a request
         $requestData = RequestReportUrlRequestData::from([
-            'job_id' => '0',
+            'external_job_id' => '0',
             'request_id' => $this->faker->uuid,
             'requester_id' => '67890',
         ]);
@@ -288,7 +288,6 @@ class ReportingApiClientTest extends TestCase
         $job = $this->pickFirstCompletedJob($requester_id);
 
         $requestData = RequestReportUrlRequestData::from([
-            'job_id' => $job->job_id,
             'request_id' => $this->faker->uuid,
             'requester_id' => $requester_id,
             'external_job_id' => $job->external_job_id,
@@ -313,10 +312,9 @@ class ReportingApiClientTest extends TestCase
         $job = $this->pickFirstCompletedJob($requester_id);
 
         $requestData = RequestReportUrlRequestData::from([
-            'job_id' => $job->job_id,
             'request_id' => $this->faker->uuid,
             'requester_id' => $requester_id,
-            'external_job_id' => null,
+            'external_job_id' => $job->external_job_id,
         ]);
 
         // when
@@ -426,7 +424,6 @@ class ReportingApiClientTest extends TestCase
     {
         // given
         $listRequestedReportsResponse = [
-            'job_id' => 1,
             'request_id' => $this->faker->uuid,
             'requester_id' => '1234',
             'external_job_id' => '5555',
@@ -457,7 +454,7 @@ class ReportingApiClientTest extends TestCase
     {
         // given
         $listRequestedReportsResponse = [
-            'job_id' => 1,
+            'external_job_id' => 1,
             'request_id' => $this->faker->uuid,
             'requester_id' => '1234',
         ];

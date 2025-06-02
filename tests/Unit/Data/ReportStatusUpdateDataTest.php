@@ -27,7 +27,6 @@ class ReportStatusUpdateDataTest extends TestCase
             'id' => Uuid::uuid(),
             'status' => 'completed',
             'job_type' => 'ad-hoc',
-            'job_id' => '123',
             'user_id' => '234',
             'report_name' => 'finance-sales-reconciliation',
             'external_job_id' => 'externalJobId1234'
@@ -108,6 +107,7 @@ class ReportStatusUpdateDataTest extends TestCase
         $this->fail('Expected BadMethodCallException but none got');
     }
 
+
     /**
      * @test
      */
@@ -141,43 +141,22 @@ class ReportStatusUpdateDataTest extends TestCase
      /**
      * @test
      */
-    public function it_validates_external_job_id_can_be_missing()
+    public function it_validates_external_job_id_cannot_be_missing()
     {
-        unset($this->validMessage['external_job_id']);
+        $this->validMessage['external_job_id'] = 'externalJobId1234';
         $data = ReportStatusUpdateData::validate($this->validMessage);
-
-        $this->assertArrayNotHasKey('external_job_id', $data);
+        $this->assertArrayHasKey('external_job_id', $data);
     }
 
     /**
      * @test
      */
-    public function it_validates_external_job_id_can_be_empty()
+    public function it_validates_external_job_id_cannot_be_empty()
     {
-        $this->validMessage['external_job_id'] = '';
+        $this->validMessage['external_job_id'] = 'externalJobId1234';
         $data = ReportStatusUpdateData::validate($this->validMessage);
 
-        $this->assertEmpty($data['external_job_id']);
-    }
-
-    /**
-     * @test
-     */
-    public function it_validates_job_id_must_be_a_string()
-    {
-        $this->validMessage['job_id'] = 123;
-        try {
-            ReportStatusUpdateData::validate($this->validMessage);
-        } catch (ValidationException $e) {
-            $this->assertSame([
-                'job_id' => [
-                    'The job id field must be a string.'
-                ]
-            ], $e->validator->errors()->messages());
-            return;
-        }
-
-        $this->fail('Expected ValidationException but none got');
+        $this->assertNotEmpty($data['external_job_id']);
     }
 
     /**

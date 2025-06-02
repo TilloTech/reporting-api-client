@@ -6,7 +6,7 @@ namespace Tillo\ReportingApiClient\Data\MqMessages;
 
 use JsonException;
 use Spatie\LaravelData\Attributes\Validation\Filled;
-use Spatie\LaravelData\Attributes\Validation\Nullable;
+use Spatie\LaravelData\Attributes\Validation\Required;
 use Spatie\LaravelData\Attributes\Validation\Uuid;
 use Spatie\LaravelData\Attributes\WithCast;
 use Spatie\LaravelData\Data;
@@ -29,17 +29,14 @@ class ReportStatusUpdateData extends Data
         #[WithCast(JobTypeCast::class)]
         public JobType          $job_type,
 
-        #[Nullable]
-        public ?string          $job_id,
-
         #[Filled]
         public string           $user_id,
 
         #[WithCast(ReportNameCast::class)]
         public ReportName       $report_name,
 
-        #[Nullable]
-        public ?string          $external_job_id,
+        #[Required]
+        public string          $external_job_id,
     ){}
 
     /**

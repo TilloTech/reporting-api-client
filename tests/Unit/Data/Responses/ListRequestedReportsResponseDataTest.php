@@ -76,7 +76,7 @@ class ListRequestedReportsResponseDataTest extends TestCase
             'error' => null,
             'jobs' => [
                 [
-                    'job_id' => 998,
+                    'external_job_id' => 998,
                     ...$jobData,
                     'filters' => [
                         'start_datetime' => '2023-03-01 01:02:03',
@@ -85,7 +85,7 @@ class ListRequestedReportsResponseDataTest extends TestCase
                     ]
                 ],
                 [
-                    'job_id' => 999,
+                    'external_job_id' => 999,
                     ...$jobData,
                     'filters' => [
                         'start_datetime' => '2023-03-01 01:02:03',
@@ -93,7 +93,7 @@ class ListRequestedReportsResponseDataTest extends TestCase
                     ]
                 ],
                 [
-                    'job_id' => 1000,
+                    'external_job_id' => 1000,
                     ...$jobData,
                     'filters' => [
                         'end_datetime' => '2023-03-01 01:02:03',
@@ -104,7 +104,7 @@ class ListRequestedReportsResponseDataTest extends TestCase
         ]);
 
         $this->assertCount(1, $data->jobs);
-        $this->assertEquals(998, $data->jobs[0]->job_id);
+        $this->assertEquals(998, $data->jobs[0]->external_job_id);
     }
 
     protected function spoofJobsForEachReport(): array

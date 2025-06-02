@@ -39,7 +39,7 @@ class RequestReportUrlRequestDataTest extends TestCase
         try {
             RequestReportUrlRequestData::validate([
                 'request_id' => $request_id,
-                'job_id' => "12345",
+                'external_job_id' => "12345",
                 'requester_id' => AbstractReportHelper::fixtureStartDateTime(),
             ]);
         } catch (ValidationException $e) {
