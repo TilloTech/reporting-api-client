@@ -19,12 +19,12 @@ trait ProvidesReportRequestHelpers
      * Integrated means api supports, and we have clients using it (ie core!)
      * @return array[]
      */
-    public function integratedReportRequestHelperProvider(): array
+    public static function integratedReportRequestHelperProvider(): array
     {
         return array_merge(
-            $this->managementHubIntegratedReportRequestHelperProvider(),
-            $this->brandHubIntegratedReportRequestHelperProvider(),
-            $this->partnerHubIntegratedReportRequestHelperProvider()
+            static::managementHubIntegratedReportRequestHelperProvider(),
+            static::brandHubIntegratedReportRequestHelperProvider(),
+            static::partnerHubIntegratedReportRequestHelperProvider()
         );
     }
 
@@ -32,7 +32,7 @@ trait ProvidesReportRequestHelpers
      * Integrated means api supports, and we have clients using it (ie core!)
      * @return array[]
      */
-    public function managementHubIntegratedReportRequestHelperProvider(): array
+    public static function managementHubIntegratedReportRequestHelperProvider(): array
     {
         return [
             ReportName::finance_sales_reconciliation()->value => [
@@ -52,7 +52,7 @@ trait ProvidesReportRequestHelpers
      * Integrated means api supports, and we have clients using it (ie core!)
      * @return array[]
      */
-    public function brandHubIntegratedReportRequestHelperProvider(): array
+    public static function brandHubIntegratedReportRequestHelperProvider(): array
     {
         return [
             ReportName::agency_sales_history()->value => [
@@ -77,7 +77,7 @@ trait ProvidesReportRequestHelpers
      * Integrated means api supports, and we have clients using it (ie core!)
      * @return array[]
      */
-    public function partnerHubIntegratedReportRequestHelperProvider(): array
+    public static function partnerHubIntegratedReportRequestHelperProvider(): array
     {
         return [
             ReportName::partner_sales_history_detail()->value => [
@@ -93,16 +93,16 @@ trait ProvidesReportRequestHelpers
         ];
     }
 
-    public function reportRequestHelperProvider(): array
+    public static function reportRequestHelperProvider(): array
     {
         return array_merge(
-            $this->managementHubReportRequestHelperProvider(),
-            $this->brandHubReportRequestHelperProvider(),
-            $this->partnerHubReportRequestHelperProvider()
+            static::managementHubReportRequestHelperProvider(),
+            static::brandHubReportRequestHelperProvider(),
+            static::partnerHubReportRequestHelperProvider()
         );
     }
 
-    public function managementHubReportRequestHelperProvider(): array
+    public static function managementHubReportRequestHelperProvider(): array
     {
         return [
             ReportName::finance_sales_reconciliation()->value => [
@@ -116,7 +116,7 @@ trait ProvidesReportRequestHelpers
         ];
     }
 
-    public function brandHubReportRequestHelperProvider(): array
+    public static function brandHubReportRequestHelperProvider(): array
     {
         return [
             ReportName::agency_sales_history()->value => [
@@ -134,7 +134,7 @@ trait ProvidesReportRequestHelpers
         ];
     }
 
-    public function partnerHubReportRequestHelperProvider(): array
+    public static function partnerHubReportRequestHelperProvider(): array
     {
         return [
             ReportName::partner_sales_history_detail()->value => [
@@ -148,7 +148,7 @@ trait ProvidesReportRequestHelpers
         ];
     }
 
-    public function hubUserReportRequestHelperProvider(): array
+    public static function hubUserReportRequestHelperProvider(): array
     {
         return [
             'mh-finance' => [
