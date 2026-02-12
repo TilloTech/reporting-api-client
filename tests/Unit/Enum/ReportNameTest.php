@@ -33,6 +33,7 @@ class ReportNameTest extends TestCase
               ['unredeemed-secure-links'],
               ['intercompany-sales'],
               ['self-billing'],
+              ['managed-brand-sales-history-summary'],
               ['unknown'],
           ];
       }
