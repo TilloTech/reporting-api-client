@@ -32,6 +32,7 @@ class FiltersCast implements Cast
             ReportName::finance_storefront_sales_reconciliation(),
             ReportName::unredeemed_secure_links(),
             ReportName::self_billing(),
+            ReportName::managed_brand_sales_history_summary(),
             ReportName::intercompany_sales() => FinanceFilterData::from($value),
             ReportName::partner_sales_history_detail(),
             ReportName::partner_sales_history_summary() => PartnerFilterData::from($value),
