@@ -30,6 +30,8 @@ class TransactionTypeTest extends TestCase
             ['partner_breakage_allocation'],
             ['tillo_breakage_allocation'],
             ['digital_top_up'],
+            ['partner_breakage_reversal'],
+            ['tillo_breakage_reversal'],
         ];
     }
 
