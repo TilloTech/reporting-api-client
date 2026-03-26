@@ -23,6 +23,8 @@ use Spatie\Enum\Enum;
  * @method static self partner_breakage_allocation()
  * @method static self tillo_breakage_allocation()
  * @method static self digital_top_up()
+ * @method static self partner_breakage_reversal()
+ * @method static self tillo_breakage_reversal()
  */
 class TransactionType extends Enum
 {
