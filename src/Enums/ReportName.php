@@ -26,6 +26,15 @@ use Tillo\ReportingApiClient\Traits\HasKebabCaseEnums;
  * @method static self intercompany_sales()
  * @method static self self_billing()
  * @method static self managed_brand_sales_history_summary()
+ * @method static self invoice_data_aggregated()
+ * @method static self invoice_validation()
+ * @method static self optimus_reconciliation()
+ * @method static self light_customers()
+ * @method static self light_vendors()
+ * @method static self fvc_cos_bill_payable_consolidated()
+ * @method static self fvc_cos_validation()
+ * @method static self sl_redemption_journal_aggregated()
+ * @method static self prepaid_stock()
  * @method static self unknown()
  */
 class ReportName extends Enum
