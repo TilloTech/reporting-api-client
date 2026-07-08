@@ -10,8 +10,13 @@ use Spatie\LaravelData\Support\DataProperty;
 use Tillo\ReportingApiClient\Data\Requests\Reports\BrandSalesHistory\BrandCompanyFilterData;
 use Tillo\ReportingApiClient\Data\Requests\Reports\BrandSalesHistory\BrandFilterData;
 use Tillo\ReportingApiClient\Data\Requests\Reports\FinanceSalesReconciliation\FilterData as FinanceFilterData;
+use Tillo\ReportingApiClient\Data\Requests\Reports\FvcCosBillPayableConsolidated\FilterData as FvcCosBillPayableConsolidatedFilterData;
 use Tillo\ReportingApiClient\Data\Requests\Reports\InternationalPayments\FilterData as InternationalPaymentsFilterData;
+use Tillo\ReportingApiClient\Data\Requests\Reports\LightCustomers\FilterData as LightCustomersFilterData;
+use Tillo\ReportingApiClient\Data\Requests\Reports\LightVendors\FilterData as LightVendorsFilterData;
+use Tillo\ReportingApiClient\Data\Requests\Reports\OptimusReconciliation\FilterData as OptimusReconciliationFilterData;
 use Tillo\ReportingApiClient\Data\Requests\Reports\PartnerSalesHistory\FilterData as PartnerFilterData;
+use Tillo\ReportingApiClient\Data\Requests\Reports\PrepaidStock\FilterData as PrepaidStockFilterData;
 use Tillo\ReportingApiClient\Data\Requests\Reports\Unknown\UnknownFilterData;
 use Tillo\ReportingApiClient\Enums\ReportName;
 use Tillo\ReportingApiClient\Interfaces\FilterDataInterface;
@@ -33,7 +38,16 @@ class FiltersCast implements Cast
             ReportName::unredeemed_secure_links(),
             ReportName::self_billing(),
             ReportName::managed_brand_sales_history_summary(),
+            ReportName::invoice_data_aggregated(),
+            ReportName::invoice_validation(),
+            ReportName::fvc_cos_validation(),
+            ReportName::sl_redemption_journal_aggregated(),
             ReportName::intercompany_sales() => FinanceFilterData::from($value),
+            ReportName::optimus_reconciliation() => OptimusReconciliationFilterData::from($value),
+            ReportName::light_customers() => LightCustomersFilterData::from($value),
+            ReportName::light_vendors() => LightVendorsFilterData::from($value),
+            ReportName::fvc_cos_bill_payable_consolidated() => FvcCosBillPayableConsolidatedFilterData::from($value),
+            ReportName::prepaid_stock() => PrepaidStockFilterData::from($value),
             ReportName::partner_sales_history_detail(),
             ReportName::partner_sales_history_summary() => PartnerFilterData::from($value),
             ReportName::finance_international_payments_fx_trade(),

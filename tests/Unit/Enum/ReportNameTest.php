@@ -34,6 +34,15 @@ class ReportNameTest extends TestCase
               ['intercompany-sales'],
               ['self-billing'],
               ['managed-brand-sales-history-summary'],
+              ['invoice-data-aggregated'],
+              ['invoice-validation'],
+              ['optimus-reconciliation'],
+              ['light-customers'],
+              ['light-vendors'],
+              ['fvc-cos-bill-payable-consolidated'],
+              ['fvc-cos-validation'],
+              ['sl-redemption-journal-aggregated'],
+              ['prepaid-stock'],
               ['unknown'],
           ];
       }
