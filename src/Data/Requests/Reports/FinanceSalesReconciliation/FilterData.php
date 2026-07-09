@@ -21,7 +21,6 @@ class FilterData extends RangedFilterData
         public string|null                $brand,
         public string|null                $brand_company,
         public string|null                $currency,
-        public array|null                 $source_pot_currency = null,
         public float|null                 $maximum_face_value,
         public float|null                 $minimum_face_value,
         public string|null                $partner,
@@ -35,6 +34,8 @@ class FilterData extends RangedFilterData
 
         /* @var  TransactionType[]|null $transaction_types type-safety NOT automatically enforced */
         public array|null                 $transaction_types,
+
+        public array|null                 $source_pot_currency = null,
     ) {
     }
 }
