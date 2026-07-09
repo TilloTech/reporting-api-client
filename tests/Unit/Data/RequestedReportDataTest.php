@@ -5,6 +5,7 @@ namespace Tillo\ReportingApiClient\Tests\Unit\Data;
 use Orchestra\Testbench\TestCase;
 use Spatie\LaravelData\LaravelDataServiceProvider;
 use Tillo\ReportingApiClient\Data\RequestedReportData;
+use Tillo\ReportingApiClient\Enums\ReportName;
 use Tillo\ReportingApiClient\Enums\ReportStatus;
 use Tillo\ReportingApiClient\Tests\Helpers\ConfiguresData;
 use Tillo\ReportingApiClient\Tests\Helpers\ProvidesReportRequestHelpers;
@@ -68,6 +69,32 @@ class RequestedReportDataTest extends TestCase
 
         // Assert
         $this->assertInstanceOf($expectedFilterClass, $data->filters);
+    }
+
+    /**
+     * @test
+     */
+    public function it_store_the_retrieved_report_name_into_scheduled_job_type(): void
+    {
+        // Given
+        $listRequestedReportsResponse = [
+            'report_name' => 'new-but-unsupported-report-name',
+            'status' => ReportStatus::completed()->value,
+            'file_extension' => 'CSV',
+            'created' => '2023-03-01 00:00:00',
+            'filters' => [
+                'start_datetime' => '2023-03-01 00:00:00',
+                'end_datetime' => '2023-03-01 00:00:00',
+            ],
+            'external_job_id' => 'externalJobId123',
+        ];
+
+        // When
+        $data = RequestedReportData::from($listRequestedReportsResponse);
+
+        // Then
+        $this->assertEquals(ReportName::unknown(), $data->report_name);
+        $this->assertEquals('new-but-unsupported-report-name', $data->report_type);
     }
 
 }
