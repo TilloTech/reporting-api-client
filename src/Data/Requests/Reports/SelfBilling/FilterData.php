@@ -5,6 +5,7 @@ namespace Tillo\ReportingApiClient\Data\Requests\Reports\SelfBilling;
 
 use DateTime;
 use Spatie\LaravelData\Data;
+use Tillo\ReportingApiClient\Data\Requests\Reports\RangedFilterData;
 use Tillo\ReportingApiClient\Interfaces\FilterDataInterface;
 
 class FilterData extends Data implements FilterDataInterface
@@ -20,5 +21,20 @@ class FilterData extends Data implements FilterDataInterface
         public string|null   $min_period_start_date = null,
         public string|null   $max_period_start_date = null,
     ) {
+    }
+
+    public static function from(mixed ...$data): static
+    {
+        $payload = $data[0];
+
+        if (is_array($payload)) {
+            foreach (['issued_start_datetime', 'issued_end_datetime'] as $key) {
+                if (isset($payload[$key])) {
+                    $payload[$key] = RangedFilterData::normalizedDateTime($payload[$key]);
+                }
+            }
+        }
+
+        return parent::from($payload);
     }
 }
