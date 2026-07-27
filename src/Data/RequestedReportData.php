@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace Tillo\ReportingApiClient\Data;
 
 use DateTime;
+use Spatie\LaravelData\Attributes\MapInputName;
 use Spatie\LaravelData\Attributes\Validation\In;
 use Spatie\LaravelData\Attributes\Validation\Required;
 use Spatie\LaravelData\Attributes\WithCast;
@@ -21,6 +22,9 @@ class RequestedReportData extends Data
         #[WithCast(ReportNameCast::class)]
         public ReportName          $report_name,
 
+        #[MapInputName('report_name')]
+        public string              $report_type,
+
         #[WithCast(ReportStatusCast::class)]
         public ReportStatus        $status,
 
@@ -35,6 +39,6 @@ class RequestedReportData extends Data
         public ?string             $scheduled_job_id,
 
         #[Required]
-        public string             $external_job_id,
+        public string              $external_job_id,
     ) {}
 }

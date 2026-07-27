@@ -22,7 +22,6 @@ class FilterData extends RangedFilterData
         public string                     $currency,
 
         // optional
-        public array|null                 $source_pot_currency = null,
         public string|null                $brand,
         #[WithCast(DeliveryMethodCast::class)]
         public DeliveryMethod|null        $delivery_method,
@@ -36,6 +35,8 @@ class FilterData extends RangedFilterData
 
         /* @var  TransactionType[]|null $transaction_types type-safety NOT automatically enforced */
         public array|null                 $transaction_types,
+
+        public array|null                 $source_pot_currency = null,
     ) {
     }
 }
