@@ -19,7 +19,7 @@ class FilterData extends RangedFilterData
         // optional
         public string|null                $agency,
         public string|null                $brand,
-        public string|null                $brand_company,
+        public string|array|null          $brand_company,
         public string|null                $currency,
         public float|null                 $maximum_face_value,
         public float|null                 $minimum_face_value,
